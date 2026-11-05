@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/drawable/bg_input.xml
+    Rounded rectangle for the Account and Password fields.
+    Solid light-blue fill inside, blue border (same blue as the welcome text).
+-->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+
+    <!-- Inside color: solid light blue (fully opaque, so it always shows) -->
+    <solid android:color="#E3ECFA" />
+
+    <!-- Border -->
+    <stroke
+        android:width="2dp"
+        android:color="#0B3D91" />
+
+    <!-- Rounded corners (set to 0dp for sharp corners) -->
+    <corners android:radius="10dp" />
+
+</shape>

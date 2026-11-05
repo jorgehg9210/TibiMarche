@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/bg_card.xml : the market card (olive fill, yellow border, rounded) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#6F6650" />
+    <stroke
+        android:width="1dp"
+        android:color="#D8D46A" />
+    <corners android:radius="14dp" />
+</shape>

@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout
+    xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    tools:context=".Imbuements">
+
+
+    <TextView
+        android:id="@+id/imbuTitle"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="24dp"
+        android:textSize="24dp"
+        android:text="Imbuement Calculator"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+<!--        el constraint stard y end hacen que quede centrado. Se puede hacer con -->
+<!--        marginStar tambien y si el titulo es muy grande usar gravity:center-->
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:layout_marginTop="60dp">
+
+    <TextView
+        android:id="@+id/textView"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:text="Select an Imbuement:"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <RadioGroup
+        android:id="@+id/imbuRadGroup"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:orientation="horizontal">
+
+        <RadioButton
+            android:id="@+id/vampirismRbtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Vampirism"/>
+
+        <RadioButton
+            android:id="@+id/voidRdbtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Void"/>
+
+        <RadioButton
+            android:id="@+id/strikeRdbtn"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="Strike"/>
+
+    </RadioGroup>
+
+        <TableLayout
+            android:id="@+id/imbuTableLayout"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:visibility="gone"
+            android:layout_marginTop="16dp"
+            android:padding="12dp">
+
+            <TableRow android:gravity="center_vertical">
+                <TextView
+                    android:text="Gold Token Value:"
+                    android:layout_marginEnd="12dp"/>
+                <EditText
+                    android:id="@+id/edtGoldToken"
+                    android:hint="Value in gps"
+                    android:inputType="number"/>
+            </TableRow>
+            <TableRow android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/txtItem1"
+                    android:text="Item 1:"
+                    android:layout_marginEnd="12dp"/>
+                <EditText
+                    android:id="@+id/edtItem1"
+                    android:hint="Value in gps"
+                    android:inputType="number"/>
+            </TableRow>
+            <TableRow android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/txtItem2"
+                    android:text="Item 2:"
+                    android:layout_marginEnd="12dp"/>
+                <EditText
+                    android:id="@+id/edtItem2"
+                    android:hint="Value in gps"
+                    android:inputType="number"/>
+            </TableRow>
+            <TableRow android:gravity="center_vertical">
+                <TextView
+                    android:id="@+id/txtItem3"
+                    android:text="Item 3:"
+                    android:layout_marginEnd="12dp"/>
+                <EditText
+                    android:id="@+id/edtItem3"
+                    android:hint="Value in gps"
+                    android:inputType="number"/>
+            </TableRow>
+
+            <Button
+                android:id="@+id/btnSubmit"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Submit"
+                android:layout_gravity="center_horizontal"/>
+
+
+        </TableLayout>
+
+    </LinearLayout>
+
+
+
+
+
+
+
+
+
+
+</androidx.constraintlayout.widget.ConstraintLayout>
