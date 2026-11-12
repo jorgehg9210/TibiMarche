@@ -2,6 +2,7 @@ package com.example.tibimarche.Models;
 
 import java.time.ZonedDateTime;
 import java.util.ArrayList;
+import java.util.List;
 
 public class Cart {
 
@@ -23,10 +24,49 @@ public class Cart {
 
     }
 
+    public void addItem(Item item) {
+        if (items.isEmpty()) {
+            //set expiry -- TODO figure out this system
+        }
+
+        item.addToCart();
+        items.add(item);
+    }
+
+    public boolean removeItem(Item item) {
+        if (!items.remove(item)) {
+            return false;
+        }
+        item.removeFromCart();
+        return true;
+    }
 
     public void clearCart(){
-         this.items.clear();
+        for (Item item : items) {
+            removeItem(item);
+        }
     }
+
+    public List<Item> getItems() {
+        return items;
+    }
+
+    public void setItems(List<Item> items) {
+        this.items = items == null ? new ArrayList<Item>() : new ArrayList<>(items);
+    }
+
+    public int getSize() {
+        return items.size();
+    }
+
+    public boolean isEmpty() {
+        return items.isEmpty();
+    }
+
+
+
+
+
 
 
 }

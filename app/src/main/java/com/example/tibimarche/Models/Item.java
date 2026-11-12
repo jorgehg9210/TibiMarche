@@ -11,7 +11,10 @@ public class Item {
     private int level;
     private int goldPaid;
     private String deliverTo = null;
+    private Vocation vocation;
     private Status status;
+
+
 
     public Item(String name,
                 String img,
@@ -20,6 +23,7 @@ public class Item {
                 String description,
                 int level,
                 int goldPaid,
+                Vocation vocation,
                 Status status) {
         this.name = name;
         this.img = img;
@@ -28,7 +32,8 @@ public class Item {
         this.description = description;
         this.level = level;
         this.goldPaid = goldPaid;
-        this.deliverTo = null;       //no deliverTo on creation
+        this.deliverTo = null;       //no deliverTo on creation, unless you plan to add items that are already sold to use the app as a delivery reminder
+        this.vocation = vocation;
         this.status = status;
     }
 
@@ -38,6 +43,7 @@ public class Item {
                  Server server,
                  int level,
                  int goldPaid,
+                 Vocation vocation,
                  Status status
                  ) {
         this.name = apiItem.getName();
@@ -48,6 +54,7 @@ public class Item {
         this.level = level;
         this.goldPaid = goldPaid;
         this.deliverTo = null;       //no deliverTo on creation
+        this.vocation = vocation;
         this.status = status;
     }
 
@@ -123,6 +130,19 @@ public class Item {
         this.deliverTo = deliverTo;
     }
 
+    public Vocation getVocation() {
+        return vocation;
+    }
+
+    public boolean canBeUsedBy(Vocation vocation) {
+
+        if (this.vocation == Vocation.ANY) {return true;}
+        else
+        {
+            return (this.vocation == Vocation.ANY || this.vocation == vocation) ? true : false;
+        }
+    }
+
     public Status getStatus() {
         return status;
     }
@@ -131,5 +151,47 @@ public class Item {
         this.status = status;
     }
 
+    public boolean isAvailable() {
+        return (this.status.isAvailable() ? true : false);
+    }
 
+
+    //Methods that do actions to a FN
+
+    private void requiredStatus(Status expected, String action) {
+        if (status != expected) {
+            throw new IllegalStateException("Cannot " + action + ": item is " + status
+                    + " but must be " + expected);
+        }
+    }
+
+    public void addToCart() {
+        requiredStatus(Status.Available, "add to cart");
+        status = Status.In_Cart;
+    }
+
+    public void removeFromCart() {
+        requiredStatus(Status.In_Cart, "remove from cart");
+        status = Status.Available;
+        deliverTo = null;
+    }
+
+    public void markSold() {
+        requiredStatus(Status.In_Cart, "mark sold");
+        if (deliverTo == null || deliverTo.trim().isEmpty()) {
+            throw new IllegalStateException("Cannot mark sold: deliverTo is required.");
+        }
+        status = Status.Sold;
+    }
+
+    public void markDelivered() {
+        requiredStatus(Status.Sold, "mark delivered");
+        status = Status.Delivered;
+    }
+
+
+    public boolean isDelivered() {
+
+        return (status == Status.Delivered) ? true : false;
+    }
 }
