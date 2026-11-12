@@ -15,6 +15,8 @@ public class Admin extends User{
 
     private ArrayList<Item> items;
 
+
+
     //Constructors
     public Admin(@NonNull String id, @NonNull String email, ArrayList<Item> items) {
         super(id, email);
@@ -29,6 +31,14 @@ public class Admin extends User{
 
     public void setItems(ArrayList<Item> items) {
         this.items = items;
+    }
+
+    public int getGoldPaid(Item item) {
+        return item.getGoldPaid();
+    }
+
+    public void setGoldPaid(Item item, int goldPaid) {
+        item.setGoldPaid(goldPaid);
     }
 
 

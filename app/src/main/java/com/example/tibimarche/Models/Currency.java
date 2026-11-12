@@ -25,11 +25,11 @@ public enum Currency {
     }
 
     //Sets how much of this currency equal 1 CAD (Admin). CAD is fixed at 1.0
-    public void setRate(double rateFromCad) {
+    public void setRate(double rateFromCAD) {
         if (this == CAD) {
             throw new IllegalArgumentException("The CAD rate is fixed at 1.0.");
         }
-        if (rateFromCad <= 0 || Double.isNaN(rateFromCad) || Double.isInfinite(rateFromCad)) {
+        if (rateFromCAD <= 0 || Double.isNaN(rateFromCAD) || Double.isInfinite(rateFromCAD)) {
             throw new IllegalArgumentException("Rate must be a positive number.");
         }
         this.rateFromCAD = rateFromCAD;
@@ -45,8 +45,8 @@ public enum Currency {
     }
 
     //Converts an amount in CAD into this currency (display and checkout only)
-    public double convertFromCad(double amountCAD) {
-        return amountCAD * rateFromCAD;
+    public double convertFromCAD(double amountCAD) {
+        return (amountCAD * rateFromCAD);
     }
 
     //returns the readable version of each
@@ -54,4 +54,6 @@ public enum Currency {
     public String toString() {
         return displayName;
     }
+
+
 }

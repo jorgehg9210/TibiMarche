@@ -20,7 +20,7 @@ public class Buyer extends User {
 
     private Currency currency;
     private Cart cart;
-    private List<Order> orders;
+    private List<Order> orders = new ArrayList<>();
 
 
     //Constructor, CAD by default
@@ -39,9 +39,21 @@ public class Buyer extends User {
         return currency;
     }
 
-    public void setCurrency(Currency currency) {
+    public void setCurrency(Currency currency)
+    {
+        if (currency == null)
+        {
+            throw new IllegalArgumentException("Currency is required.");
+        }
         this.currency = currency;
     }
+
+    public double convertPrice(double priceCAD)
+    {
+        return currency.convertFromCAD(priceCAD);
+    }
+
+
 
     public Cart getCart() {
         return cart;
