@@ -1,0 +1,30 @@
+{
+  "project_info": {
+    "project_number": "845786524887",
+    "firebase_url": "https://tibimarche-default-rtdb.firebaseio.com",
+    "project_id": "tibimarche",
+    "storage_bucket": "tibimarche.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:845786524887:android:5a2077bf8555a93a665492",
+        "android_client_info": {
+          "package_name": "com.example.tibimarche"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAvBtKZ7MhsPnAJnTtDIyg1h19nxSpciO0"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
