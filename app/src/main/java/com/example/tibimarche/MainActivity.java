@@ -2,25 +2,23 @@ package com.example.tibimarche;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Patterns;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
-import androidx.savedstate.ViewTreeSavedStateRegistryOwner;
 
 import com.example.tibimarche.data.SessionManager;
 import com.example.tibimarche.data.UserRepository;
 import com.example.tibimarche.models.Role;
 import com.example.tibimarche.models.User;
 
+/** Login screen. Admin -> AdminHomeActivity, Buyer -> BuyerHomeActivity, "Register" -> RegisterActivity. */
 public class MainActivity extends AppCompatActivity {
 
-    Button btnLogin;
     private EditText etAccount, etPassword;
 
     @Override
@@ -31,48 +29,58 @@ public class MainActivity extends AppCompatActivity {
 
         etAccount = findViewById(R.id.etAccount);
         etPassword = findViewById(R.id.etPassword);
-        btnLogin = findViewById(R.id.btnLogin);
+        Button btnLogin = findViewById(R.id.btnLogin);
+        TextView tvRegister = findViewById(R.id.tvRegister);
+        TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
 
         btnLogin.setOnClickListener(v -> login());
+
+        tvRegister.setOnClickListener(v ->
+                startActivity(new Intent(this, RegisterActivity.class)));
+
+        // Real password reset comes with Firebase (it sends the reset email for us)
+        tvForgotPassword.setOnClickListener(v ->
+                Toast.makeText(this, "Password reset will be available soon", Toast.LENGTH_SHORT).show());
     }
 
     private void login() {
-        String account = etAccount.getText().toString().trim();
+        String email = etAccount.getText().toString().trim();
         String password = etPassword.getText().toString();
 
-        // fields required
-        if (account.isEmpty()){
-            etAccount.setError("Enter your account name");
+        // 1. Both fields are required, and the email must look like an email
+        if (email.isEmpty()) {
+            etAccount.setError("Enter your email");
             return;
         }
-        if (!android.util.Patterns.EMAIL_ADDRESS.matcher(account).matches()){
-            etAccount.setError("This is not a valid Email");
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etAccount.setError("This is not a valid email");
             return;
         }
-        if (password.isEmpty()){
+        if (password.isEmpty()) {
             etPassword.setError("Enter your password");
             return;
         }
 
-        //look for the account
-        User user = UserRepository.getInstance().login(account,password);;
-        if (user == null){
-            Toast.makeText(this, "Wrong account name or password", Toast.LENGTH_SHORT).show();
+        // 2. Look for the account
+        User user = UserRepository.getInstance().login(email, password);
+        if (user == null) {
+            Toast.makeText(this, "Wrong email or password", Toast.LENGTH_SHORT).show();
             return;
         }
 
-        //remember session
+        // 3. Remember who logged in
         SessionManager.getInstance().setCurrentUser(user);
 
-        //open the screen depending on the role
+        // 4. Open the right screen for the role
         Intent intent;
-        if (user.getRole() == Role.ADMIN){
+        if (user.getRole() == Role.ADMIN) {
             intent = new Intent(this, AdminHomeActivity.class);
         } else {
             intent = new Intent(this, BuyerHomeActivity.class);
         }
         startActivity(intent);
 
+        // Clear the password so it's empty if the user comes back to this screen
         etPassword.setText("");
     }
 }

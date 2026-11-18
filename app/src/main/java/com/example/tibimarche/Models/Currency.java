@@ -1,4 +1,4 @@
-package com.example.tibimarche.Models;
+package com.example.tibimarche.models;
 
 import java.util.Map;
 

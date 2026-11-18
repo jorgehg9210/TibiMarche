@@ -10,10 +10,11 @@ public class UserRepository {
 
     private static UserRepository instance;
     private final ArrayList<User> users = new ArrayList<>();
+    private int nextId = 1;
 
     private UserRepository(){
-        users.add(new Admin("admin@tibiamarche.ca", "Admin124", "Admin"));
-        users.add(new Buyer("jorge@tibiamarche.ca", "Buyer124", "Jorge"));
+        users.add(new Admin("admin@tibiamarche.ca", "Admin124"));
+        users.add(new Buyer("jorge@tibiamarche.ca", "Buyer124"));
     }
 
     public static UserRepository getInstance(){
@@ -21,10 +22,25 @@ public class UserRepository {
         return instance;
     }
 
+    private void addUser(User user) {
+        user.setUid("user-" + nextId);
+        nextId++;
+        users.add(user);
+    }
+
     public User findByEmail(String email){
         String wanted = User.normalizeEmail(email);
         for (User user : users){
             if (user.getEmail().equals(wanted)){
+                return user;
+            }
+        }
+        return null;
+    }
+
+    public User findByUid(String uid) {
+        for (User user : users) {
+            if (user.getUid().equals(uid)) {
                 return user;
             }
         }
@@ -46,11 +62,11 @@ public class UserRepository {
     }
 
     // new buyer
-    public Buyer registerBuyer(String email, String password, String name){
+    public Buyer registerBuyer(String email, String password){
         if (emailExists(email)){
             return null;
         }
-        Buyer buyer = new Buyer(email, password, name);
+        Buyer buyer = new Buyer(email, password);
         users.add(buyer);
         return buyer;
     }
