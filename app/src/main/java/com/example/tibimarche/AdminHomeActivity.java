@@ -1,20 +1,37 @@
 package com.example.tibimarche;
 
 import android.os.Bundle;
+import android.widget.Button;
+import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 
+import com.example.tibimarche.data.SessionManager;
+import com.example.tibimarche.models.User;
+
+/** Admin home. For now: shows who is logged in + Logout. Items list comes in a later step. */
 public class AdminHomeActivity extends AppCompatActivity {
+
+    Button btnLogout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        EdgeToEdge.enable(this);
         setContentView(R.layout.activity_admin_home);
 
+        User user = SessionManager.getInstance().getCurrentUser();
+        if (user == null) {
+            finish();
+            return;
+        }
+
+        TextView tvWelcome = findViewById(R.id.tvWelcomeAdmin);
+        tvWelcome.setText("Welcome, " + user.getEmail());
+
+        btnLogout = findViewById(R.id.btnLogout);
+        btnLogout.setOnClickListener(v -> {
+            SessionManager.getInstance().logout();
+            finish();   // closes this screen -> back to the login screen
+        });
     }
 }
