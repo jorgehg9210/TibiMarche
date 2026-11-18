@@ -1,14 +1,25 @@
-package com.example.tibimarche.Models;
+package com.example.tibimarche.models;
 
 import androidx.annotation.NonNull;
 
+import com.example.tibimarche.models.Role;
+
 import java.util.ArrayList;
 
-public class Admin extends User{
+public class Admin extends User {
+
+    public Admin(String uid, String email){
+        super(uid, email);
+    }
+
+    @Override
+    public Role getRole(){
+        return Role.ADMIN;
+    }
 
 
 
-    protected Admin(@NonNull String id, @NonNull String email) {
+    /*protected Admin(@NonNull String id, @NonNull String email) {
         super(id, email);
         this.items = new ArrayList<Item>();
     }
@@ -39,7 +50,7 @@ public class Admin extends User{
 
     public void setGoldPaid(Item item, int goldPaid) {
         item.setGoldPaid(goldPaid);
-    }
+    }*/
 
 
 
