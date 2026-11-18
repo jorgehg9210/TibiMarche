@@ -7,6 +7,7 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.tibimarche.data.SessionManager;
+import com.example.tibimarche.data.UserRepository;
 import com.example.tibimarche.models.User;
 
 /**
@@ -21,7 +22,6 @@ public class BuyerHomeActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_buyer_home);
 
-        // Nobody logged in (e.g. app restarted on this screen) -> back to login
         User user = SessionManager.getInstance().getCurrentUser();
         if (user == null) {
             finish();
@@ -33,8 +33,9 @@ public class BuyerHomeActivity extends AppCompatActivity {
 
         Button btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
-            SessionManager.getInstance().logout();
-            finish();   // closes this screen -> back to the login screen
+            UserRepository.getInstance().logout();   // Firebase sign-out
+            SessionManager.getInstance().logout();   // forget the user in the app
+            finish();                                // back to the login screen
         });
     }
 }

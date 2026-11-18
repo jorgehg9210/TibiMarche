@@ -12,8 +12,8 @@ import java.util.ListIterator;
 
 public class Buyer extends User {
 
-    public Buyer(String email, String password) {
-        super(email, password);
+    public Buyer(String uid, String email) {
+        super(uid, email);
     }
 
     @Override

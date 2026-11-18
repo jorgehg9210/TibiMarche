@@ -23,24 +23,19 @@ public abstract class User {
 
     private String uid;     // Firebase Authentication UID
     private final String email;        // unique, acts as username
-    private final String password;
 
     /*protected User(String uid, @NonNull String email) {
         this.uid = uid;
         this.email = email;
     }*/
 
-    protected User(String email, String password) {
+    protected User(String uid, String email) {
+        this.uid = uid;
         this.email = normalizeEmail(email);
-        this.password = password;
     }
 
     // Returns role admin or buyer
     public abstract Role getRole();
-
-    public boolean checkPassword(String typedPassword){
-        return password.equals(typedPassword);
-    }
 
     public static String normalizeEmail(String email) {
         return email == null ? "" : email.trim().toLowerCase();
@@ -49,8 +44,6 @@ public abstract class User {
     public String getUid() {
         return uid;
     }
-
-    public void setUid(String uid) {this.uid = uid;}
 
     public String getEmail() {
         return email;

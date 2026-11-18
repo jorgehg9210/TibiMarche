@@ -7,12 +7,11 @@ import android.widget.TextView;
 import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.tibimarche.data.SessionManager;
+import com.example.tibimarche.data.UserRepository;
 import com.example.tibimarche.models.User;
 
 /** Admin home. For now: shows who is logged in + Logout. Items list comes in a later step. */
 public class AdminHomeActivity extends AppCompatActivity {
-
-    Button btnLogout;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -28,10 +27,11 @@ public class AdminHomeActivity extends AppCompatActivity {
         TextView tvWelcome = findViewById(R.id.tvWelcomeAdmin);
         tvWelcome.setText("Welcome, " + user.getEmail());
 
-        btnLogout = findViewById(R.id.btnLogout);
+        Button btnLogout = findViewById(R.id.btnLogout);
         btnLogout.setOnClickListener(v -> {
-            SessionManager.getInstance().logout();
-            finish();   // closes this screen -> back to the login screen
+            UserRepository.getInstance().logout();   // Firebase sign-out
+            SessionManager.getInstance().logout();   // forget the user in the app
+            finish();                                // back to the login screen
         });
     }
 }

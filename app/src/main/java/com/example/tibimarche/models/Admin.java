@@ -8,8 +8,8 @@ import java.util.ArrayList;
 
 public class Admin extends User {
 
-    public Admin(String email, String password){
-        super(email, password);
+    public Admin(String uid, String email){
+        super(uid, email);
     }
 
     @Override

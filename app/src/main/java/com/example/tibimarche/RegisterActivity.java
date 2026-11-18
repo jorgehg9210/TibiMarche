@@ -12,18 +12,16 @@ import androidx.appcompat.app.AppCompatActivity;
 
 import com.example.tibimarche.data.SessionManager;
 import com.example.tibimarche.data.UserRepository;
-import com.example.tibimarche.models.Buyer;
+import com.example.tibimarche.models.User;
 
-/**
- * Register screen: creates a BUYER account (admins are never created here).
- * If everything is valid, the buyer is logged in and goes straight to the market.
- */
+/** Register screen: creates a BUYER account in Firebase, logs it in and opens the market. */
 public class RegisterActivity extends AppCompatActivity {
 
-    /** Firebase Authentication requires at least 6 characters, so we use the same rule now. */
+    /** Firebase Authentication requires at least 6 characters. */
     private static final int MIN_PASSWORD_LENGTH = 6;
 
     private EditText etAccount, etPassword, etConfirmPassword;
+    private Button btnRegister;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -34,7 +32,7 @@ public class RegisterActivity extends AppCompatActivity {
         etAccount = findViewById(R.id.etAccount);
         etPassword = findViewById(R.id.etPassword);
         etConfirmPassword = findViewById(R.id.etConfirmPassword);
-        Button btnRegister = findViewById(R.id.btnRegister);
+        btnRegister = findViewById(R.id.btnRegister);
 
         btnRegister.setOnClickListener(v -> register());
     }
@@ -44,7 +42,6 @@ public class RegisterActivity extends AppCompatActivity {
         String password = etPassword.getText().toString();
         String confirm = etConfirmPassword.getText().toString();
 
-        // 1. Check every field
         if (email.isEmpty()) {
             etAccount.setError("Enter your email");
             return;
@@ -62,17 +59,22 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        // 2. Create the account (null = this email is already used)
-        Buyer buyer = UserRepository.getInstance().registerBuyer(email, password);
-        if (buyer == null) {
-            etAccount.setError("An account with this email already exists");
-            return;
-        }
+        btnRegister.setEnabled(false);
 
-        // 3. Log the new buyer in and open the market
-        SessionManager.getInstance().setCurrentUser(buyer);
-        Toast.makeText(this, "Account created", Toast.LENGTH_SHORT).show();
-        startActivity(new Intent(this, BuyerHomeActivity.class));
-        finish();
+        UserRepository.getInstance().registerBuyer(email, password, new UserRepository.AuthCallback() {
+            @Override
+            public void onSuccess(User user) {
+                SessionManager.getInstance().setCurrentUser(user);
+                Toast.makeText(RegisterActivity.this, "Account created", Toast.LENGTH_SHORT).show();
+                startActivity(new Intent(RegisterActivity.this, BuyerHomeActivity.class));
+                finish();   // Back from the market returns to Login, not here
+            }
+
+            @Override
+            public void onError(String message) {
+                btnRegister.setEnabled(true);
+                Toast.makeText(RegisterActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
     }
 }

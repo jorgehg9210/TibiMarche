@@ -20,6 +20,7 @@ import com.example.tibimarche.models.User;
 public class MainActivity extends AppCompatActivity {
 
     private EditText etAccount, etPassword;
+    private Button btnLogin;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -29,25 +30,19 @@ public class MainActivity extends AppCompatActivity {
 
         etAccount = findViewById(R.id.etAccount);
         etPassword = findViewById(R.id.etPassword);
-        Button btnLogin = findViewById(R.id.btnLogin);
+        btnLogin = findViewById(R.id.btnLogin);
         TextView tvRegister = findViewById(R.id.tvRegister);
         TextView tvForgotPassword = findViewById(R.id.tvForgotPassword);
 
         btnLogin.setOnClickListener(v -> login());
-
-        tvRegister.setOnClickListener(v ->
-                startActivity(new Intent(this, RegisterActivity.class)));
-
-        // Real password reset comes with Firebase (it sends the reset email for us)
-        tvForgotPassword.setOnClickListener(v ->
-                Toast.makeText(this, "Password reset will be available soon", Toast.LENGTH_SHORT).show());
+        tvRegister.setOnClickListener(v -> startActivity(new Intent(this, RegisterActivity.class)));
+        tvForgotPassword.setOnClickListener(v -> forgotPassword());
     }
 
     private void login() {
         String email = etAccount.getText().toString().trim();
         String password = etPassword.getText().toString();
 
-        // 1. Both fields are required, and the email must look like an email
         if (email.isEmpty()) {
             etAccount.setError("Enter your email");
             return;
@@ -61,26 +56,51 @@ public class MainActivity extends AppCompatActivity {
             return;
         }
 
-        // 2. Look for the account
-        User user = UserRepository.getInstance().login(email, password);
-        if (user == null) {
-            Toast.makeText(this, "Wrong email or password", Toast.LENGTH_SHORT).show();
+        // Firebase takes a moment: block the button so it isn't pressed twice
+        btnLogin.setEnabled(false);
+
+        UserRepository.getInstance().login(email, password, new UserRepository.AuthCallback() {
+            @Override
+            public void onSuccess(User user) {
+                btnLogin.setEnabled(true);
+                SessionManager.getInstance().setCurrentUser(user);
+
+                Intent intent;
+                if (user.getRole() == Role.ADMIN) {
+                    intent = new Intent(MainActivity.this, AdminHomeActivity.class);
+                } else {
+                    intent = new Intent(MainActivity.this, BuyerHomeActivity.class);
+                }
+                startActivity(intent);
+                etPassword.setText("");
+            }
+
+            @Override
+            public void onError(String message) {
+                btnLogin.setEnabled(true);
+                Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
+            }
+        });
+    }
+
+    /** Sends the reset email to the address typed in the email field. */
+    private void forgotPassword() {
+        String email = etAccount.getText().toString().trim();
+        if (!Patterns.EMAIL_ADDRESS.matcher(email).matches()) {
+            etAccount.setError("Type your email first");
             return;
         }
+        UserRepository.getInstance().sendPasswordReset(email, new UserRepository.SimpleCallback() {
+            @Override
+            public void onSuccess() {
+                Toast.makeText(MainActivity.this,
+                        "If this email has an account, a reset link was sent", Toast.LENGTH_LONG).show();
+            }
 
-        // 3. Remember who logged in
-        SessionManager.getInstance().setCurrentUser(user);
-
-        // 4. Open the right screen for the role
-        Intent intent;
-        if (user.getRole() == Role.ADMIN) {
-            intent = new Intent(this, AdminHomeActivity.class);
-        } else {
-            intent = new Intent(this, BuyerHomeActivity.class);
-        }
-        startActivity(intent);
-
-        // Clear the password so it's empty if the user comes back to this screen
-        etPassword.setText("");
+            @Override
+            public void onError(String message) {
+                Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 }
