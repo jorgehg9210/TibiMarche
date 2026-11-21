@@ -1,9 +1,80 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
+    <!-- TibiaMarché design sheet - theme & component styles.
+         Colors reference tm_* semantic names, which swap automatically
+         between res/values/colors.xml (light) and res/values-night/colors.xml
+         (dark), so this one theme serves both display modes. -->
     <style name="Base.Theme.TibiMarche" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your light theme here. -->
-        <!-- <item name="colorPrimary">@color/my_light_primary</item> -->
+        <!-- Color roles -->
+        <item name="colorPrimary">@color/tm_primary</item>
+        <item name="colorOnPrimary">@color/tm_on_primary</item>
+        <item name="colorPrimaryContainer">@color/tm_surface_alt</item>
+        <item name="colorOnPrimaryContainer">@color/tm_text</item>
+        <item name="colorSecondary">@color/tm_secondary</item>
+        <item name="colorOnSecondary">@color/tm_on_secondary</item>
+        <item name="colorSecondaryContainer">@color/tm_surface_alt</item>
+        <item name="colorOnSecondaryContainer">@color/tm_text</item>
+        <item name="colorTertiary">@color/tm_gold</item>
+        <item name="colorOnTertiary">@color/tm_bg</item>
+        <item name="android:colorBackground">@color/tm_bg</item>
+        <item name="colorOnBackground">@color/tm_text</item>
+        <item name="colorSurface">@color/tm_surface</item>
+        <item name="colorOnSurface">@color/tm_text</item>
+        <item name="colorSurfaceVariant">@color/tm_surface_alt</item>
+        <item name="colorOnSurfaceVariant">@color/tm_text_muted</item>
+        <item name="colorOutline">@color/tm_border_strong</item>
+        <item name="colorOutlineVariant">@color/tm_border</item>
+        <item name="colorError">@color/tm_danger</item>
+
+        <!-- Default component styles -->
+        <item name="materialButtonStyle">@style/Widget.TibiMarche.Button</item>
+        <item name="materialButtonOutlinedStyle">@style/Widget.TibiMarche.Button.Secondary</item>
+        <item name="materialCardViewStyle">@style/Widget.TibiMarche.Card</item>
+
+        <!-- TODO fonts: drop pixelify_sans.ttf and vt323.ttf into res/font/,
+             then set e.g. <item name="android:fontFamily">@font/vt323</item>
+             and use @font/pixelify_sans in heading/button text appearances.
+             (Open Sans PX's .ttf can be swapped in the same way - it is
+             OFL/Apache licensed and free to use.) -->
     </style>
 
     <style name="Theme.TibiMarche" parent="Base.Theme.TibiMarche" />
+
+    <!-- ===== Shapes: rectangular with small corner radius ===== -->
+    <style name="ShapeAppearance.TibiMarche.Button" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/tm_corner_button</item>
+    </style>
+    <style name="ShapeAppearance.TibiMarche.Card" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">@dimen/tm_corner_card</item>
+    </style>
+
+    <!-- ===== Buttons =====
+         Primary: filled (light = navy bg / gold text, dark = gold bg / navy text).
+         Press/focus/hover draws the gold outline per the design spec. -->
+    <style name="Widget.TibiMarche.Button" parent="Widget.Material3.Button">
+        <item name="shapeAppearance">@style/ShapeAppearance.TibiMarche.Button</item>
+        <item name="backgroundTint">@color/tm_primary</item>
+        <item name="android:textColor">@color/tm_on_primary</item>
+        <item name="strokeColor">@color/tm_btn_stroke_primary</item>
+        <item name="strokeWidth">@dimen/tm_stroke_focus</item>
+        <item name="android:minHeight">@dimen/tm_touch_target</item>
+    </style>
+
+    <!-- Secondary: outlined, blue border that turns gold on press/focus/hover. -->
+    <style name="Widget.TibiMarche.Button.Secondary" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="shapeAppearance">@style/ShapeAppearance.TibiMarche.Button</item>
+        <item name="android:textColor">@color/tm_text</item>
+        <item name="strokeColor">@color/tm_btn_stroke_secondary</item>
+        <item name="strokeWidth">@dimen/tm_stroke</item>
+        <item name="android:minHeight">@dimen/tm_touch_target</item>
+    </style>
+
+    <!-- ===== Listing card: surface panel, blue border, gold on press. ===== -->
+    <style name="Widget.TibiMarche.Card" parent="Widget.Material3.CardView.Outlined">
+        <item name="shapeAppearance">@style/ShapeAppearance.TibiMarche.Card</item>
+        <item name="cardBackgroundColor">@color/tm_surface</item>
+        <item name="strokeColor">@color/tm_card_stroke</item>
+        <item name="strokeWidth">@dimen/tm_stroke</item>
+    </style>
 </resources>

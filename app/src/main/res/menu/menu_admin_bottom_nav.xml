@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/menu/menu_admin_bottom_nav.xml
+    TibiaMarché - admin bottom navigation (S4). Icons only: each title is the
+    icon's spoken description and long-press tooltip.
+    Deliveries ($) and Add item (+) open screens; Menu (≡) opens AdminMenuSheet.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_admin_deliveries"
+        android:icon="@drawable/ic_nav_deliveries"
+        android:title="@string/nav_admin_deliveries" />
+    <item
+        android:id="@+id/nav_admin_add_item"
+        android:icon="@drawable/ic_nav_add_item"
+        android:title="@string/nav_admin_add_item" />
+    <item
+        android:id="@+id/nav_admin_menu"
+        android:icon="@drawable/ic_nav_menu"
+        android:title="@string/nav_admin_menu" />
+</menu>

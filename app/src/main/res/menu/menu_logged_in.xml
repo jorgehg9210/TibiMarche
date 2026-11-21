@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/menu/menu_logged_in.xml
+    TibiaMarché - toolbar menu shown when a user is signed in (S3).
+    Account, Cart (placeholder until S5), Log out.
+    The Admin entry is hidden by default and only made visible for admins
+    (placeholder until the S4 admin screens exist).
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+
+    <item
+        android:id="@+id/menu_account"
+        android:title="@string/menu_account"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_cart"
+        android:title="@string/menu_cart"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_admin"
+        android:title="@string/menu_admin"
+        android:visible="false"
+        app:showAsAction="never" />
+
+    <item
+        android:id="@+id/menu_logout"
+        android:title="@string/menu_logout"
+        app:showAsAction="never" />
+</menu>

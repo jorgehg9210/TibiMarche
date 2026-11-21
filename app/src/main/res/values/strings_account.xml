@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S4: buyer Account bottom sheet. -->
+<resources>
+    <string name="account_currency">Currency</string>
+    <string name="account_display">Display</string>
+    <string name="account_display_system">System</string>
+    <string name="account_display_light">Light</string>
+    <string name="account_display_dark">Dark</string>
+    <string name="account_update_password">Update password</string>
+    <string name="account_current_password">Current password</string>
+    <string name="account_new_password">New password (6+ characters)</string>
+    <string name="account_confirm_password">Confirm new password</string>
+    <string name="account_set_password">Set password</string>
+    <string name="account_logout">Log out</string>
+    <string name="account_show_password_fields">Show password fields</string>
+</resources>

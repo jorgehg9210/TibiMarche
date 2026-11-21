@@ -1,5 +1,44 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- TibiaMarché design sheet - palette & light-mode semantic colors.
+     Dark-mode overrides live in res/values-night/colors.xml.
+     Always reference the tm_* semantic names from layouts/themes so
+     day/night switching works automatically. -->
 <resources>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+
+    <!-- ===== Palette (mode-independent constants) ===== -->
+    <color name="tibia_ink">#FF0A1226</color>            <!-- Ink in a bottle -->
+    <color name="tibia_ink_panel">#FF0E1830</color>      <!-- raised navy panel -->
+    <color name="tibia_ink_raised">#FF131F3F</color>     <!-- highest navy surface -->
+    <color name="tibia_blue">#FF2E86DE</color>           <!-- Arcane lightning -->
+    <color name="tibia_blue_deep">#FF1C5CAB</color>      <!-- blue for light bg text -->
+    <color name="tibia_blue_light">#FF6DA7EC</color>     <!-- blue for dark bg text -->
+    <color name="tibia_parchment">#FFF1E8D2</color>      <!-- Old parchment -->
+    <color name="tibia_parchment_bright">#FFFAF4E4</color>
+    <color name="tibia_parchment_shade">#FFE7DCBD</color>
+    <color name="tibia_gold">#FFD9A22F</color>           <!-- Gold coin -->
+    <color name="tibia_gold_light">#FFF9C868</color>
+    <color name="tibia_gold_deep">#FFA66A00</color>
+    <color name="tibia_gold_ink">#FF835100</color>       <!-- gold TEXT on parchment -->
+    <color name="tibia_red">#FFD03B3B</color>
+    <color name="tibia_red_light">#FFEC7E7E</color>
+    <color name="tibia_green">#FF35B231</color>
+    <color name="tibia_green_deep">#FF1E6B1C</color>
+
+    <!-- ===== Semantic (LIGHT mode values) ===== -->
+    <color name="tm_bg">@color/tibia_parchment</color>
+    <color name="tm_surface">@color/tibia_parchment_bright</color>
+    <color name="tm_surface_alt">@color/tibia_parchment_shade</color>
+    <color name="tm_text">@color/tibia_ink</color>
+    <color name="tm_text_muted">#A60A1226</color>                 <!-- 65% ink -->
+    <color name="tm_border">#591C5CAB</color>                     <!-- 35% deep blue -->
+    <color name="tm_border_strong">#8C1C5CAB</color>              <!-- 55% deep blue -->
+    <color name="tm_primary">@color/tibia_ink</color>             <!-- buttons: navy bg -->
+    <color name="tm_on_primary">@color/tibia_gold</color>         <!-- ...gold text -->
+    <color name="tm_secondary">@color/tibia_blue_deep</color>
+    <color name="tm_on_secondary">@color/tibia_parchment</color>
+    <color name="tm_gold">@color/tibia_gold_ink</color>           <!-- gold used AS text -->
+    <color name="tm_danger">@color/tibia_red</color>
+    <color name="tm_success">@color/tibia_green_deep</color>
 </resources>

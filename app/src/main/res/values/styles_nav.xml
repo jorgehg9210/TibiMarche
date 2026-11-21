@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S4: shared styles for the admin and buyer bottom navigation bars. -->
+<resources>
+    <style name="Widget.TibiMarche.BottomNav" parent="Widget.Material3.BottomNavigationView">
+        <item name="android:background">@color/tm_surface</item>
+        <item name="backgroundTint">@color/tm_surface</item>
+        <item name="labelVisibilityMode">unlabeled</item>
+        <item name="itemIconTint">@color/tm_nav_icon</item>
+        <item name="itemIconSize">26dp</item>
+        <item name="itemActiveIndicatorStyle">@style/Widget.TibiMarche.BottomNav.ActiveIndicator</item>
+    </style>
+
+    <!-- Gold pill behind the selected icon (same gold in light and dark). -->
+    <style name="Widget.TibiMarche.BottomNav.ActiveIndicator"
+        parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:color">@color/tibia_gold</item>
+    </style>
+</resources>

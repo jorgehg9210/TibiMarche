@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/menu/menu_buyer_bottom_nav.xml
+    TibiaMarché - buyer bottom navigation (S4). Icons only: each title is the
+    icon's spoken description and long-press tooltip.
+    Market and Cart open screens; Account opens BuyerAccountSheet.
+-->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/nav_buyer_market"
+        android:icon="@drawable/ic_nav_market"
+        android:title="@string/nav_buyer_market" />
+    <item
+        android:id="@+id/nav_buyer_cart"
+        android:icon="@drawable/ic_nav_cart"
+        android:title="@string/nav_buyer_cart" />
+    <item
+        android:id="@+id/nav_buyer_account"
+        android:icon="@drawable/ic_nav_account"
+        android:title="@string/nav_buyer_account" />
+</menu>

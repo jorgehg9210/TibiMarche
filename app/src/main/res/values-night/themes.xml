@@ -1,7 +1,7 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <style name="Base.Theme.TibiMarche" parent="Theme.Material3.DayNight.NoActionBar">
-        <!-- Customize your dark theme here. -->
-        <!-- <item name="colorPrimary">@color/my_dark_primary</item> -->
-    </style>
+<resources>
+    <!-- TibiaMarché: intentionally empty. The single theme in
+         res/values/themes.xml serves both modes - every color it uses is a
+         tm_* semantic color, and res/values-night/colors.xml swaps those
+         to the dark palette. Add a style here ONLY if dark mode needs a
+         structural difference beyond colors (it replaces, not merges). -->
 </resources>

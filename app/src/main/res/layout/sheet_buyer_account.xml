@@ -1,0 +1,236 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/sheet_buyer_account.xml
+    TibiaMarché - buyer Account bottom sheet (S4), opened by the Account icon.
+    Email, currency spinner (+ example price), display mode (System / Light /
+    Dark), collapsible Update password section, Log out.
+    TODO(TBD "Change email on Android"): decide whether a collapsible
+    "Update email" section belongs here.
+-->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/tm_space_md"
+        android:paddingEnd="@dimen/tm_space_md"
+        android:paddingBottom="@dimen/tm_space_md">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <!-- ===== Signed-in email ===== -->
+        <TextView
+            android:id="@+id/tvSheetEmail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tm_text"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="buyer@tibiamarche.test" />
+
+        <!-- ===== Currency ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tm_space_md"
+            android:text="@string/account_currency"
+            android:textColor="@color/tm_text_muted"
+            android:textSize="13sp" />
+
+        <Spinner
+            android:id="@+id/spSheetCurrency"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="@dimen/tm_touch_target"
+            android:contentDescription="@string/account_currency" />
+
+        <TextView
+            android:id="@+id/tvSheetExamplePrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tm_gold"
+            android:textSize="13sp"
+            tools:text="Example: 10.00 CAD ≈ 7.20 USD" />
+
+        <TextView
+            android:id="@+id/tvSheetCurrencyStatus"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textSize="13sp"
+            android:visibility="gone"
+            tools:text="Currency saved."
+            tools:visibility="visible" />
+
+        <!-- ===== Display mode ===== -->
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tm_space_md"
+            android:layout_marginBottom="@dimen/tm_space_xs"
+            android:text="@string/account_display"
+            android:textColor="@color/tm_text_muted"
+            android:textSize="13sp" />
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/tgDisplayMode"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDisplaySystem"
+                style="@style/Widget.TibiMarche.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account_display_system" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDisplayLight"
+                style="@style/Widget.TibiMarche.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account_display_light" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnDisplayDark"
+                style="@style/Widget.TibiMarche.Button.Secondary"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account_display_dark" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <!-- ===== Update password (collapsible: tap the header) ===== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tm_stroke"
+            android:layout_marginTop="@dimen/tm_space_md"
+            android:background="@color/tm_border" />
+
+        <LinearLayout
+            android:id="@+id/rowPasswordHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/tm_touch_target"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account_update_password"
+                android:textColor="@color/tm_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/ivPasswordChevron"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_expand_more"
+                app:tint="@color/tm_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/groupPasswordFields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/account_current_password"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSheetOldPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:hint="@string/account_new_password"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSheetNewPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:hint="@string/account_confirm_password"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSheetConfirmPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="newPassword"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSheetSetPassword"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:text="@string/account_set_password" />
+
+            <TextView
+                android:id="@+id/tvSheetPasswordStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="Password updated."
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tm_stroke"
+            android:background="@color/tm_border" />
+
+        <!-- ===== Log out ===== -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSheetLogout"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tm_space_md"
+            android:backgroundTint="@color/tm_danger"
+            android:text="@string/account_logout"
+            android:textColor="@color/white" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

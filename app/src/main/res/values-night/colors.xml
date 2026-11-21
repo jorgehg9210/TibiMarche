@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TibiaMarché design sheet - DARK-mode semantic colors.
+     Overrides the tm_* names from res/values/colors.xml. -->
+<resources>
+    <color name="tm_bg">@color/tibia_ink</color>
+    <color name="tm_surface">@color/tibia_ink_panel</color>
+    <color name="tm_surface_alt">@color/tibia_ink_raised</color>
+    <color name="tm_text">@color/tibia_parchment</color>
+    <color name="tm_text_muted">#A6F1E8D2</color>                 <!-- 65% parchment -->
+    <color name="tm_border">#592E86DE</color>                     <!-- 35% arcane blue -->
+    <color name="tm_border_strong">#992E86DE</color>              <!-- 60% arcane blue -->
+    <color name="tm_primary">@color/tibia_gold</color>            <!-- buttons: gold bg -->
+    <color name="tm_on_primary">@color/tibia_ink</color>          <!-- ...navy text -->
+    <color name="tm_secondary">@color/tibia_blue</color>
+    <color name="tm_on_secondary">@color/tibia_ink</color>
+    <color name="tm_gold">@color/tibia_gold</color>
+    <color name="tm_danger">@color/tibia_red_light</color>
+    <color name="tm_success">@color/tibia_green</color>
+</resources>

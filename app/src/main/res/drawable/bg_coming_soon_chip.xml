@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- S4: gold-outlined label for "Coming in sprint N" (matches the web .tm-badge-rare). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="@android:color/transparent" />
+    <stroke
+        android:width="@dimen/tm_stroke"
+        android:color="@color/tibia_gold" />
+    <corners android:radius="3dp" />
+</shape>

@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/fragment_admin_bottom_nav.xml
+    TibiaMarché - admin bottom navigation bar (S4), used by AdminBottomNavFragment.
+    Add it to a screen with a FragmentContainerView at the bottom:
+      android:name="com.example.tibimarche.ui.nav.AdminBottomNavFragment"
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical">
+
+    <!-- Gold line on top of the bar -->
+    <View
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/tm_stroke_focus"
+        android:background="@color/tibia_gold" />
+
+    <com.google.android.material.bottomnavigation.BottomNavigationView
+        android:id="@+id/bottomNav"
+        style="@style/Widget.TibiMarche.BottomNav"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        app:menu="@menu/menu_admin_bottom_nav"
+        app:paddingBottomSystemWindowInsets="false" />
+</LinearLayout>

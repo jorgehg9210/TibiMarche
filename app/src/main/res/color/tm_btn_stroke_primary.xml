@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Primary (filled) button: invisible stroke that turns gold when
+     pressed / focused / hovered - the "gold outline" interaction. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_pressed="true" android:color="@color/tibia_gold" />
+    <item android:state_focused="true" android:color="@color/tibia_gold" />
+    <item android:state_hovered="true" android:color="@color/tibia_gold" />
+    <item android:color="@android:color/transparent" />
+</selector>
