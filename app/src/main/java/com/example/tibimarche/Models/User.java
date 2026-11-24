@@ -1,7 +1,9 @@
-package com.example.tibimarche.Models;
+package com.example.tibimarche.models;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
+
+import com.example.tibimarche.models.Role;
 
 /*
 //IMPORT once the FB DB is set up
@@ -19,16 +21,28 @@ public abstract class User {
         void onError(@NonNull String message);
     }
 
-    private final String id;     // Firebase Authentication UID
-    private String email;        // unique, acts as username
+    private String uid;     // Firebase Authentication UID
+    private final String email;        // unique, acts as username
 
-    protected User(@NonNull String id, @NonNull String email) {
-        this.id = id;
+    /*protected User(String uid, @NonNull String email) {
+        this.uid = uid;
         this.email = email;
+    }*/
+
+    protected User(String uid, String email) {
+        this.uid = uid;
+        this.email = normalizeEmail(email);
     }
 
-    public String getId() {
-        return id;
+    // Returns role admin or buyer
+    public abstract Role getRole();
+
+    public static String normalizeEmail(String email) {
+        return email == null ? "" : email.trim().toLowerCase();
+    }
+
+    public String getUid() {
+        return uid;
     }
 
     public String getEmail() {

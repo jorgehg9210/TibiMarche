@@ -1,4 +1,4 @@
-package com.example.tibimarche.Models;
+package com.example.tibimarche.models;
 
 ///temp model that we can place items from the API into until they are ready to be used as an item. this may get deleted later, depending on how items are added.
 public class API_Item {

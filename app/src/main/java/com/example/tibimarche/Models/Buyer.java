@@ -1,4 +1,4 @@
-package com.example.tibimarche.Models;
+package com.example.tibimarche.models;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -12,13 +12,22 @@ import java.util.ListIterator;
 
 public class Buyer extends User {
 
+    public Buyer(String uid, String email) {
+        super(uid, email);
+    }
+
+    @Override
+    public Role getRole() {
+        return Role.BUYER;
+    }
+
     /*
     protected Buyer(@NonNull String id, @NonNull String email) {
         super(id, email);
     }
     */
 
-    private Currency currency;
+    /*private Currency currency;
     private Cart cart;
     private List<Order> orders = new ArrayList<>();
 
@@ -85,7 +94,7 @@ public class Buyer extends User {
     public void addOrder(Order order){
         this.orders.add(order);
     }
-
+*/
 
 
 }
