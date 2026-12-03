@@ -59,6 +59,19 @@
             android:name=".ui.admin.AdminMaintenanceActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- 2026-12-02 (B): Edit Item, Gold rate, and the buyer Request an Item screen -->
+        <activity
+            android:name=".ui.admin.AdminEditItemActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.admin.AdminGoldRateActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.request.RequestItemActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".AdminHomeActivity"
             android:exported="false"

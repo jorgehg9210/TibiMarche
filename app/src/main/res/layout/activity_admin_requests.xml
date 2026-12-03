@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/activity_admin_requests.xml
+    Admin Requests (B, 2026-12-02): every open request on its own card with Fulfil and Dismiss
+    (decided 2026-12-02: individual requests on Android, no grouping).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/adminRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tm_bg"
+    tools:context=".ui.admin.AdminRequestsActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/tbAdmin"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/tm_surface"
+        app:title="@string/admin_requests_title"
+        app:titleTextColor="@color/tm_text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvRequests"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:padding="@dimen/tm_space_md"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/adminBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbAdmin"
+        tools:listitem="@layout/item_admin_request" />
+
+    <TextView
+        android:id="@+id/tvRequestsEmpty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/tm_space_lg"
+        android:gravity="center"
+        android:text="@string/admin_requests_empty"
+        android:textColor="@color/tm_text_muted"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbAdmin" />
+
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/adminBottomNav"
+        android:name="com.example.tibimarche.ui.nav.AdminBottomNavFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

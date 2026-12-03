@@ -3,6 +3,8 @@ package com.example.tibimarche;
 import android.app.Application;
 
 import com.example.tibimarche.ui.account.DisplayModePrefs;
+import com.google.firebase.database.DatabaseException;
+import com.google.firebase.database.FirebaseDatabase;
 
 /**
  * S4: app-wide start-up. Registered in AndroidManifest.xml (android:name).
@@ -14,5 +16,13 @@ public class TibiaMarcheApp extends Application {
     public void onCreate() {
         super.onCreate();
         DisplayModePrefs.apply(this);
+
+        // Keep an offline copy of the Realtime Database (decided 2026-11-21). Must run before any other
+        // database call, so it lives here, before the first screen.
+        try {
+            FirebaseDatabase.getInstance().setPersistenceEnabled(true);
+        } catch (DatabaseException alreadyInUse) {
+            // Already enabled or the database was used first: nothing to do.
+        }
     }
 }

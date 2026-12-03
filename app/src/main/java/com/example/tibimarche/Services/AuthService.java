@@ -3,7 +3,7 @@ package com.example.tibimarche.Services;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import com.example.tibimarche.Models.User;
+import com.example.tibimarche.models.User;
 
 /**
  * S3 [Android] Account page - authentication boundary.

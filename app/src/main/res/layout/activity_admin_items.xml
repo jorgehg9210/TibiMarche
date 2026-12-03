@@ -1,0 +1,118 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/activity_admin_items.xml
+    Admin "Items Available" (All Items), from the Android admin items wireframe (B, 2026-12-02).
+    Filter button + search, a list of item cards (item_admin_item.xml), and the admin bottom bar.
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/adminRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tm_bg"
+    tools:context=".ui.admin.AdminItemsActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/tbAdmin"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/tm_surface"
+        app:title="@string/admin_items_title"
+        app:titleTextColor="@color/tm_text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ImageButton
+        android:id="@+id/btnItemsFilter"
+        android:layout_width="@dimen/tm_touch_target"
+        android:layout_height="@dimen/tm_touch_target"
+        android:layout_marginStart="@dimen/tm_space_sm"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/admin_items_filter"
+        android:src="@android:drawable/ic_menu_sort_by_size"
+        app:tint="@color/tm_secondary"
+        app:layout_constraintBottom_toBottomOf="@id/etItemsSearch"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="@id/etItemsSearch" />
+
+    <EditText
+        android:id="@+id/etItemsSearch"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/tm_space_xs"
+        android:layout_marginTop="@dimen/tm_space_sm"
+        android:layout_marginEnd="@dimen/tm_space_md"
+        android:background="@drawable/bg_input"
+        android:drawableStart="@android:drawable/ic_menu_search"
+        android:drawablePadding="6dp"
+        android:hint="@string/admin_items_search"
+        android:importantForAutofill="no"
+        android:inputType="text"
+        android:maxLines="1"
+        android:minHeight="@dimen/tm_touch_target"
+        android:paddingStart="10dp"
+        android:paddingEnd="14dp"
+        android:textColor="#000000"
+        android:textColorHint="#555555"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toEndOf="@id/btnItemsFilter"
+        app:layout_constraintTop_toBottomOf="@id/tbAdmin" />
+
+    <TextView
+        android:id="@+id/tvItemsNotice"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="@dimen/tm_space_md"
+        android:layout_marginTop="@dimen/tm_space_sm"
+        android:layout_marginEnd="@dimen/tm_space_md"
+        android:textColor="@color/tm_text_muted"
+        android:textSize="14sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/etItemsSearch"
+        tools:text="@string/admin_items_gold_missing"
+        tools:visibility="visible" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rvItems"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:clipToPadding="false"
+        android:paddingStart="@dimen/tm_space_md"
+        android:paddingTop="@dimen/tm_space_sm"
+        android:paddingEnd="@dimen/tm_space_md"
+        android:paddingBottom="@dimen/tm_space_md"
+        app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"
+        app:layout_constraintBottom_toTopOf="@id/adminBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvItemsNotice"
+        tools:listitem="@layout/item_admin_item" />
+
+    <TextView
+        android:id="@+id/tvItemsEmpty"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_margin="@dimen/tm_space_lg"
+        android:gravity="center"
+        android:textColor="@color/tm_text_muted"
+        android:textSize="16sp"
+        android:visibility="gone"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tvItemsNotice"
+        tools:text="@string/admin_items_empty" />
+
+    <!-- ===== Admin bottom bar (S4 fragment) ===== -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/adminBottomNav"
+        android:name="com.example.tibimarche.ui.nav.AdminBottomNavFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

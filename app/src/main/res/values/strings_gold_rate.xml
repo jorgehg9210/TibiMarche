@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin Gold rate screen (B, 2026-12-02). TODO(B): revisit where it lives long-term (project Todo). -->
+<resources>
+    <string name="admin_menu_gold_rate">Gold rate</string>
+    <string name="gold_rate_title">Gold rate</string>
+    <string name="gold_rate_explain">How many Canadian dollars 1,000,000 gold is worth. Used to work out break-even prices.</string>
+    <string name="gold_rate_current">Current rate: %1$s</string>
+    <string name="gold_rate_current_value">$%1$s CAD per 1,000,000 gold</string>
+    <string name="gold_rate_not_set">not set</string>
+    <string name="gold_rate_new">New rate (CAD per 1,000,000 gold)</string>
+    <string name="gold_rate_save">Save</string>
+    <string name="gold_rate_invalid">Enter a gold rate greater than 0.</string>
+</resources>

@@ -14,8 +14,8 @@ import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 
-import com.example.tibimarche.Models.Currency;
-import com.example.tibimarche.Models.User;
+import com.example.tibimarche.models.Currency;
+import com.example.tibimarche.models.User;
 import com.example.tibimarche.Services.AuthService;
 import com.example.tibimarche.Services.CurrencyService;
 import com.example.tibimarche.Services.ServiceLocator;

@@ -1,0 +1,136 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/activity_request_item.xml
+    Buyer "Request an Item" (B, 2026-12-02), from the Android wireframe: item dropdown, server
+    dropdown, where to send the notification, Submit. Opened from the Market screen's toolbar.
+    Items come from the hardcoded ItemNameList (decided 2026-12-02).
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/requestRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/tm_bg"
+    tools:context=".ui.request.RequestItemActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/tbRequest"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        android:background="@color/tm_surface"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:title="@string/request_title"
+        app:titleTextColor="@color/tm_text"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/buyerBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbRequest">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/tm_space_md">
+
+            <TextView
+                style="@style/TextAppearance.Material3.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/request_item_label"
+                android:textColor="@color/tm_text" />
+
+            <Spinner
+                android:id="@+id/spRequestItem"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tm_touch_target"
+                android:layout_marginTop="@dimen/tm_space_xs" />
+
+            <TextView
+                style="@style/TextAppearance.Material3.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:text="@string/request_server_label"
+                android:textColor="@color/tm_text" />
+
+            <Spinner
+                android:id="@+id/spRequestServer"
+                android:layout_width="match_parent"
+                android:layout_height="@dimen/tm_touch_target"
+                android:layout_marginTop="@dimen/tm_space_xs" />
+
+            <TextView
+                style="@style/TextAppearance.Material3.LabelLarge"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:text="@string/request_notify_label"
+                android:textColor="@color/tm_text" />
+
+            <RadioGroup
+                android:id="@+id/rgRequestNotify"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:checkedButton="@+id/rbRequestAccount">
+
+                <RadioButton
+                    android:id="@+id/rbRequestAccount"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/tm_text"
+                    tools:text="Send notification to buyer@tibiamarche.test" />
+
+                <RadioButton
+                    android:id="@+id/rbRequestAlt"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/request_notify_alt"
+                    android:textColor="@color/tm_text" />
+            </RadioGroup>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/tm_space_xl"
+                android:hint="@string/request_alt_email_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRequestAltEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:enabled="false"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnRequestSubmit"
+                style="@style/Widget.TibiMarche.Button"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="@dimen/tm_space_lg"
+                android:minWidth="160dp"
+                android:text="@string/request_submit" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- ===== Buyer bottom bar (S4 fragment); Market is highlighted, as in the wireframe ===== -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/buyerBottomNav"
+        android:name="com.example.tibimarche.ui.nav.BuyerBottomNavFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

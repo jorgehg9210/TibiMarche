@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin All Items and Edit Item screens (B, 2026-12-02). -->
+<resources>
+    <string name="admin_items_title">Items Available</string>
+    <string name="admin_items_search">Search</string>
+    <string name="admin_items_filter">Filter items</string>
+    <string name="admin_items_filter_coming">The item filter comes with the buyer Catalog filter (J).</string>
+    <string name="admin_items_empty">There are no items yet. Use + to list the first one.</string>
+    <string name="admin_items_no_match">No items match your search.</string>
+    <string name="admin_items_gold_missing">The gold rate is not set, so break-even prices show as n/a. Set it from the menu (Gold rate).</string>
+    <string name="admin_items_more">Show actions for %1$s</string>
+    <string name="admin_items_price">Price: $%1$s CAD</string>
+    <string name="admin_items_server">Server: %1$s</string>
+    <string name="admin_items_gold">Gold paid: %1$s gp</string>
+    <string name="admin_items_break_even">Break even: %1$s</string>
+    <string name="admin_items_change_price">Change Price</string>
+    <string name="admin_items_edit">Edit</string>
+    <string name="admin_items_hold">Hold</string>
+    <string name="admin_items_release">Release</string>
+    <string name="admin_items_delete">Delete</string>
+    <string name="admin_items_new_price">New price (CAD)</string>
+    <string name="admin_items_save">Save</string>
+    <string name="admin_items_price_invalid">Enter a new price greater than 0.</string>
+    <string name="admin_items_delete_title">Delete item?</string>
+    <string name="admin_items_delete_message">Delete \"%1$s\"? This cannot be undone.</string>
+    <string name="admin_items_cancel">Cancel</string>
+    <string name="admin_items_hold_only_available">Only an Available item can be put on hold.</string>
+    <string name="not_available">n/a</string>
+
+    <string name="admin_edit_title">Edit Item</string>
+    <string name="admin_edit_status">Status: %1$s</string>
+    <string name="admin_edit_item">Item</string>
+    <string name="admin_edit_server">Server</string>
+    <string name="admin_edit_level">Level</string>
+    <string name="admin_edit_gold_paid">Gold paid</string>
+    <string name="admin_edit_break_even">Break even price</string>
+    <string name="admin_edit_profit">% profit</string>
+    <string name="admin_edit_set_price">Set price (CAD)</string>
+    <string name="admin_edit_use_profit">Use profit price</string>
+    <string name="admin_edit_save">Save</string>
+    <string name="admin_edit_level_invalid">Level must be between 1 and 5000.</string>
+    <string name="admin_edit_price_invalid">Price must be greater than 0.</string>
+    <string name="admin_edit_gone">That item no longer exists.</string>
+    <string name="admin_edit_no_rate">The gold rate is not set, so prices cannot be calculated.</string>
+</resources>

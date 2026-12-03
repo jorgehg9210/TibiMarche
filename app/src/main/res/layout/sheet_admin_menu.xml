@@ -2,7 +2,7 @@
 <!--
     res/layout/sheet_admin_menu.xml
     TibiaMarché - admin Menu bottom sheet (S4), opened by the ≡ icon.
-    Buttons: All items, Requests, Maintenance, Account.
+    Buttons: All items, Requests, Maintenance, Gold rate (added 2026-12-02), Account.
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -47,6 +47,18 @@
         android:gravity="start|center_vertical"
         android:text="@string/admin_menu_maintenance"
         app:icon="@drawable/ic_menu_maintenance"
+        app:iconTint="@color/tm_secondary" />
+
+    <!-- Added 2026-12-02. TODO(B): revisit where the gold rate screen lives long-term (project Todo). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMenuGoldRate"
+        style="@style/Widget.TibiMarche.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tm_space_sm"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_menu_gold_rate"
+        app:icon="@drawable/ic_menu_gold_rate"
         app:iconTint="@color/tm_secondary" />
 
     <com.google.android.material.button.MaterialButton

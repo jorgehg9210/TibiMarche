@@ -1,0 +1,224 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_admin_item.xml
+    One card in the admin All Items list (B, 2026-12-02), from the wireframe:
+    picture, name, status chip, price, server, and a button that opens the action rows:
+    Change Price, Edit, Hold/Release, Delete, plus the New Price row and gold details.
+-->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    style="@style/Widget.TibiMarche.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/tm_space_sm">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/tm_space_md">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <!-- TODO(B - UI pass): load Item.img (a URL). No image library is in the project yet. -->
+            <ImageView
+                android:id="@+id/ivItemPicture"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@color/tm_surface_alt"
+                android:contentDescription="@null"
+                android:padding="@dimen/tm_space_sm"
+                android:src="@android:drawable/ic_menu_gallery"
+                app:tint="@color/tm_text_muted" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/tm_space_md"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tvItemName"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:textColor="@color/tm_text"
+                        android:textSize="16sp"
+                        android:textStyle="bold"
+                        tools:text="Magic Plate Armor" />
+
+                    <TextView
+                        android:id="@+id/tvItemStatus"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="@dimen/tm_space_sm"
+                        android:background="@drawable/bg_chip"
+                        android:backgroundTint="@color/tm_surface_alt"
+                        android:paddingStart="@dimen/tm_space_sm"
+                        android:paddingTop="2dp"
+                        android:paddingEnd="@dimen/tm_space_sm"
+                        android:paddingBottom="2dp"
+                        android:textSize="12sp"
+                        android:textStyle="bold"
+                        tools:text="Available" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvItemPrice"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textColor="@color/tm_gold"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="Price: $12.00 CAD" />
+
+                <TextView
+                    android:id="@+id/tvItemServer"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/tm_text_muted"
+                    android:textSize="13sp"
+                    tools:text="Server: Antica" />
+            </LinearLayout>
+
+            <ImageButton
+                android:id="@+id/btnItemMore"
+                android:layout_width="@dimen/tm_touch_target"
+                android:layout_height="@dimen/tm_touch_target"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_expand_more"
+                app:tint="@color/tm_secondary"
+                tools:ignore="ContentDescription" />
+        </LinearLayout>
+
+        <!-- ===== Opened by the arrow button ===== -->
+        <LinearLayout
+            android:id="@+id/llItemActions"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tm_space_sm"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <TextView
+                android:id="@+id/tvItemGold"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tm_text"
+                android:textSize="13sp"
+                tools:text="Gold paid: 1,000,000 gp  ·  Break even: $25.00 CAD" />
+
+            <TextView
+                android:id="@+id/tvItemLocked"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_xs"
+                android:textColor="@color/tm_danger"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="This item is in a buyer's cart, so it cannot be changed or deleted right now."
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnItemChangePrice"
+                    style="@style/Widget.TibiMarche.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/admin_items_change_price" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnItemEdit"
+                    style="@style/Widget.TibiMarche.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/tm_space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/admin_items_edit" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_xs"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnItemHold"
+                    style="@style/Widget.TibiMarche.Button.Secondary"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/admin_items_hold" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnItemDelete"
+                    style="@style/Widget.TibiMarche.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/tm_space_sm"
+                    android:layout_weight="1"
+                    android:backgroundTint="@color/tm_danger"
+                    android:text="@string/admin_items_delete"
+                    android:textColor="@color/white" />
+            </LinearLayout>
+
+            <!-- ===== Opened by Change Price ===== -->
+            <LinearLayout
+                android:id="@+id/llItemNewPrice"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:hint="@string/admin_items_new_price"
+                    app:prefixText="$">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/etItemNewPrice"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:imeOptions="actionDone"
+                        android:importantForAutofill="no"
+                        android:inputType="numberDecimal" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnItemSavePrice"
+                    style="@style/Widget.TibiMarche.Button.Secondary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/tm_space_sm"
+                    android:text="@string/admin_items_save" />
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

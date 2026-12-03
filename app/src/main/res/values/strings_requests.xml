@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Item requests: buyer form and admin list (B, 2026-12-02). -->
+<resources>
+    <!-- Admin list -->
+    <string name="admin_requests_title">Requests</string>
+    <string name="admin_requests_empty">There are no open requests.</string>
+    <string name="admin_requests_date">Requested %1$s</string>
+    <string name="admin_requests_notify">Notify: %1$s</string>
+    <string name="admin_requests_fulfil">Fulfil</string>
+    <string name="admin_requests_dismiss">Dismiss</string>
+
+    <!-- Buyer form -->
+    <string name="request_title">Request an Item</string>
+    <string name="request_menu">Request an item</string>
+    <string name="request_item_hint">-- ITEM --</string>
+    <string name="request_server_hint">-- SERVER --</string>
+    <string name="request_item_label">Item</string>
+    <string name="request_server_label">Server</string>
+    <string name="request_notify_label">Notify me</string>
+    <string name="request_notify_account">Send notification to %1$s</string>
+    <string name="request_notify_account_plain">Send notification to my account email</string>
+    <string name="request_notify_alt">Send to:</string>
+    <string name="request_alt_email_hint">Alternative Email</string>
+    <string name="request_submit">Submit</string>
+    <string name="request_choose_item">Choose an item.</string>
+    <string name="request_choose_server">Choose a server.</string>
+    <string name="request_alt_email_invalid">Enter a valid email address.</string>
+    <string name="request_no_email">Your account has no email, so enter one under Send to.</string>
+</resources>

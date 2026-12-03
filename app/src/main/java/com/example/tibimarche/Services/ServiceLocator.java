@@ -5,13 +5,11 @@ import androidx.annotation.NonNull;
 /**
  * Single place the app gets its services from.
  *
- * While the Firebase work (J - S1/S2) and the Frankfurter work (B - S2) are
- * not merged, every service here is an in-memory stub. Swapping a stub for the
- * real implementation happens HERE and nowhere else:
- *
- *   authService     = new FirebaseAuthService();      // J - S1/S2
- *   userRepository  = new FirestoreUserRepository();  // J - S1
- *   currencyService = new FrankfurterCurrencyService(); // B - S2
+ * 2026-12-02: the stubs are swapped for the real services:
+ *   auth()     -> FirebaseAuthService      (Firebase Auth; role from J's SessionManager)
+ *   users()    -> RealtimeUserRepository   (users/{uid}/currency)
+ *   currency() -> RatesCurrencyService     (exchangeRates/latest, written by the web app)
+ * The Stub* classes are no longer used. TODO(B): delete them once the real services are tested.
  */
 public final class ServiceLocator {
 
@@ -25,7 +23,7 @@ public final class ServiceLocator {
     @NonNull
     public static synchronized AuthService auth() {
         if (authService == null) {
-            authService = new StubAuthService();
+            authService = new FirebaseAuthService();
         }
         return authService;
     }
@@ -33,7 +31,7 @@ public final class ServiceLocator {
     @NonNull
     public static synchronized UserRepository users() {
         if (userRepository == null) {
-            userRepository = new StubUserRepository();
+            userRepository = new RealtimeUserRepository();
         }
         return userRepository;
     }
@@ -41,7 +39,7 @@ public final class ServiceLocator {
     @NonNull
     public static synchronized CurrencyService currency() {
         if (currencyService == null) {
-            currencyService = new StubCurrencyService();
+            currencyService = new RatesCurrencyService();
         }
         return currencyService;
     }

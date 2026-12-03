@@ -2,7 +2,7 @@ package com.example.tibimarche.Services;
 
 import androidx.annotation.NonNull;
 
-import com.example.tibimarche.Models.Currency;
+import com.example.tibimarche.models.Currency;
 
 import java.util.EnumMap;
 import java.util.Locale;

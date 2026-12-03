@@ -74,10 +74,13 @@ public class MainActivity extends AppCompatActivity {
                 SessionManager.getInstance().setCurrentUser(user);
 
                 Intent intent;
+                // 2026-12-02 (B, agreed with the project owner): after sign-in, admins open the Deliveries
+                // screen and buyers the Market screen, which carry the bottom navigation bars. Only the two
+                // targets changed; J's AdminHomeActivity and BuyerHomeActivity are kept, just not opened here.
                 if (user.getRole() == Role.ADMIN) {
-                    intent = new Intent(MainActivity.this, AdminHomeActivity.class);
+                    intent = new Intent(MainActivity.this, AdminDeliveriesActivity.class);
                 } else {
-                    intent = new Intent(MainActivity.this, BuyerHomeActivity.class);
+                    intent = new Intent(MainActivity.this, MarketUser.class);
                 }
                 startActivity(intent);
                 etPassword.setText("");
@@ -110,7 +113,6 @@ public class MainActivity extends AppCompatActivity {
                 Toast.makeText(MainActivity.this, message, Toast.LENGTH_SHORT).show();
             }
         });
-        btnLogin.setOnClickListener(v -> logIn());
     }
 
     /**

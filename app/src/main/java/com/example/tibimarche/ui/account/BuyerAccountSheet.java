@@ -21,8 +21,8 @@ import androidx.core.content.ContextCompat;
 import androidx.core.view.ViewCompat;
 
 import com.example.tibimarche.MainActivity;
-import com.example.tibimarche.Models.Currency;
-import com.example.tibimarche.Models.User;
+import com.example.tibimarche.models.Currency;
+import com.example.tibimarche.models.User;
 import com.example.tibimarche.R;
 import com.example.tibimarche.Services.AuthService;
 import com.example.tibimarche.Services.CurrencyService;

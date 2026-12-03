@@ -2,8 +2,8 @@ package com.example.tibimarche.Services;
 
 import androidx.annotation.NonNull;
 
-import com.example.tibimarche.Models.Currency;
-import com.example.tibimarche.Models.User;
+import com.example.tibimarche.models.Currency;
+import com.example.tibimarche.models.User;
 
 /**
  * S3 [Android] Account page - profile data boundary (users/{uid} document).
@@ -22,4 +22,8 @@ public interface UserRepository {
 
     /** Last saved currency for this user (CAD when nothing is saved yet). */
     @NonNull Currency getCurrency(@NonNull String uid);
+
+    /** Loads the saved currency into memory so getCurrency() can answer right away. Call after login. */
+    default void preload(@NonNull String uid) {
+    }
 }

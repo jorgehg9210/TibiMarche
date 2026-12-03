@@ -1,5 +1,6 @@
 package com.example.tibimarche;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.widget.TextView;
 
@@ -9,6 +10,8 @@ import androidx.appcompat.app.AppCompatActivity;
 import com.example.tibimarche.Services.AuthService;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.ui.nav.BottomNavHost;
+import com.example.tibimarche.ui.request.RequestItemActivity;
+import com.google.android.material.appbar.MaterialToolbar;
 
 public class MarketUser extends AppCompatActivity implements BottomNavHost {
 
@@ -31,6 +34,23 @@ public class MarketUser extends AppCompatActivity implements BottomNavHost {
 
         // S4: navigation moved from the S3 toolbar menu to the buyer bottom bar
         // (BuyerBottomNavFragment in activity_market_user.xml).
+
+        // 2026-12-02: toolbar button that opens the buyer Request an Item screen.
+        MaterialToolbar toolbar = findViewById(R.id.tbMarket);
+        toolbar.inflateMenu(R.menu.menu_market);
+        toolbar.setOnMenuItemClickListener(item -> {
+            if (item.getItemId() == R.id.action_request_item) {
+                startActivity(new Intent(this, RequestItemActivity.class));
+                return true;
+            }
+            return false;
+        });
+
+        // Load the buyer's saved currency so the Account sheet shows it right away.
+        String uid = auth.getCurrentUid();
+        if (uid != null) {
+            ServiceLocator.users().preload(uid);
+        }
     }
 
     @Override
