@@ -16,3 +16,11 @@ local.properties
 
 # Accidental nested clone of this repo
 /TibiMarche/
+
+# Per-machine Android Studio settings
+/.idea/misc.xml
+/.idea/deploymentTargetSelector.xml
+/.idea/deviceManager.xml
+/.idea/deviceHardwareInput.xml
+/.idea/appInsightsSettings.xml
+/.idea/claudeCodeEditorTabs.xml
