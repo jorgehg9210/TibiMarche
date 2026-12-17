@@ -105,6 +105,9 @@ public class AccountActivity extends AppCompatActivity implements BottomNavHost 
             // The admin bar is for admins only.
             findViewById(R.id.accountBottomNav).setVisibility(View.GONE);
         }
+        // Change password and Change email start collapsed; tap the title to open.
+        setUpCollapsible(R.id.rowPasswordHeader, R.id.groupPasswordFields, R.id.ivPasswordChevron);
+        setUpCollapsible(R.id.rowEmailHeader, R.id.groupEmailFields, R.id.ivEmailChevron);
         setUpChangePassword();
         setUpChangeEmail();
 
@@ -113,6 +116,22 @@ public class AccountActivity extends AppCompatActivity implements BottomNavHost 
             auth.signOut();
             goToEntryScreen();
         });
+    }
+
+    /** Closed by default; tapping the title row opens or closes the section. */
+    private void setUpCollapsible(int headerId, int groupId, int chevronId) {
+        View header = findViewById(headerId);
+        View group = findViewById(groupId);
+        android.widget.ImageView chevron = findViewById(chevronId);
+        applyExpanded(header, group, chevron, false);
+        header.setOnClickListener(v ->
+                applyExpanded(header, group, chevron, group.getVisibility() != View.VISIBLE));
+    }
+
+    private static void applyExpanded(View header, View group, android.widget.ImageView chevron, boolean expanded) {
+        group.setVisibility(expanded ? View.VISIBLE : View.GONE);
+        chevron.setRotation(expanded ? 180f : 0f);
+        androidx.core.view.ViewCompat.setStateDescription(header, expanded ? "Expanded" : "Collapsed");
     }
 
     /** S4: no icon in the admin bar is highlighted on this screen. */

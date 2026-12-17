@@ -4,6 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.tibimarche.models.Status;
+import com.example.tibimarche.models.Vocation;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -13,7 +14,9 @@ import com.google.firebase.database.Transaction;
 import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 import java.util.concurrent.atomic.AtomicBoolean;
 import java.util.concurrent.atomic.AtomicReference;
 
@@ -92,6 +95,139 @@ public final class ItemRepository {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 listener.onError("Could not load the item. Check your connection.");
+            }
+        });
+    }
+
+    /** What the Add Item screen sends to {@link #add}. */
+    public static final class NewItem {
+        @NonNull public final String name;
+        @NonNull public final String server;
+        public final int level;
+        public final long goldPaid;
+        public final double price;
+        @NonNull public final String img;
+        @NonNull public final String description;
+        @NonNull public final List<Vocation> vocations;
+        @NonNull public final String sellerUid;
+
+        public NewItem(@NonNull String name, @NonNull String server, int level, long goldPaid, double price,
+                       @NonNull String img, @NonNull String description,
+                       @NonNull List<Vocation> vocations, @NonNull String sellerUid) {
+            this.name = name;
+            this.server = server;
+            this.level = level;
+            this.goldPaid = goldPaid;
+            this.price = price;
+            this.img = img;
+            this.description = description;
+            this.vocations = vocations;
+            this.sellerUid = sellerUid;
+        }
+    }
+
+    /**
+     * Adds a new item as items/{n} (status Available). The website reads whole-number ids, so n comes from
+     * the counter meta/nextItemId, which is moved past the highest id already in items/ (the website or an
+     * older app may have added some without it). The item itself is written in a transaction that refuses
+     * to replace a node that already exists.
+     */
+    public void add(@NonNull NewItem newItem, @NonNull ResultCallback callback) {
+        root.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                long highest = 0;
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    String key = child.getKey();
+                    try {
+                        highest = Math.max(highest, Long.parseLong(key == null ? "" : key));
+                    } catch (NumberFormatException ignored) {
+                        // not a whole-number id: does not affect the counter
+                    }
+                }
+                takeNextId(highest, newItem, callback);
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                callback.onDone(false, NETWORK_ERROR);
+            }
+        });
+    }
+
+    private void takeNextId(long highest, @NonNull NewItem newItem, @NonNull ResultCallback callback) {
+        DatabaseReference counter = FirebaseDatabase.getInstance().getReference("meta").child("nextItemId");
+        AtomicReference<Long> taken = new AtomicReference<>(null);
+        counter.runTransaction(new Transaction.Handler() {
+            @NonNull
+            @Override
+            public Transaction.Result doTransaction(@NonNull MutableData data) {
+                Long current = data.getValue(Long.class);
+                long next = Math.max(current == null ? 0 : current, highest) + 1;
+                taken.set(next);
+                data.setValue(next);
+                return Transaction.success(data);
+            }
+
+            @Override
+            public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot snapshot) {
+                Long id = taken.get();
+                if (error != null || !committed || id == null) {
+                    callback.onDone(false, NETWORK_ERROR);
+                    return;
+                }
+                writeNew(id, newItem, callback);
+            }
+        });
+    }
+
+    private void writeNew(long id, @NonNull NewItem newItem, @NonNull ResultCallback callback) {
+        double rounded = Math.round(newItem.price * 100.0) / 100.0;
+        List<String> vocationNames = new ArrayList<>();
+        for (Vocation vocation : newItem.vocations) {
+            vocationNames.add(vocation.name());
+        }
+        // Old single field, so readers that do not know the list yet keep working (the website until W1 ends).
+        String single = newItem.vocations.size() == 1 ? newItem.vocations.get(0).name() : Vocation.ANY.name();
+
+        Map<String, Object> values = new HashMap<>();
+        values.put("id", id);
+        values.put("name", newItem.name);
+        values.put("img", newItem.img);
+        values.put("price", rounded);
+        values.put("server", newItem.server);
+        values.put("description", newItem.description);
+        values.put("level", newItem.level);
+        values.put("goldPaid", newItem.goldPaid);
+        values.put("vocations", vocationNames);
+        values.put("vocation", single);
+        values.put("status", Status.Available.name());
+        values.put("sellerUid", newItem.sellerUid);
+
+        AtomicBoolean exists = new AtomicBoolean(false);
+        root.child(String.valueOf(id)).runTransaction(new Transaction.Handler() {
+            @NonNull
+            @Override
+            public Transaction.Result doTransaction(@NonNull MutableData data) {
+                if (data.getValue() != null) {
+                    exists.set(true);
+                    return Transaction.abort();
+                }
+                data.setValue(values);
+                return Transaction.success(data);
+            }
+
+            @Override
+            public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot snapshot) {
+                if (error != null) {
+                    callback.onDone(false, NETWORK_ERROR);
+                } else if (!committed) {
+                    callback.onDone(false, exists.get()
+                            ? "That item number was just taken. Please press Save again."
+                            : "Nothing was saved.");
+                } else {
+                    callback.onDone(true, "Item added.");
+                }
             }
         });
     }

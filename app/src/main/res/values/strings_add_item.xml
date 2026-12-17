@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Admin Add Item screen (A12). -->
+<resources>
+    <string name="add_item_title">New Item</string>
+    <string name="add_item_pick_item">-- ITEM --</string>
+    <string name="add_item_pick_server">-- SERVER --</string>
+    <string name="add_item_item">Item</string>
+    <string name="add_item_server">Server</string>
+    <string name="add_item_level">Level</string>
+    <string name="add_item_gold_paid">Gold paid</string>
+    <string name="add_item_image_url">Image URL (optional)</string>
+    <string name="add_item_description">Description (optional)</string>
+    <string name="add_item_vocations">Vocations</string>
+    <string name="add_item_break_even">Break even price</string>
+    <string name="add_item_profit">% profit</string>
+    <string name="add_item_use_profit">Use profit price</string>
+    <string name="add_item_set_price">Set price (CAD)</string>
+    <string name="add_item_save">Save</string>
+    <string name="add_item_no_rate">The gold rate is not set, so prices cannot be calculated. You can still type a price.</string>
+    <string name="add_item_item_required">Choose an item.</string>
+    <string name="add_item_server_required">Choose a server.</string>
+    <string name="add_item_level_invalid">Level must be between 1 and 5000.</string>
+    <string name="add_item_gold_invalid">Gold paid must be a whole number of 0 or more.</string>
+    <string name="add_item_price_invalid">Price must be greater than 0.</string>
+    <string name="add_item_vocation_required">Choose at least one vocation.</string>
+    <string name="add_item_image_invalid">The image link must start with http:// or https://.</string>
+    <string name="add_item_saved">Item added.</string>
+</resources>
