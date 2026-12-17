@@ -13,6 +13,7 @@ import com.google.firebase.database.ValueEventListener;
 import java.util.EnumMap;
 import java.util.Locale;
 import java.util.Map;
+import java.util.concurrent.CopyOnWriteArrayList;
 
 /**
  * Real {@link CurrencyService} (replaces StubCurrencyService, 2026-12-02).
@@ -28,6 +29,7 @@ public class RatesCurrencyService implements CurrencyService {
     private static final String PATH = "exchangeRates/latest";
 
     private volatile boolean ready = false;
+    private final CopyOnWriteArrayList<Runnable> listeners = new CopyOnWriteArrayList<>();
 
     public RatesCurrencyService() {
         FirebaseDatabase.getInstance().getReference(PATH).addValueEventListener(new ValueEventListener() {
@@ -47,6 +49,9 @@ public class RatesCurrencyService implements CurrencyService {
                 if (rates.size() == Currency.values().length - 1) {
                     Currency.setRates(rates);
                     ready = true;
+                    for (Runnable listener : listeners) {
+                        listener.run();
+                    }
                 }
             }
 
@@ -55,6 +60,16 @@ public class RatesCurrencyService implements CurrencyService {
                 Log.w(TAG, "Could not read exchange rates: " + error.getMessage());
             }
         });
+    }
+
+    @Override
+    public void addRatesListener(@NonNull Runnable listener) {
+        listeners.addIfAbsent(listener);
+    }
+
+    @Override
+    public void removeRatesListener(@NonNull Runnable listener) {
+        listeners.remove(listener);
     }
 
     /** True once real rates have loaded. */
