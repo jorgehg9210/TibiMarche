@@ -66,6 +66,14 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
     private TextView tvPasswordStatus;
     private TextView tvEmailStatus;
 
+    /** The currency whose example price is on screen, so it can be redrawn when rates arrive. */
+    private Currency shownCurrency = Currency.CAD;
+    private final Runnable ratesListener = () -> {
+        if (isAdded()) {
+            updateExamplePrice(shownCurrency);
+        }
+    };
+
     /** Ignore the spinner's automatic first selection. */
     private boolean currencySpinnerReady = false;
 
@@ -89,11 +97,18 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
         tvEmailStatus = view.findViewById(R.id.tvSheetEmailStatus);
 
         setUpCurrency(view);
+        currencyService.addRatesListener(ratesListener);
         setUpDisplayMode(view);
         setUpPasswordSection(view);
         setUpEmailSection(view);
 
         view.findViewById(R.id.btnSheetLogout).setOnClickListener(v -> logOut());
+    }
+
+    @Override
+    public void onDestroyView() {
+        currencyService.removeRatesListener(ratesListener);
+        super.onDestroyView();
     }
 
     /** Open fully expanded: the sheet is taller than the default peek height. */
@@ -161,6 +176,7 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
     }
 
     private void updateExamplePrice(@NonNull Currency target) {
+        shownCurrency = target;
         String converted = currencyService.formatConverted(EXAMPLE_PRICE_CAD, target);
         tvExamplePrice.setText(String.format(Locale.CANADA, "Example: %.2f CAD ≈ %s",
                 EXAMPLE_PRICE_CAD, converted));

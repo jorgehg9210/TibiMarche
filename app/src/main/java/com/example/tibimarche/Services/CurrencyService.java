@@ -5,14 +5,10 @@ import androidx.annotation.NonNull;
 import com.example.tibimarche.models.Currency;
 
 /**
- * S3 [Android] Account page - currency conversion boundary.
+ * Currency conversion boundary (A4).
  *
- * TODO(B - S2 "[Android] Currency conversion with Frankfurter API"): replace
- * {@link StubCurrencyService} with the real service that fetches CAD-based
- * rates from the Frankfurter API, stores them (Currency.setRates + Firestore
- * cache per the UML ExchangeRate/ExchangeRateService design), and refreshes on
- * the Admin's manual request. The Account screen only calls the two methods
- * below, so it will not need to change.
+ * {@link RatesCurrencyService} is the real implementation: it only reads the rates the web app stores
+ * in exchangeRates/latest (Android never calls Frankfurter). Screens call only the methods below.
  */
 public interface CurrencyService {
 
@@ -24,4 +20,11 @@ public interface CurrencyService {
      * CAD formats as "10.00 CAD".
      */
     @NonNull String formatConverted(double amountCAD, @NonNull Currency target);
+
+    /** Runs on the main thread each time new rates arrive, so a screen can redraw its prices. */
+    default void addRatesListener(@NonNull Runnable listener) {
+    }
+
+    default void removeRatesListener(@NonNull Runnable listener) {
+    }
 }

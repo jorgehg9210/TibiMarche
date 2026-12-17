@@ -50,6 +50,9 @@ public class MarketUser extends AppCompatActivity implements BottomNavHost {
         String uid = auth.getCurrentUid();
         if (uid != null) {
             ServiceLocator.users().preload(uid);
+            // A4: start reading exchangeRates/latest now (after login, as the database rules need),
+            // so the rates are loaded before the Account sheet opens.
+            ServiceLocator.currency();
             // A7: after a confirmed email change, copy the new address to users/{uid}/email.
             auth.reloadUser(() -> ServiceLocator.users().syncEmail(uid, auth.getCurrentEmail()));
         }
