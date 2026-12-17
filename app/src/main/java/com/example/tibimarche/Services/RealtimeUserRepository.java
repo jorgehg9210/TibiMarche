@@ -10,6 +10,7 @@ import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
 import com.google.firebase.database.ValueEventListener;
 
+import java.util.Locale;
 import java.util.Map;
 import java.util.concurrent.ConcurrentHashMap;
 
@@ -56,6 +57,30 @@ public class RealtimeUserRepository implements UserRepository {
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
                 // Keep CAD; the Account screen still works.
+            }
+        });
+    }
+
+    @Override
+    public void syncEmail(@NonNull String uid, @androidx.annotation.Nullable String authEmail) {
+        if (authEmail == null || authEmail.trim().isEmpty()) {
+            return;
+        }
+        String current = authEmail.trim().toLowerCase(Locale.ROOT);
+        DatabaseReference emailRef = users.child(uid).child("email");
+        emailRef.addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                String stored = snapshot.getValue(String.class);
+                // Writes only the email field, so the role and currency are never touched.
+                if (stored == null || !stored.trim().toLowerCase(Locale.ROOT).equals(current)) {
+                    emailRef.setValue(current);
+                }
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                // Try again on the next start.
             }
         });
     }

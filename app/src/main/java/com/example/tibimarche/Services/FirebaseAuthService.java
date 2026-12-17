@@ -103,7 +103,8 @@ public class FirebaseAuthService implements AuthService {
     /**
      * Newer Firebase projects refuse a direct email change, so this always uses the verify-first flow:
      * a link goes to the new address and the email only changes after it is clicked.
-     * TODO(J): users/{uid}/email in the database still holds the old address after the change.
+     * users/{uid}/email is synced on the next start (MarketUser -> UserRepository.syncEmail), because the
+     * change only applies after the link is clicked.
      */
     @Override
     public void changeEmail(@NonNull String password, @NonNull String newEmail,
@@ -135,6 +136,17 @@ public class FirebaseAuthService implements AuthService {
                 callback.onError(message);
             }
         });
+    }
+
+    @Override
+    public void reloadUser(@NonNull Runnable done) {
+        FirebaseUser user = user();
+        if (user == null) {
+            done.run();
+            return;
+        }
+        // Fails (and keeps the old values) when the email change revoked this session; the next login syncs instead.
+        user.reload().addOnCompleteListener(task -> done.run());
     }
 
     @Override

@@ -11,6 +11,11 @@
     <string name="account_new_password">New password (6+ characters)</string>
     <string name="account_confirm_password">Confirm new password</string>
     <string name="account_set_password">Set password</string>
+    <string name="account_update_email">Update email</string>
+    <string name="account_new_email">New email address</string>
+    <string name="account_email_current_password">Current password</string>
+    <string name="account_set_email">Send confirmation link</string>
+    <string name="account_email_fill_all">Please enter the new email and your current password.</string>
     <string name="account_logout">Log out</string>
     <string name="account_show_password_fields">Show password fields</string>
 </resources>

@@ -42,12 +42,13 @@ import java.util.Locale;
  *
  * Sections: signed-in email, currency (saves to users/{uid}.currency right
  * away, with an example converted price), display mode (System / Light /
- * Dark, saved on the phone), a collapsible Update password section, Log out.
- * Uses the same ServiceLocator interfaces as AccountActivity, so the S5 stub
- * swap covers this sheet too.
+ * Dark, saved on the phone), collapsible Update password and Update email
+ * sections, Log out. Uses the same ServiceLocator interfaces as AccountActivity,
+ * so the S5 stub swap covers this sheet too.
  *
- * TODO(TBD "Change email on Android"): decide whether to add a collapsible
- * "Update email" section here (AccountActivity.setUpChangeEmail has the logic).
+ * Update email (A7, 2026-12-17): re-authenticates, then sends a confirmation link to the
+ * new address (verifyBeforeUpdateEmail). The email only changes after the link is clicked;
+ * users/{uid}/email is synced on the next start (MarketUser).
  */
 public class BuyerAccountSheet extends BottomSheetDialogFragment {
 
@@ -63,6 +64,7 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
     private TextView tvExamplePrice;
     private TextView tvCurrencyStatus;
     private TextView tvPasswordStatus;
+    private TextView tvEmailStatus;
 
     /** Ignore the spinner's automatic first selection. */
     private boolean currencySpinnerReady = false;
@@ -84,10 +86,12 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
         tvExamplePrice = view.findViewById(R.id.tvSheetExamplePrice);
         tvCurrencyStatus = view.findViewById(R.id.tvSheetCurrencyStatus);
         tvPasswordStatus = view.findViewById(R.id.tvSheetPasswordStatus);
+        tvEmailStatus = view.findViewById(R.id.tvSheetEmailStatus);
 
         setUpCurrency(view);
         setUpDisplayMode(view);
         setUpPasswordSection(view);
+        setUpEmailSection(view);
 
         view.findViewById(R.id.btnSheetLogout).setOnClickListener(v -> logOut());
     }
@@ -261,6 +265,55 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
         fields.setVisibility(expanded ? View.VISIBLE : View.GONE);
         chevron.setRotation(expanded ? 180f : 0f);
         ViewCompat.setStateDescription(header, expanded ? "Expanded" : "Collapsed");
+    }
+
+    // ===================== Update email (collapsible) =====================
+
+    private void setUpEmailSection(@NonNull View view) {
+        View header = view.findViewById(R.id.rowEmailHeader);
+        View fields = view.findViewById(R.id.groupEmailFields);
+        ImageView chevron = view.findViewById(R.id.ivEmailChevron);
+        setExpanded(header, fields, chevron, false);
+        header.setOnClickListener(v ->
+                setExpanded(header, fields, chevron, fields.getVisibility() != View.VISIBLE));
+
+        TextInputEditText etPassword = view.findViewById(R.id.etSheetEmailPassword);
+        TextInputEditText etNewEmail = view.findViewById(R.id.etSheetNewEmail);
+        MaterialButton btn = view.findViewById(R.id.btnSheetSetEmail);
+
+        btn.setOnClickListener(v -> {
+            String password = textOf(etPassword);
+            String newEmail = textOf(etNewEmail);
+
+            if (TextUtils.isEmpty(password) || TextUtils.isEmpty(newEmail)) {
+                showStatus(tvEmailStatus, getString(R.string.account_email_fill_all), false);
+                return;
+            }
+
+            btn.setEnabled(false);
+            // Re-authenticate, then verifyBeforeUpdateEmail (see FirebaseAuthService.changeEmail).
+            auth.changeEmail(password, newEmail, new AuthService.MessageCallback() {
+                @Override
+                public void onSuccess(@NonNull String message) {
+                    if (!isAdded()) {
+                        return;
+                    }
+                    btn.setEnabled(true);
+                    etPassword.setText("");
+                    etNewEmail.setText("");
+                    showStatus(tvEmailStatus, message, true);
+                }
+
+                @Override
+                public void onError(@NonNull String message) {
+                    if (!isAdded()) {
+                        return;
+                    }
+                    btn.setEnabled(true);
+                    showStatus(tvEmailStatus, message, false);
+                }
+            });
+        });
     }
 
     // ===================== Log out =====================

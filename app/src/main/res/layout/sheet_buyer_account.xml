@@ -3,9 +3,7 @@
     res/layout/sheet_buyer_account.xml
     TibiaMarché - buyer Account bottom sheet (S4), opened by the Account icon.
     Email, currency spinner (+ example price), display mode (System / Light /
-    Dark), collapsible Update password section, Log out.
-    TODO(TBD "Change email on Android"): decide whether a collapsible
-    "Update email" section belongs here.
+    Dark), collapsible Update password and Update email sections, Log out.
 -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -215,6 +213,96 @@
                 android:textSize="13sp"
                 android:visibility="gone"
                 tools:text="Password updated."
+                tools:visibility="visible" />
+        </LinearLayout>
+
+        <!-- ===== Update email (collapsible: tap the header) ===== -->
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="@dimen/tm_stroke"
+            android:background="@color/tm_border" />
+
+        <LinearLayout
+            android:id="@+id/rowEmailHeader"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="?attr/selectableItemBackground"
+            android:clickable="true"
+            android:focusable="true"
+            android:gravity="center_vertical"
+            android:minHeight="@dimen/tm_touch_target"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/account_update_email"
+                android:textColor="@color/tm_text"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <ImageView
+                android:id="@+id/ivEmailChevron"
+                android:layout_width="24dp"
+                android:layout_height="24dp"
+                android:importantForAccessibility="no"
+                android:src="@drawable/ic_expand_more"
+                app:tint="@color/tm_text" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/groupEmailFields"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone"
+            tools:visibility="visible">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/account_email_current_password"
+                app:endIconMode="password_toggle">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSheetEmailPassword"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="password"
+                    android:inputType="textPassword" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:hint="@string/account_new_email">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etSheetNewEmail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:autofillHints="emailAddress"
+                    android:inputType="textEmailAddress" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnSheetSetEmail"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_sm"
+                android:text="@string/account_set_email" />
+
+            <TextView
+                android:id="@+id/tvSheetEmailStatus"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textSize="13sp"
+                android:visibility="gone"
+                tools:text="We sent a confirmation link to new@example.com."
                 tools:visibility="visible" />
         </LinearLayout>
 
