@@ -66,4 +66,12 @@ public interface AuthService {
 
     /** Signs the user out. */
     void signOut();
+
+    /**
+     * Refreshes the signed-in user from Firebase, so getCurrentEmail() shows an email changed through
+     * the confirmation link (A7). done runs either way; on a failure the old values stay.
+     */
+    default void reloadUser(@NonNull Runnable done) {
+        done.run();
+    }
 }

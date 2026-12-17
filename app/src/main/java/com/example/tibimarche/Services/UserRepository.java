@@ -23,6 +23,13 @@ public interface UserRepository {
     /** Last saved currency for this user (CAD when nothing is saved yet). */
     @NonNull Currency getCurrency(@NonNull String uid);
 
+    /**
+     * A7: copies the signed-in email to users/{uid}/email when it differs (after the buyer confirmed an
+     * email change). Does nothing when they match; failures are ignored and retried on the next start.
+     */
+    default void syncEmail(@NonNull String uid, @androidx.annotation.Nullable String authEmail) {
+    }
+
     /** Loads the saved currency into memory so getCurrency() can answer right away. Call after login. */
     default void preload(@NonNull String uid) {
     }

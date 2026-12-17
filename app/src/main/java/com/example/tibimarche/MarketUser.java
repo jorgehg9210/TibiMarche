@@ -50,6 +50,8 @@ public class MarketUser extends AppCompatActivity implements BottomNavHost {
         String uid = auth.getCurrentUid();
         if (uid != null) {
             ServiceLocator.users().preload(uid);
+            // A7: after a confirmed email change, copy the new address to users/{uid}/email.
+            auth.reloadUser(() -> ServiceLocator.users().syncEmail(uid, auth.getCurrentEmail()));
         }
     }
 
