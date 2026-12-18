@@ -15,4 +15,12 @@
     <string name="admin_menu_items">All items</string>
     <string name="admin_menu_maintenance">Maintenance</string>
     <string name="admin_menu_account">Account</string>
+
+    <!-- Test data (debug builds only) -->
+    <string name="admin_menu_test_items">Create 50 test items</string>
+    <string name="test_items_title">Create 50 test items?</string>
+    <string name="test_items_message">Adds 50 random catalog items on random servers with random prices to the store (the real database, also seen by the website).</string>
+    <string name="test_items_create">Create</string>
+    <string name="test_items_cancel">Cancel</string>
+    <string name="test_items_working">Creating 50 test items…</string>
 </resources>

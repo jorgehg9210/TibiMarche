@@ -2,7 +2,8 @@
 <!--
     res/layout/sheet_admin_menu.xml
     TibiMarché - admin Menu bottom sheet (S4), opened by the ≡ icon.
-    Buttons: All items, Maintenance, Gold rate (added 2026-12-02), Account.
+    Buttons: All items, Maintenance, Gold rate (added 2026-12-02), Account,
+    and "Create 50 test items" (debug builds only).
     (Requests moved to the admin Home screen, AdminDeliveriesActivity.)
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -60,5 +61,18 @@
         android:gravity="start|center_vertical"
         android:text="@string/admin_menu_account"
         app:icon="@drawable/ic_nav_account"
+        app:iconTint="@color/tm_secondary" />
+
+    <!-- TEST DATA: only shown in debug builds (AdminMenuSheet makes it visible). -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMenuTestItems"
+        style="@style/Widget.TibiMarche.Button.Secondary"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tm_space_sm"
+        android:gravity="start|center_vertical"
+        android:text="@string/admin_menu_test_items"
+        android:visibility="gone"
+        app:icon="@drawable/ic_menu_items"
         app:iconTint="@color/tm_secondary" />
 </LinearLayout>
