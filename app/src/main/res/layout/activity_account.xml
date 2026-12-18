@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/activity_account.xml
-    TibiaMarché - Account screen (S3, designed from the style guide; sketch in docs/).
+    TibiMarché - Account screen (S3, designed from the style guide; sketch in docs/).
     S4: used by admins only (buyers use BuyerAccountSheet). Admins see the admin
     bottom bar and no currency section (they work in CAD).
     Sections: account info, currency (saves right away + example converted

@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/activity_admin_coming_soon.xml
-    TibiaMarché - shared layout for admin screens that are not built yet (S4).
+    TibiMarché - shared layout for admin screens that are not built yet (S4).
     Toolbar title, a "Coming in sprint N" card, and the admin bottom bar.
     Used by every subclass of AdminComingSoonActivity.
 -->

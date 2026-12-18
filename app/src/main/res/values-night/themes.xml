@@ -1,5 +1,5 @@
 <resources>
-    <!-- TibiaMarché: intentionally empty. The single theme in
+    <!-- TibiMarché: intentionally empty. The single theme in
          res/values/themes.xml serves both modes - every color it uses is a
          tm_* semantic color, and res/values-night/colors.xml swaps those
          to the dark palette. Add a style here ONLY if dark mode needs a

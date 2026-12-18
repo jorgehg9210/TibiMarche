@@ -42,7 +42,7 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Admin Home, the screen an admin sees right after logging in ($ icon). It shows orders AND item requests
+ * Admin Home, the screen an admin sees right after logging in (truck icon). It shows orders AND item requests
  * on one scrolling screen, all live from Firebase:
  *  1. "Orders to deliver": Paid orders, OLDEST first (deliver those first), with how long ago each was paid
  *     (red after 1 hour) and a "Mark delivered" button. Gold cards.
@@ -52,7 +52,7 @@ import java.util.List;
  *  4. "Recently delivered": the last 20 Delivered orders. Gold cards.
  * If orders or requests can't be loaded (e.g. "Permission denied"), the message stays inside that section.
  * "Mark delivered" asks the website (POST /api/orders/{id}/deliver); the app never changes the order itself.
- * The badge with the number of Paid orders is on the $ icon (AdminBottomNavFragment); requests are not counted.
+ * The badge with the number of Paid orders is on the truck icon (AdminBottomNavFragment); requests are not counted.
  * (The class keeps its old name so MainActivity and the bottom bar don't have to change.)
  */
 public class AdminDeliveriesActivity extends AppCompatActivity implements BottomNavHost {
@@ -329,7 +329,7 @@ public class AdminDeliveriesActivity extends AppCompatActivity implements Bottom
                 .show();
     }
 
-    /** The admin bar highlights the $ icon (this Home screen). */
+    /** The admin bar highlights the truck icon (this Home screen). */
     @Override
     public int getSelectedNavItemId() {
         return R.id.nav_admin_deliveries;

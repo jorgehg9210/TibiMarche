@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/menu/menu_buyer_bottom_nav.xml
-    TibiaMarché - buyer bottom navigation (S4). Icons only: each title is the
+    TibiMarché - buyer bottom navigation (S4). Icons only: each title is the
     icon's spoken description and long-press tooltip.
     Market and Cart open screens; Account opens BuyerAccountSheet.
 -->

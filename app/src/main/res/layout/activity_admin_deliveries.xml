@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/activity_admin_deliveries.xml
-    TibiMarché – admin Home (the admin landing screen, $ icon), used by AdminDeliveriesActivity.
+    TibiMarché – admin Home (the admin landing screen, truck icon), used by AdminDeliveriesActivity.
     One scrolling screen with four sections, top to bottom:
       1. Orders to deliver (Paid orders, oldest first)          -> item_admin_order cards, gold stripe
       2. Needs refund (PaymentProblem orders; hidden when none)  -> item_admin_order cards, red border

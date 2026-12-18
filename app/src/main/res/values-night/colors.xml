@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- TibiaMarché design sheet - DARK-mode semantic colors.
+<!-- TibiMarché design sheet - DARK-mode semantic colors.
      Overrides the tm_* names from res/values/colors.xml. -->
 <resources>
     <color name="tm_bg">@color/tibia_ink</color>

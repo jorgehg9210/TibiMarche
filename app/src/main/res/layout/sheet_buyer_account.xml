@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/sheet_buyer_account.xml
-    TibiaMarché - buyer Account bottom sheet (S4), opened by the Account icon.
+    TibiMarché - buyer Account bottom sheet (S4), opened by the Account icon.
     Email, currency spinner (+ example price), display mode (System / Light /
     Dark), collapsible Update password and Update email sections, My orders, Log out.
 -->

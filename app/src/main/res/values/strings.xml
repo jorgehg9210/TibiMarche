@@ -3,7 +3,7 @@
 
     <!-- S3: Account page and logged-in toolbar -->
     <string name="title_account">Account</string>
-    <string name="title_market">TibiaMarché</string>
+    <string name="title_market">TibiMarché</string>
     <string name="menu_account">Account</string>
     <string name="menu_cart">Cart</string>
     <string name="menu_admin">Admin</string>

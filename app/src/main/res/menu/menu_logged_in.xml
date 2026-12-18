@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/menu/menu_logged_in.xml
-    TibiaMarché - toolbar menu shown when a user is signed in (S3).
+    TibiMarché - toolbar menu shown when a user is signed in (S3).
     Account, Cart (placeholder until S5), Log out.
     The Admin entry is hidden by default and only made visible for admins
     (placeholder until the S4 admin screens exist).

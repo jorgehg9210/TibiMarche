@@ -2,7 +2,7 @@
 <!-- S4: bottom navigation bars and the admin menu sheet. -->
 <resources>
     <!-- Admin bar (icon descriptions) -->
-    <string name="nav_admin_deliveries">Deliveries</string>
+    <string name="nav_admin_deliveries">Home</string>
     <string name="nav_admin_add_item">Add item</string>
     <string name="nav_admin_menu">Menu</string>
 

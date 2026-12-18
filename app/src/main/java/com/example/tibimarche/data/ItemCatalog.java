@@ -27,7 +27,7 @@ import java.util.Locale;
  * The item catalog: every item the store knows about, read from assets/items.json
  * (only weapons for now; other equipment will be added to the same file).
  *
- * The file is read ONCE, when the app starts (TibiaMarcheApp calls {@link #load}), and the list is kept
+ * The file is read ONCE, when the app starts (TibiMarcheApp calls {@link #load}), and the list is kept
  * in memory. After that, any code can use the static methods, for example ItemNameList.
  *
  * Catalog items only have name, description, img, level and vocations. The store fields
@@ -46,7 +46,7 @@ public final class ItemCatalog {
         // only static methods: no objects of this class
     }
 
-    /** Reads assets/items.json. Called once from TibiaMarcheApp.onCreate(); later calls do nothing. */
+    /** Reads assets/items.json. Called once from TibiMarcheApp.onCreate(); later calls do nothing. */
     public static void load(@NonNull Context context) {
         if (items != null) {
             return;   // already loaded
@@ -65,7 +65,7 @@ public final class ItemCatalog {
     @NonNull
     public static List<Item> getAll() {
         if (items == null) {
-            throw new IllegalStateException("ItemCatalog.load() must run first (it runs in TibiaMarcheApp).");
+            throw new IllegalStateException("ItemCatalog.load() must run first (it runs in TibiMarcheApp).");
         }
         return items;
     }

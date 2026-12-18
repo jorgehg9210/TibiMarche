@@ -1,5 +1,5 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- TibiaMarché design sheet - theme & component styles.
+    <!-- TibiMarché design sheet - theme & component styles.
          Colors reference tm_* semantic names, which swap automatically
          between res/values/colors.xml (light) and res/values-night/colors.xml
          (dark), so this one theme serves both display modes. -->
