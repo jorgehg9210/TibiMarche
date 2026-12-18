@@ -27,6 +27,7 @@ import com.example.tibimarche.Services.ItemRepository;
 import com.example.tibimarche.Services.ServerList;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.Services.SettingsRepository;
+import com.example.tibimarche.Services.WebApiClient;
 import com.example.tibimarche.models.Vocation;
 import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.google.android.material.appbar.MaterialToolbar;
@@ -297,8 +298,12 @@ public class AdminAddItemActivity extends AppCompatActivity implements BottomNav
         btnSave.setEnabled(false);
         ItemRepository.NewItem newItem = new ItemRepository.NewItem(name, server, level, gold, price, image,
                 text(etDescription), vocations, uid);
-        itemRepository.add(newItem, (ok, message) -> {
+        itemRepository.add(newItem, (ok, message, itemId) -> {
             if (ok) {
+                if (itemId != null) {
+                    // W16: the web server emails the buyers whose request matches this item (best effort).
+                    WebApiClient.notifyRequests(itemId);
+                }
                 Toast.makeText(this, R.string.add_item_saved, Toast.LENGTH_SHORT).show();
                 resetForm();
             } else {

@@ -67,6 +67,21 @@
                 android:layout_height="@dimen/tm_touch_target"
                 android:layout_marginTop="@dimen/tm_space_xs" />
 
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:hint="@string/request_level_hint">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/etRequestLevel"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:importantForAutofill="no"
+                    android:inputType="number" />
+            </com.google.android.material.textfield.TextInputLayout>
+
             <TextView
                 style="@style/TextAppearance.Material3.LabelLarge"
                 android:layout_width="wrap_content"
@@ -121,6 +136,29 @@
                 android:layout_marginTop="@dimen/tm_space_lg"
                 android:minWidth="160dp"
                 android:text="@string/request_submit" />
+
+            <!-- W31: shown when the item is already in the store (no request is made) -->
+            <LinearLayout
+                android:id="@+id/groupRequestInStore"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_lg"
+                android:orientation="vertical"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvRequestInStore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textColor="@color/tm_text"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:id="@+id/llRequestInStore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+            </LinearLayout>
         </LinearLayout>
     </ScrollView>
 

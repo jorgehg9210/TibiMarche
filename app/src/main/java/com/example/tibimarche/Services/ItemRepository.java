@@ -50,6 +50,11 @@ public final class ItemRepository {
         void onDone(boolean ok, @NonNull String message);
     }
 
+    /** Result of {@link #add}: on success itemId is the new item's key (its whole-number id). */
+    public interface AddCallback {
+        void onDone(boolean ok, @NonNull String message, @Nullable String itemId);
+    }
+
     private static final String NETWORK_ERROR = "Could not reach the database. Nothing was changed.";
 
     private final DatabaseReference root = FirebaseDatabase.getInstance().getReference("items");
@@ -132,7 +137,7 @@ public final class ItemRepository {
      * older app may have added some without it). The item itself is written in a transaction that refuses
      * to replace a node that already exists.
      */
-    public void add(@NonNull NewItem newItem, @NonNull ResultCallback callback) {
+    public void add(@NonNull NewItem newItem, @NonNull AddCallback callback) {
         root.addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
             public void onDataChange(@NonNull DataSnapshot snapshot) {
@@ -150,12 +155,12 @@ public final class ItemRepository {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                callback.onDone(false, NETWORK_ERROR);
+                callback.onDone(false, NETWORK_ERROR, null);
             }
         });
     }
 
-    private void takeNextId(long highest, @NonNull NewItem newItem, @NonNull ResultCallback callback) {
+    private void takeNextId(long highest, @NonNull NewItem newItem, @NonNull AddCallback callback) {
         DatabaseReference counter = FirebaseDatabase.getInstance().getReference("meta").child("nextItemId");
         AtomicReference<Long> taken = new AtomicReference<>(null);
         counter.runTransaction(new Transaction.Handler() {
@@ -173,7 +178,7 @@ public final class ItemRepository {
             public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot snapshot) {
                 Long id = taken.get();
                 if (error != null || !committed || id == null) {
-                    callback.onDone(false, NETWORK_ERROR);
+                    callback.onDone(false, NETWORK_ERROR, null);
                     return;
                 }
                 writeNew(id, newItem, callback);
@@ -181,7 +186,7 @@ public final class ItemRepository {
         });
     }
 
-    private void writeNew(long id, @NonNull NewItem newItem, @NonNull ResultCallback callback) {
+    private void writeNew(long id, @NonNull NewItem newItem, @NonNull AddCallback callback) {
         double rounded = Math.round(newItem.price * 100.0) / 100.0;
         List<String> vocationNames = new ArrayList<>();
         for (Vocation vocation : newItem.vocations) {
@@ -220,13 +225,13 @@ public final class ItemRepository {
             @Override
             public void onComplete(@Nullable DatabaseError error, boolean committed, @Nullable DataSnapshot snapshot) {
                 if (error != null) {
-                    callback.onDone(false, NETWORK_ERROR);
+                    callback.onDone(false, NETWORK_ERROR, null);
                 } else if (!committed) {
                     callback.onDone(false, exists.get()
                             ? "That item number was just taken. Please press Save again."
-                            : "Nothing was saved.");
+                            : "Nothing was saved.", null);
                 } else {
-                    callback.onDone(true, "Item added.");
+                    callback.onDone(true, "Item added.", String.valueOf(id));
                 }
             }
         });
