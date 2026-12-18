@@ -48,7 +48,7 @@ import java.util.Locale;
  *
  * Update email (A7, 2026-12-17): re-authenticates, then sends a confirmation link to the
  * new address (verifyBeforeUpdateEmail). The email only changes after the link is clicked;
- * users/{uid}/email is synced on the next start (MarketUser).
+ * users/{uid}/email is synced on the next start (BuyerHomeActivity).
  */
 public class BuyerAccountSheet extends BottomSheetDialogFragment {
 

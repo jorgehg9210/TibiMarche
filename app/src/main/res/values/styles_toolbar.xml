@@ -1,0 +1,26 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    Toolbar style for every screen after login (same in light and dark mode):
+    navy bar with a gold line under it (res/drawable/bg_toolbar.xml), gold title, gold icons.
+    Use it in a layout with:  style="@style/Widget.TibiMarche.Toolbar"
+-->
+<resources>
+
+    <style name="Widget.TibiMarche.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@drawable/bg_toolbar</item>
+        <item name="titleTextColor">@color/tibia_gold</item>
+        <!-- Back arrow -->
+        <item name="navigationIconTint">@color/tibia_gold</item>
+        <!-- Colors for the menu items and the "..." overflow icon (see below) -->
+        <item name="materialThemeOverlay">@style/ThemeOverlay.TibiMarche.Toolbar</item>
+    </style>
+
+    <!-- Colors used only inside the toolbar, so its icons and menu texts stay visible on navy. -->
+    <style name="ThemeOverlay.TibiMarche.Toolbar" parent="">
+        <item name="colorControlNormal">@color/tibia_gold</item>     <!-- icons, "..." overflow -->
+        <item name="actionMenuTextColor">@color/tibia_gold</item>    <!-- text menu items, e.g. "Request" -->
+        <item name="colorOnSurface">@color/tibia_gold</item>
+        <item name="colorOnSurfaceVariant">@color/tibia_gold</item>
+    </style>
+
+</resources>

@@ -8,14 +8,14 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 
-import com.example.tibimarche.MarketUser;
+import com.example.tibimarche.BuyerHomeActivity;
 import com.example.tibimarche.R;
 import com.example.tibimarche.ui.account.BuyerAccountSheet;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
  * S4: buyer bottom navigation bar (icons only).
- *   Market  -> MarketUser (catalog, J's S4 card)
+ *   Market  -> BuyerHomeActivity (catalog, J's S4 card)
  *   Cart    -> placeholder until J's S5 cart screen
  *   Account -> BuyerAccountSheet (currency, display mode, password, log out)
  *
@@ -39,7 +39,7 @@ public class BuyerBottomNavFragment extends Fragment {
         bottomNav.setOnItemSelectedListener(item -> {
             int id = item.getItemId();
             if (id == R.id.nav_buyer_market) {
-                NavHelper.open(requireActivity(), MarketUser.class);
+                NavHelper.open(requireActivity(), BuyerHomeActivity.class);
             } else if (id == R.id.nav_buyer_cart) {
                 // TODO(J - S5 cart): open the Cart activity once it exists.
                 Toast.makeText(requireContext(), R.string.nav_cart_coming_soon,

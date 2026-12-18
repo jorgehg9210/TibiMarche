@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/drawable/bg_toolbar.xml : background of every toolbar after login (used by Widget.TibiMarche.Toolbar).
+    Navy bar with a 3dp gold line along its bottom edge, like the login screen.
+    A layer-list draws its items on top of each other: first the navy fill, then the gold line.
+-->
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- Navy fill -->
+    <item>
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tibia_ink" />
+        </shape>
+    </item>
+    <!-- Gold line: 3dp high, stuck to the bottom -->
+    <item
+        android:height="3dp"
+        android:gravity="bottom">
+        <shape android:shape="rectangle">
+            <solid android:color="@color/tibia_gold" />
+        </shape>
+    </item>
+</layer-list>
