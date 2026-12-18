@@ -66,7 +66,8 @@ public class RegisterActivity extends AppCompatActivity {
             public void onSuccess(User user) {
                 SessionManager.getInstance().setCurrentUser(user);
                 Toast.makeText(RegisterActivity.this, "Account created", Toast.LENGTH_SHORT).show();
-                startActivity(new Intent(RegisterActivity.this, BuyerHomeActivity.class));
+                // New buyers open the Market, same as a buyer who logs in (MainActivity).
+                startActivity(new Intent(RegisterActivity.this, MarketUser.class));
                 finish();   // Back from the market returns to Login, not here
             }
 

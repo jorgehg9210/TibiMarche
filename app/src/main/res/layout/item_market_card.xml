@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_market_card.xml
+    TibiMarché – ONE item card on the buyer Market screen (MarketUser).
+    MarketItemsAdapter makes one of these for every Available item and fills in the texts and the image.
+    Same look as the old example card that was typed into activity_market_user.xml.
+
+    Left out on purpose (the item records in Firebase have no such fields, so we don't show fake values):
+      - the date row
+      - the tier badge on the image
+      - the PvP type next to the server name
+    Needs in res/drawable: bg_card, bg_chip
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="8dp"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <!-- Item name -->
+    <TextView
+        android:id="@+id/tvItemName"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:textColor="#FFFFFF"
+        android:textSize="20sp"
+        android:textStyle="bold"
+        tools:text="Item name" />
+
+    <!-- Item image (Glide loads it in MarketItemsAdapter) -->
+    <FrameLayout
+        android:layout_width="80dp"
+        android:layout_height="80dp"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp">
+
+        <ImageView
+            android:id="@+id/ivItem"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:contentDescription="Item image"
+            android:scaleType="fitCenter" />
+    </FrameLayout>
+
+    <!-- Price + coin icon -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center_horizontal"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="10.00 CAD" />
+
+        <!-- Placeholder: replace with your coin image, e.g. @drawable/ic_coin -->
+        <ImageView
+            android:id="@+id/ivCoin"
+            android:layout_width="22dp"
+            android:layout_height="22dp"
+            android:layout_marginStart="4dp"
+            android:contentDescription="Coins"
+            android:src="@drawable/ic_launcher_foreground" />
+    </LinearLayout>
+
+    <!-- Server chip -->
+    <LinearLayout
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:background="@drawable/bg_chip"
+        android:backgroundTint="#7A9A55"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="8dp"
+        android:paddingTop="3dp"
+        android:paddingEnd="8dp"
+        android:paddingBottom="3dp">
+
+        <TextView
+            android:id="@+id/tvWorld"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="Server" />
+    </LinearLayout>
+
+</LinearLayout>

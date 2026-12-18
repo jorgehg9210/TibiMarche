@@ -2,20 +2,56 @@ package com.example.tibimarche;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.text.Editable;
+import android.text.TextWatcher;
+import android.view.View;
+import android.widget.EditText;
 import android.widget.TextView;
+import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
+import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.recyclerview.widget.RecyclerView;
 
+import com.example.tibimarche.Services.AdminItem;
 import com.example.tibimarche.Services.AuthService;
+import com.example.tibimarche.Services.CurrencyService;
+import com.example.tibimarche.Services.ItemRepository;
 import com.example.tibimarche.Services.ServiceLocator;
+import com.example.tibimarche.Services.TextNormaliser;
+import com.example.tibimarche.models.Currency;
+import com.example.tibimarche.models.Status;
+import com.example.tibimarche.ui.market.MarketItemsAdapter;
 import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.example.tibimarche.ui.request.RequestItemActivity;
 import com.google.android.material.appbar.MaterialToolbar;
+import com.google.firebase.database.ValueEventListener;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * Buyer Market screen: a live list of the items for sale (status Available) from Firebase,
+ * one card each, with a search bar that filters by item name as the buyer types.
+ */
 public class MarketUser extends AppCompatActivity implements BottomNavHost {
 
     private final AuthService auth = ServiceLocator.auth();
+    private final CurrencyService currencyService = ServiceLocator.currency();
+    private final ItemRepository itemRepository = new ItemRepository();
+
+    /** Every Available item from Firebase (before the search filter). */
+    private final List<AdminItem> availableItems = new ArrayList<>();
+
+    private MarketItemsAdapter adapter;
+    private TextView tvEmpty;
+    private EditText etSearch;
+    private ValueEventListener itemsListener;
+
+    /** Redraws the prices when new exchange rates arrive. */
+    private final Runnable ratesListener = this::refreshCurrency;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -46,6 +82,29 @@ public class MarketUser extends AppCompatActivity implements BottomNavHost {
             return false;
         });
 
+        // The list of item cards.
+        adapter = new MarketItemsAdapter(currencyService);
+        RecyclerView rvMarket = findViewById(R.id.rvMarket);
+        rvMarket.setAdapter(adapter);
+        tvEmpty = findViewById(R.id.tvMarketEmpty);
+
+        // Search: filters the list by item name each time the text changes.
+        etSearch = findViewById(R.id.etSearch);
+        etSearch.addTextChangedListener(new TextWatcher() {
+            @Override
+            public void beforeTextChanged(CharSequence s, int start, int count, int after) {
+            }
+
+            @Override
+            public void onTextChanged(CharSequence s, int start, int before, int count) {
+                applySearch();
+            }
+
+            @Override
+            public void afterTextChanged(Editable s) {
+            }
+        });
+
         // Load the buyer's saved currency so the Account sheet shows it right away.
         String uid = auth.getCurrentUid();
         if (uid != null) {
@@ -58,6 +117,44 @@ public class MarketUser extends AppCompatActivity implements BottomNavHost {
         }
     }
 
+    /** Start listening to the items when the screen shows (same as AdminItemsActivity). */
+    @Override
+    protected void onStart() {
+        super.onStart();
+        currencyService.addRatesListener(ratesListener);
+        itemsListener = itemRepository.listenAll(new ItemRepository.ItemsListener() {
+            @Override
+            public void onItems(@NonNull List<AdminItem> items) {
+                // Keep only the items buyers can buy right now.
+                availableItems.clear();
+                for (AdminItem item : items) {
+                    if (item.status == Status.Available) {
+                        availableItems.add(item);
+                    }
+                }
+                Collections.sort(availableItems, (a, b) -> a.name.compareToIgnoreCase(b.name));
+                applySearch();
+            }
+
+            @Override
+            public void onError(@NonNull String message) {
+                Toast.makeText(MarketUser.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /**
+     * Stop listening when the screen is hidden, so Firebase doesn't keep sending updates for a screen
+     * nobody sees (same as AdminItemsActivity). onStart starts it again when the buyer comes back.
+     */
+    @Override
+    protected void onStop() {
+        super.onStop();
+        itemRepository.stopListening(itemsListener);
+        itemsListener = null;
+        currencyService.removeRatesListener(ratesListener);
+    }
+
     @Override
     protected void onResume() {
         super.onResume();
@@ -65,6 +162,36 @@ public class MarketUser extends AppCompatActivity implements BottomNavHost {
         TextView tvWelcome = findViewById(R.id.tvWelcomeUser);
         String email = auth.getCurrentEmail();
         tvWelcome.setText(email == null ? "Welcome!" : "Welcome, " + email + "!");
+
+        // The buyer may have picked another currency: redraw the prices.
+        refreshCurrency();
+    }
+
+    /** Gives the adapter the buyer's saved currency (CAD if unknown), which redraws the prices. */
+    private void refreshCurrency() {
+        String uid = auth.getCurrentUid();
+        Currency currency = uid == null ? Currency.CAD : ServiceLocator.users().getCurrency(uid);
+        adapter.setCurrency(currency);
+    }
+
+    /** Shows the Available items whose name contains the search text (not case-sensitive). */
+    private void applySearch() {
+        String query = TextNormaliser.normalise(etSearch.getText() == null ? "" : etSearch.getText().toString());
+        List<AdminItem> shown = new ArrayList<>();
+        for (AdminItem item : availableItems) {
+            if (query.isEmpty() || TextNormaliser.normalise(item.name).contains(query)) {
+                shown.add(item);
+            }
+        }
+        adapter.submit(shown);
+
+        // Empty list: say why (nothing for sale, or nothing matches the search).
+        if (shown.isEmpty()) {
+            tvEmpty.setText(availableItems.isEmpty() ? R.string.market_empty : R.string.market_no_match);
+            tvEmpty.setVisibility(View.VISIBLE);
+        } else {
+            tvEmpty.setVisibility(View.GONE);
+        }
     }
 
     /** S4: the buyer bar highlights Market on this screen. */

@@ -10,16 +10,15 @@
     android:id="@+id/adminRoot"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="@color/tm_bg"
+    android:background="@drawable/bg_app"
     tools:context=".ui.admin.AdminAddItemActivity">
 
     <com.google.android.material.appbar.MaterialToolbar
+        style="@style/Widget.TibiMarche.Toolbar"
         android:id="@+id/tbAdmin"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        android:background="@color/tm_surface"
         app:title="@string/add_item_title"
-        app:titleTextColor="@color/tm_text"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />

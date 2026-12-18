@@ -19,7 +19,7 @@ import com.example.tibimarche.data.UserRepository;
 import com.example.tibimarche.models.Role;
 import com.example.tibimarche.models.User;
 
-/** Login screen. Admin -> AdminHomeActivity, Buyer -> BuyerHomeActivity, "Register" -> RegisterActivity. */
+/** Login screen. Admin -> AdminDeliveriesActivity, Buyer -> MarketUser, "Register" -> RegisterActivity. */
 import com.example.tibimarche.Services.AuthService;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.Services.StubAuthService;
@@ -75,8 +75,8 @@ public class MainActivity extends AppCompatActivity {
 
                 Intent intent;
                 // 2026-12-02 (B, agreed with the project owner): after sign-in, admins open the Deliveries
-                // screen and buyers the Market screen, which carry the bottom navigation bars. Only the two
-                // targets changed; J's AdminHomeActivity and BuyerHomeActivity are kept, just not opened here.
+                // screen and buyers the Market screen, which carry the bottom navigation bars.
+                // (J's old BuyerHomeActivity was removed; AdminHomeActivity is kept but not opened here.)
                 if (user.getRole() == Role.ADMIN) {
                     intent = new Intent(MainActivity.this, AdminDeliveriesActivity.class);
                 } else {
