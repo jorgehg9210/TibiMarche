@@ -1,15 +1,13 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!-- S4: admin screens (placeholders until each card builds the real screen). -->
 <resources>
-    <string name="admin_title_deliveries">Deliveries</string>
+    <string name="admin_title_home">Home</string>
     <string name="admin_title_add_item">Add item</string>
     <string name="admin_title_items">All items</string>
-    <string name="admin_title_requests">Requests</string>
     <string name="admin_title_maintenance">Maintenance</string>
 
     <string name="admin_desc_add_item">The Add Item form (J\'s S3 card).</string>
     <string name="admin_desc_items">All items in a list with Edit and Delete.</string>
-    <string name="admin_desc_requests">Buyer item requests.</string>
     <string name="admin_desc_maintenance">Start and stop daily maintenance.</string>
 
     <string name="admin_coming_in">Coming in %1$s</string>
@@ -18,4 +16,14 @@
     <string name="sprint_5">sprint 5</string>
     <string name="sprint_7">sprint 7</string>
     <string name="sprint_8">sprint 8</string>
+
+    <!-- Admin Home: "Item requests" section (moved here from the old Requests screen) -->
+    <string name="admin_requests_header_title">Item requests</string>
+    <string name="admin_requests_header">Item requests (%1$d)</string>
+    <string name="admin_requests_empty">No open requests.</string>
+    <string name="admin_requests_date">Latest request %1$s</string>
+    <string name="admin_requests_level">%1$s, level %2$d</string>
+    <string name="admin_requests_any_level">%1$s, any level</string>
+    <string name="admin_requests_count">%1$d open requests</string>
+    <string name="admin_requests_count_one">1 open request</string>
 </resources>

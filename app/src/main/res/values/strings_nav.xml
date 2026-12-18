@@ -13,7 +13,6 @@
 
     <!-- Admin menu sheet -->
     <string name="admin_menu_items">All items</string>
-    <string name="admin_menu_requests">Requests</string>
     <string name="admin_menu_maintenance">Maintenance</string>
     <string name="admin_menu_account">Account</string>
 </resources>

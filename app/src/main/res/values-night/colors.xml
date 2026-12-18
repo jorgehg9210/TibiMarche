@@ -16,4 +16,7 @@
     <color name="tm_gold">@color/tibia_gold</color>
     <color name="tm_danger">@color/tibia_red_light</color>
     <color name="tm_success">@color/tibia_green</color>
+    <!-- Admin Home section headers: gold_ink / blue_deep are too dark on navy, so use the bright ones -->
+    <color name="tm_section_order">@color/tibia_gold</color>
+    <color name="tm_section_request">@color/tibia_blue_light</color>
 </resources>

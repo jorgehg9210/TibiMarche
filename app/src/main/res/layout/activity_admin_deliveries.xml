@@ -1,11 +1,14 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/activity_admin_deliveries.xml
-    TibiMarché – admin Deliveries (the admin landing screen, $ icon), used by AdminDeliveriesActivity.
-    Three sections, each filled with item_admin_order cards:
-      1. Waiting for delivery (Paid orders, oldest first)
-      2. Needs refund (PaymentProblem orders, red; hidden when there are none)
-      3. Recently delivered (the last 20 Delivered orders)
+    TibiMarché – admin Home (the admin landing screen, $ icon), used by AdminDeliveriesActivity.
+    One scrolling screen with four sections, top to bottom:
+      1. Orders to deliver (Paid orders, oldest first)          -> item_admin_order cards, gold stripe
+      2. Needs refund (PaymentProblem orders; hidden when none)  -> item_admin_order cards, red border
+      3. Item requests (most requested first)                    -> item_admin_request cards, blue stripe
+      4. Recently delivered (the last 20 Delivered orders)       -> item_admin_order cards, gold stripe
+    Each section has its own "info" text for loading and errors (e.g. "Permission denied"),
+    and its own empty text. The cards are added in code to the LinearLayout "group..." of each section.
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -21,7 +24,7 @@
         style="@style/Widget.TibiMarche.Toolbar"
         android:layout_width="0dp"
         android:layout_height="?attr/actionBarSize"
-        app:title="@string/admin_title_deliveries"
+        app:title="@string/admin_title_home"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toTopOf="parent" />
@@ -40,27 +43,27 @@
             android:orientation="vertical"
             android:padding="@dimen/tm_space_md">
 
-            <!-- Loading / error message -->
-            <TextView
-                android:id="@+id/tvDeliveriesInfo"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center"
-                android:padding="@dimen/tm_space_md"
-                android:text="@string/order_working"
-                android:textColor="@color/tm_text"
-                android:textSize="16sp" />
-
-            <!-- ===== 1. Waiting for delivery ===== -->
+            <!-- ===== 1. Orders to deliver (gold) ===== -->
             <TextView
                 android:id="@+id/tvWaitingHeader"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="@dimen/tm_space_sm"
-                android:textColor="@color/tm_text"
+                android:text="@string/deliveries_waiting_title"
+                android:textColor="@color/tm_section_order"
                 android:textSize="18sp"
                 android:textStyle="bold"
-                tools:text="Waiting for delivery (2)" />
+                tools:text="Orders to deliver (2)" />
+
+            <!-- Loading / error message for the orders (stays visible when there is an error) -->
+            <TextView
+                android:id="@+id/tvOrdersInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:text="@string/order_working"
+                android:textColor="@color/tm_text"
+                android:textSize="14sp" />
 
             <TextView
                 android:id="@+id/tvWaitingEmpty"
@@ -69,7 +72,8 @@
                 android:layout_marginBottom="@dimen/tm_space_sm"
                 android:text="@string/deliveries_none"
                 android:textColor="@color/tm_text_muted"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/groupWaiting"
@@ -77,7 +81,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <!-- ===== 2. Needs refund (red) ===== -->
+            <!-- ===== 2. Needs refund (red, hidden when there are none) ===== -->
             <TextView
                 android:id="@+id/tvRefundHeader"
                 android:layout_width="match_parent"
@@ -97,7 +101,46 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical" />
 
-            <!-- ===== 3. Recently delivered ===== -->
+            <!-- ===== 3. Item requests (blue) ===== -->
+            <TextView
+                android:id="@+id/tvRequestsHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:text="@string/admin_requests_header_title"
+                android:textColor="@color/tm_section_request"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Item requests (3)" />
+
+            <!-- Loading / error message for the requests (stays visible when there is an error) -->
+            <TextView
+                android:id="@+id/tvRequestsInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:text="@string/order_working"
+                android:textColor="@color/tm_text"
+                android:textSize="14sp" />
+
+            <TextView
+                android:id="@+id/tvRequestsEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:text="@string/admin_requests_empty"
+                android:textColor="@color/tm_text_muted"
+                android:textSize="14sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:id="@+id/groupRequests"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- ===== 4. Recently delivered (gold) ===== -->
             <TextView
                 android:id="@+id/tvRecentHeader"
                 android:layout_width="match_parent"
@@ -105,7 +148,7 @@
                 android:layout_marginTop="@dimen/tm_space_md"
                 android:layout_marginBottom="@dimen/tm_space_sm"
                 android:text="@string/deliveries_recent"
-                android:textColor="@color/tm_text"
+                android:textColor="@color/tm_section_order"
                 android:textSize="18sp"
                 android:textStyle="bold" />
 
@@ -115,7 +158,8 @@
                 android:layout_height="wrap_content"
                 android:text="@string/deliveries_recent_none"
                 android:textColor="@color/tm_text_muted"
-                android:textSize="14sp" />
+                android:textSize="14sp"
+                android:visibility="gone" />
 
             <LinearLayout
                 android:id="@+id/groupRecent"

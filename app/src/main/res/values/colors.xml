@@ -41,4 +41,7 @@
     <color name="tm_gold">@color/tibia_gold_ink</color>           <!-- gold used AS text -->
     <color name="tm_danger">@color/tibia_red</color>
     <color name="tm_success">@color/tibia_green_deep</color>
+    <!-- Admin Home section headers (on the light parchment background) -->
+    <color name="tm_section_order">@color/tibia_gold_ink</color>
+    <color name="tm_section_request">@color/tibia_blue_deep</color>
 </resources>

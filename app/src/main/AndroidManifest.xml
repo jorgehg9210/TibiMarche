@@ -48,10 +48,6 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
-            android:name=".ui.admin.AdminRequestsActivity"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-        <activity
             android:name=".ui.admin.AdminMaintenanceActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
