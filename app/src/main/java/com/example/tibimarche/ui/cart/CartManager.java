@@ -1,5 +1,8 @@
 package com.example.tibimarche.ui.cart;
 
+import android.content.Context;
+import android.widget.Toast;
+
 import androidx.annotation.NonNull;
 
 import com.example.tibimarche.Services.AdminItem;
@@ -23,9 +26,11 @@ public class CartManager {
     /** Firebase keys of the items in the cart (for example "12"). */
     private static final ArrayList<String> cartKeys = new ArrayList<>();
 
-    /** Used by load() to tell the screen the cart was read from Firebase. */
+    /** Used by load() to tell the screen the cart was read from Firebase (or why it couldn't be). */
     public interface OnCartLoaded {
         void onLoaded();
+
+        void onError(String message);
     }
 
     /** The users/{uid}/cart node of this buyer. */
@@ -47,9 +52,10 @@ public class CartManager {
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                // Couldn't read it: start with an empty cart, the app still works.
+                // Couldn't read it (usually the Firebase rules): start with an empty cart,
+                // and tell the screen why, so we can see the problem.
                 cartKeys.clear();
-                callback.onLoaded();
+                callback.onError(error.getMessage());
             }
         });
     }
@@ -58,12 +64,14 @@ public class CartManager {
      * Adds the item to the cart and saves it in Firebase.
      * Returns false if it was already in the cart (each item for sale is unique, so only once).
      */
-    public static boolean addItem(String uid, AdminItem item) {
+    public static boolean addItem(Context context, String uid, AdminItem item) {
         if (isInCart(item)) {
             return false;
         }
         cartKeys.add(item.key);
-        cartRef(uid).child(item.key).setValue(true);
+        cartRef(uid).child(item.key).setValue(true)
+                .addOnFailureListener(e -> Toast.makeText(context,
+                        "Couldn't save your cart: " + e.getMessage(), Toast.LENGTH_LONG).show());
         return true;
     }
 

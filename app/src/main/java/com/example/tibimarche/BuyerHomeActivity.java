@@ -125,9 +125,18 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
             auth.reloadUser(() -> ServiceLocator.users().syncEmail(uid, auth.getCurrentEmail()));
 
             // Bring back the cart saved in Firebase (it stays there after logging out).
-            CartManager.load(uid, () -> {
-                cartLoaded = true;
-                checkCart();
+            CartManager.load(uid, new CartManager.OnCartLoaded() {
+                @Override
+                public void onLoaded() {
+                    cartLoaded = true;
+                    checkCart();
+                }
+
+                @Override
+                public void onError(String message) {
+                    Toast.makeText(BuyerHomeActivity.this,
+                            "Couldn't load your cart: " + message, Toast.LENGTH_LONG).show();
+                }
             });
         }
     }
@@ -256,7 +265,7 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
         if (uid == null) {
             return;
         }
-        if (CartManager.addItem(uid, item)) {
+        if (CartManager.addItem(this, uid, item)) {
             Toast.makeText(this, getString(R.string.added_to_cart, item.name), Toast.LENGTH_SHORT).show();
         }
         // Redraw the cards so this one now says "In cart".
