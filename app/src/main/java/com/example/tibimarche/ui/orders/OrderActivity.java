@@ -19,7 +19,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.example.tibimarche.BuildConfig;
 import com.example.tibimarche.R;
 import com.example.tibimarche.Services.OrderRepository;
 import com.example.tibimarche.Services.ServiceLocator;
@@ -29,6 +28,9 @@ import com.example.tibimarche.models.OrderStatus;
 import com.example.tibimarche.ui.cart.CartManager;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
+import com.stripe.android.PaymentConfiguration;
+import com.stripe.android.paymentsheet.PaymentSheet;
+import com.stripe.android.paymentsheet.PaymentSheetResult;
 
 import org.json.JSONObject;
 
@@ -38,8 +40,11 @@ import java.util.Locale;
  * One order, live from Firebase (orders/{id}). Opened after checkout and from My orders.
  *
  * While the order is PendingPayment it shows a countdown, the payment area and a Cancel button.
- * The app never changes the order: Cancel and Simulate payment ask the website, and this screen sees
+ * The app never changes the order: Cancel and Pay with card ask the website, and this screen sees
  * the new status through the Firebase listener and redraws itself.
+ *
+ * Pay with card: the website makes the Stripe PaymentIntent from the order (the app never sends an amount), the app
+ * shows Stripe's PaymentSheet, and the website's Stripe webhook marks the order Paid.
  */
 public class OrderActivity extends AppCompatActivity {
 
@@ -59,9 +64,18 @@ public class OrderActivity extends AppCompatActivity {
     private boolean cartRefreshed = false;
 
     private MaterialToolbar toolbar;
-    private TextView tvInfo, tvStatus, tvDate, tvMessage, tvTotal, tvCountdown;
+    private TextView tvInfo, tvStatus, tvDate, tvMessage, tvTotal, tvCountdown, tvPaymentStatus;
     private LinearLayout groupOrder, groupItems, groupPending;
-    private Button btnSimulate, btnCancel;
+    private Button btnPay, btnCancel;
+
+    /** Stripe's payment screen. Must be created in onCreate, before the activity is started. */
+    private PaymentSheet paymentSheet;
+
+    /** True while the PaymentIntent is being made or the sheet is open. */
+    private boolean paying = false;
+
+    /** True once Stripe accepted the payment: we only wait for the website to mark the order Paid. */
+    private boolean paymentSent = false;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -89,13 +103,12 @@ public class OrderActivity extends AppCompatActivity {
         groupOrder = findViewById(R.id.groupOrder);
         groupItems = findViewById(R.id.groupOrderItems);
         groupPending = findViewById(R.id.groupPending);
-        btnSimulate = findViewById(R.id.btnSimulatePayment);
+        tvPaymentStatus = findViewById(R.id.tvPaymentStatus);
+        btnPay = findViewById(R.id.btnPay);
         btnCancel = findViewById(R.id.btnCancelOrder);
 
-        // STRIPE: Brett replaces this area with the Stripe PaymentSheet; the server marks the order Paid.
-        // Until then, debug builds get a test button that asks the website to pretend the payment worked.
-        btnSimulate.setVisibility(BuildConfig.DEBUG ? View.VISIBLE : View.GONE);
-        btnSimulate.setOnClickListener(v -> simulatePayment());
+        paymentSheet = new PaymentSheet.Builder(this::onPaymentSheetResult).build(this);
+        btnPay.setOnClickListener(v -> startPayment());
 
         btnCancel.setOnClickListener(v -> confirmCancel());
 
@@ -191,7 +204,7 @@ public class OrderActivity extends AppCompatActivity {
         if (left <= 0) {
             // The website cancels expired orders by itself; the listener will show Cancelled.
             tvCountdown.setText(R.string.order_time_up);
-            btnSimulate.setEnabled(false);
+            btnPay.setEnabled(false);
             return;
         }
         long minutes = left / 60000;
@@ -214,14 +227,70 @@ public class OrderActivity extends AppCompatActivity {
                 .show();
     }
 
-    /** TESTING ONLY (debug builds): asks the website to pretend the payment went through. */
-    private void simulatePayment() {
-        setButtonsEnabled(false);
-        WebApiClient.simulatePayment(orderId, resultCallback());
+    /**
+     * Pay with card: asks the website for a PaymentIntent for this order, then opens Stripe's PaymentSheet.
+     * The website checks that the order is ours, still waiting for payment and not expired.
+     */
+    private void startPayment() {
+        setPaying(true);
+        showPaymentStatus(getString(R.string.order_pay_starting));
+        WebApiClient.createPaymentIntent(orderId, new WebApiClient.ApiCallback() {
+            @Override
+            public void onSuccess(@NonNull JSONObject response) {
+                String clientSecret = response.optString("clientSecret");
+                String publishableKey = response.optString("publishableKey");
+                if (clientSecret.isEmpty() || publishableKey.isEmpty()) {
+                    setPaying(false);
+                    showPaymentStatus("");
+                    Toast.makeText(OrderActivity.this, R.string.order_pay_try_again, Toast.LENGTH_LONG).show();
+                    return;
+                }
+                // The publishable key comes from the website (it is safe to hold in the app); no Stripe key is stored here.
+                PaymentConfiguration.init(getApplicationContext(), publishableKey);
+                PaymentSheet.Configuration configuration =
+                        new PaymentSheet.Configuration.Builder(getString(R.string.app_name)).build();
+                paymentSheet.presentWithPaymentIntent(clientSecret, configuration);
+            }
+
+            @Override
+            public void onError(@NonNull String message, @Nullable JSONObject errorBody) {
+                setPaying(false);
+                showPaymentStatus("");
+                Toast.makeText(OrderActivity.this, message, Toast.LENGTH_LONG).show();
+            }
+        });
+    }
+
+    /** Stripe's answer after the sheet closes. The order itself is marked Paid by the website's webhook. */
+    private void onPaymentSheetResult(@NonNull PaymentSheetResult result) {
+        if (result instanceof PaymentSheetResult.Completed) {
+            // Do not allow a second payment: wait for the Firebase listener to show Paid.
+            paymentSent = true;
+            setPaying(false);
+            showPaymentStatus(getString(R.string.order_pay_confirming));
+        } else if (result instanceof PaymentSheetResult.Canceled) {
+            setPaying(false);
+            showPaymentStatus(getString(R.string.order_pay_canceled));
+        } else if (result instanceof PaymentSheetResult.Failed) {
+            setPaying(false);
+            Throwable error = ((PaymentSheetResult.Failed) result).getError();
+            String reason = error.getLocalizedMessage() == null ? "" : error.getLocalizedMessage();
+            showPaymentStatus(getString(R.string.order_pay_failed, reason));
+        }
+    }
+
+    private void setPaying(boolean value) {
+        paying = value;
+        setButtonsEnabled(!value);
+    }
+
+    private void showPaymentStatus(String text) {
+        tvPaymentStatus.setText(text);
+        tvPaymentStatus.setVisibility(text.isEmpty() ? View.GONE : View.VISIBLE);
     }
 
     /**
-     * Same answer handling for Cancel and Simulate payment: show the website's message. The new status
+     * Answer handling for Cancel: show the website's message. The new status
      * arrives through the Firebase listener, which redraws the screen.
      */
     private WebApiClient.ApiCallback resultCallback() {
@@ -244,8 +313,8 @@ public class OrderActivity extends AppCompatActivity {
     }
 
     private void setButtonsEnabled(boolean enabled) {
-        btnCancel.setEnabled(enabled);
-        btnSimulate.setEnabled(enabled);
+        btnCancel.setEnabled(enabled && !paying && !paymentSent);
+        btnPay.setEnabled(enabled && !paying && !paymentSent);
     }
 
     /** Reads the buyer's cart again from Firebase (the number on the Cart icon updates when we go back). */

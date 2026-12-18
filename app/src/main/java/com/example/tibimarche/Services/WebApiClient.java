@@ -34,7 +34,7 @@ import java.util.concurrent.Executors;
  * Calls:
  *  - notifyRequests: after Add Item saves, ask the server to send the "your item is listed" emails (best effort,
  *    only logged).
- *  - checkout, cancelOrder, deliverOrder, simulatePayment: the order actions. The app never changes an order or
+ *  - checkout, cancelOrder, deliverOrder, createPaymentIntent: the order actions. The app never changes an order or
  *    an item itself; the website does it and the screens see the change in Firebase.
  *
  * The network work runs on a background thread (EXECUTOR); the answer comes back to the screen on the main
@@ -105,11 +105,13 @@ public final class WebApiClient {
     }
 
     /**
-     * POST /api/orders/{id}/simulate-payment. TESTING ONLY until Stripe: the website answers 404 unless it
-     * runs in Development.
+     * POST /api/orders/{id}/payment-intent (the buyer who owns the order). The website makes the Stripe PaymentIntent
+     * from the ORDER's total and currency (the app never sends an amount) and answers
+     * { clientSecret, publishableKey }. The app shows Stripe's PaymentSheet with them; the order is marked Paid by
+     * the website's Stripe webhook, never by the app.
      */
-    public static void simulatePayment(int orderId, @NonNull ApiCallback callback) {
-        sendJson("/api/orders/" + orderId + "/simulate-payment", null, callback);
+    public static void createPaymentIntent(int orderId, @NonNull ApiCallback callback) {
+        sendJson("/api/orders/" + orderId + "/payment-intent", null, callback);
     }
 
     /**
@@ -186,7 +188,7 @@ public final class WebApiClient {
             return "You are not allowed to do that.";
         }
         if (code == 404) {
-            return "Not found. (Simulate payment only works while the website runs in Development.)";
+            return "Not found.";
         }
         return "Something went wrong (error " + code + "). Try again.";
     }
