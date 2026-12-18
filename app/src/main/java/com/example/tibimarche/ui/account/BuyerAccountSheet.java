@@ -337,8 +337,8 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
 
     private void logOut() {
         auth.signOut();
-        // Empty the cart so the next buyer on this phone doesn't see these items.
-        CartManager.clear();
+        // Forget the cart on this phone (it stays saved in Firebase for the next login).
+        CartManager.clearLocal();
         // MainActivity currently plays the role of the pre-login screen.
         // TODO(J - S2): point this at the real Login activity.
         Intent intent = new Intent(requireContext(), MainActivity.class);

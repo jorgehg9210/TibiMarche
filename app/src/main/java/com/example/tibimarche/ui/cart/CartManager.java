@@ -1,52 +1,97 @@
 package com.example.tibimarche.ui.cart;
 
+import androidx.annotation.NonNull;
+
 import com.example.tibimarche.Services.AdminItem;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 import java.util.ArrayList;
 import java.util.List;
 
 /**
- * The buyer's cart while the app is open.
- * It is static, so every screen (Market, bottom bar, later the Cart screen) sees the same list.
- * For now it only lives in memory: closing the app empties it.
+ * The buyer's cart.
+ * It is saved in Firebase at users/{uid}/cart/{itemKey} = true, so it is still there after
+ * logging out and in again. We also keep a copy of the item keys here (static), so every screen
+ * can check the cart right away without waiting for Firebase.
  */
 public class CartManager {
 
-    private static final ArrayList<AdminItem> cartItems = new ArrayList<>();
+    /** Firebase keys of the items in the cart (for example "12"). */
+    private static final ArrayList<String> cartKeys = new ArrayList<>();
+
+    /** Used by load() to tell the screen the cart was read from Firebase. */
+    public interface OnCartLoaded {
+        void onLoaded();
+    }
+
+    /** The users/{uid}/cart node of this buyer. */
+    private static DatabaseReference cartRef(String uid) {
+        return FirebaseDatabase.getInstance().getReference("users").child(uid).child("cart");
+    }
+
+    /** Reads the saved cart of this buyer from Firebase (call it after login). */
+    public static void load(String uid, OnCartLoaded callback) {
+        cartRef(uid).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(@NonNull DataSnapshot snapshot) {
+                cartKeys.clear();
+                for (DataSnapshot child : snapshot.getChildren()) {
+                    cartKeys.add(child.getKey());
+                }
+                callback.onLoaded();
+            }
+
+            @Override
+            public void onCancelled(@NonNull DatabaseError error) {
+                // Couldn't read it: start with an empty cart, the app still works.
+                cartKeys.clear();
+                callback.onLoaded();
+            }
+        });
+    }
 
     /**
-     * Adds the item to the cart.
+     * Adds the item to the cart and saves it in Firebase.
      * Returns false if it was already in the cart (each item for sale is unique, so only once).
      */
-    public static boolean addItem(AdminItem item) {
+    public static boolean addItem(String uid, AdminItem item) {
         if (isInCart(item)) {
             return false;
         }
-        cartItems.add(item);
+        cartKeys.add(item.key);
+        cartRef(uid).child(item.key).setValue(true);
         return true;
     }
 
-    /** True if an item with the same Firebase key is already in the cart. */
+    /** Takes the item out of the cart and out of Firebase. */
+    public static void removeItem(String uid, String itemKey) {
+        cartKeys.remove(itemKey);
+        cartRef(uid).child(itemKey).removeValue();
+    }
+
     public static boolean isInCart(AdminItem item) {
-        for (AdminItem cartItem : cartItems) {
-            if (cartItem.key.equals(item.key)) {
-                return true;
-            }
-        }
-        return false;
+        return cartKeys.contains(item.key);
     }
 
     /** How many items are in the cart (the number on the cart icon). */
     public static int getCount() {
-        return cartItems.size();
+        return cartKeys.size();
     }
 
-    public static List<AdminItem> getItems() {
-        return cartItems;
+    /** A copy of the keys, so the caller can remove items while looping over it. */
+    public static List<String> getKeys() {
+        return new ArrayList<>(cartKeys);
     }
 
-    /** Empties the cart (for example when the buyer logs out). */
-    public static void clear() {
-        cartItems.clear();
+    /**
+     * Forgets the cart on this phone (on log out). The cart stays saved in Firebase,
+     * so load() brings it back when the buyer logs in again.
+     */
+    public static void clearLocal() {
+        cartKeys.clear();
     }
 }

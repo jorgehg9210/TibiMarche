@@ -47,6 +47,13 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
     /** Every Available item from Firebase (before the search filter). */
     private final List<AdminItem> availableItems = new ArrayList<>();
 
+    /** Every item from Firebase, any status (to check if the cart items were sold). */
+    private final List<AdminItem> allItems = new ArrayList<>();
+
+    /** The cart check needs both the saved cart and the items, so we wait for both. */
+    private boolean cartLoaded = false;
+    private boolean itemsLoaded = false;
+
     private MarketItemsAdapter adapter;
     private TextView tvEmpty;
     private EditText etSearch;
@@ -116,6 +123,12 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
             ServiceLocator.currency();
             // A7: after a confirmed email change, copy the new address to users/{uid}/email.
             auth.reloadUser(() -> ServiceLocator.users().syncEmail(uid, auth.getCurrentEmail()));
+
+            // Bring back the cart saved in Firebase (it stays there after logging out).
+            CartManager.load(uid, () -> {
+                cartLoaded = true;
+                checkCart();
+            });
         }
     }
 
@@ -127,6 +140,10 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
         itemsListener = itemRepository.listenAll(new ItemRepository.ItemsListener() {
             @Override
             public void onItems(@NonNull List<AdminItem> items) {
+                allItems.clear();
+                allItems.addAll(items);
+                itemsLoaded = true;
+
                 // Keep only the items buyers can buy right now.
                 availableItems.clear();
                 for (AdminItem item : items) {
@@ -136,6 +153,9 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
                 }
                 Collections.sort(availableItems, (a, b) -> a.name.compareToIgnoreCase(b.name));
                 applySearch();
+
+                // An item in the cart may have been sold or deleted.
+                checkCart();
             }
 
             @Override
@@ -196,15 +216,56 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
         }
     }
 
+    /**
+     * Removes from the cart every item that is not Available anymore (sold, on hold or deleted),
+     * and tells the buyer with a message. Runs after the cart loads and each time the items change.
+     */
+    private void checkCart() {
+        String uid = auth.getCurrentUid();
+        if (uid == null || !cartLoaded || !itemsLoaded) {
+            return;
+        }
+
+        for (String key : CartManager.getKeys()) {
+            // Look for this cart item in the items from Firebase.
+            AdminItem found = null;
+            for (AdminItem item : allItems) {
+                if (item.key.equals(key)) {
+                    found = item;
+                    break;
+                }
+            }
+
+            if (found == null || found.status != Status.Available) {
+                CartManager.removeItem(uid, key);
+                String message = found == null
+                        ? getString(R.string.cart_item_gone_unknown)
+                        : getString(R.string.cart_item_gone, found.name);
+                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
+            }
+        }
+
+        // Redraw the card buttons and the number on the Cart icon.
+        adapter.notifyDataSetChanged();
+        updateCartBadge();
+    }
+
     /** Puts the item in the cart, then updates the card button and the number on the Cart icon. */
     private void addToCart(AdminItem item) {
-        if (CartManager.addItem(item)) {
+        String uid = auth.getCurrentUid();
+        if (uid == null) {
+            return;
+        }
+        if (CartManager.addItem(uid, item)) {
             Toast.makeText(this, getString(R.string.added_to_cart, item.name), Toast.LENGTH_SHORT).show();
         }
         // Redraw the cards so this one now says "In cart".
         adapter.notifyDataSetChanged();
+        updateCartBadge();
+    }
 
-        // Update the badge on the bottom bar's Cart icon.
+    /** Updates the number on the bottom bar's Cart icon. */
+    private void updateCartBadge() {
         BuyerBottomNavFragment bottomNav =
                 (BuyerBottomNavFragment) getSupportFragmentManager().findFragmentById(R.id.buyerBottomNav);
         if (bottomNav != null) {

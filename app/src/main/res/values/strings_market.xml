@@ -6,4 +6,6 @@
     <string name="add_to_cart">Add to cart</string>
     <string name="in_cart">In cart</string>
     <string name="added_to_cart">%1$s added to your cart</string>
+    <string name="cart_item_gone">%1$s is no longer available and was removed from your cart</string>
+    <string name="cart_item_gone_unknown">An item is no longer available and was removed from your cart</string>
 </resources>
