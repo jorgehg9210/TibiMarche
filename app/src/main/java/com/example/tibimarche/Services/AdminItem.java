@@ -4,7 +4,11 @@ import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
 import com.example.tibimarche.models.Status;
+import com.example.tibimarche.models.Vocation;
 import com.google.firebase.database.DataSnapshot;
+
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  * One Item as stored at items/{id}, read for the admin screens. Same field names as the website
@@ -29,10 +33,12 @@ public final class AdminItem {
      * or empty when nobody reserved it. Written by the website's checkout.
      */
     @NonNull public final String reservedBy;
+    /** Who can use the item (used by the Market filter). [ANY] when the item is for every vocation. */
+    @NonNull public final List<Vocation> vocations;
 
     private AdminItem(@NonNull String key, @NonNull String name, @NonNull String img, @NonNull String server,
                       double price, int level, long goldPaid, @Nullable Status status, @NonNull String statusText,
-                      @NonNull String reservedBy) {
+                      @NonNull String reservedBy, @NonNull List<Vocation> vocations) {
         this.key = key;
         this.name = name;
         this.img = img;
@@ -43,6 +49,7 @@ public final class AdminItem {
         this.status = status;
         this.statusText = statusText;
         this.reservedBy = reservedBy;
+        this.vocations = vocations;
     }
 
     @Nullable
@@ -62,7 +69,39 @@ public final class AdminItem {
                 number(snapshot.child("goldPaid")).longValue(),
                 status,
                 status == null ? rawStatus : status.toString(),
-                text(snapshot.child("reservedBy")));
+                text(snapshot.child("reservedBy")),
+                readVocations(snapshot));
+    }
+
+    /**
+     * Reads the "vocations" list (["KNIGHT", "PALADIN"]). Older items only have the single "vocation" field.
+     * If nothing is stored, the item is for everyone: [ANY].
+     */
+    @NonNull
+    private static List<Vocation> readVocations(@NonNull DataSnapshot snapshot) {
+        List<Vocation> vocations = new ArrayList<>();
+        for (DataSnapshot child : snapshot.child("vocations").getChildren()) {
+            Vocation vocation = parseVocation(text(child));
+            if (vocation != null && !vocations.contains(vocation)) {
+                vocations.add(vocation);
+            }
+        }
+        if (vocations.isEmpty()) {
+            Vocation single = parseVocation(text(snapshot.child("vocation")));
+            vocations.add(single == null ? Vocation.ANY : single);
+        }
+        return vocations;
+    }
+
+    /** "KNIGHT" or "Knight" -> Vocation.KNIGHT; null when it is not a known vocation. */
+    @Nullable
+    private static Vocation parseVocation(@NonNull String raw) {
+        for (Vocation vocation : Vocation.values()) {
+            if (vocation.name().equalsIgnoreCase(raw.trim()) || vocation.toString().equalsIgnoreCase(raw.trim())) {
+                return vocation;
+            }
+        }
+        return null;
     }
 
     @NonNull

@@ -2,10 +2,26 @@
 <!-- Buyer Market screen (BuyerHomeActivity) -->
 <resources>
     <string name="market_empty">No items available right now</string>
-    <string name="market_no_match">No items match your search</string>
+    <string name="market_no_match">No items match your search or filters</string>
     <string name="add_to_cart">Add to cart</string>
     <string name="in_cart">In cart</string>
     <string name="added_to_cart">%1$s added to your cart</string>
     <string name="cart_item_gone">%1$s is no longer available and was removed from your cart</string>
     <string name="cart_item_gone_unknown">An item is no longer available and was removed from your cart</string>
+
+    <!-- Market filter (MarketFilterDialog) -->
+    <string name="filter_button">Filter items</string>
+    <string name="filter_title">Filter items</string>
+    <string name="filter_any">Any</string>
+    <string name="filter_server">Server</string>
+    <string name="filter_server_type">Server type</string>
+    <string name="filter_vocation">Vocation</string>
+    <string name="filter_level">Your level</string>
+    <string name="filter_level_help">Shows items you can use at this level. Empty = any level.</string>
+    <string name="filter_price">Price</string>
+    <string name="filter_price_range">From %1$s to %2$s</string>
+    <string name="filter_apply">Apply</string>
+    <string name="filter_clear">Clear</string>
+    <string name="filter_cancel">Cancel</string>
+    <string name="filter_level_invalid">Enter a level from 1 to 5000.</string>
 </resources>

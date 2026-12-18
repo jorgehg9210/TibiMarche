@@ -5,13 +5,16 @@ import android.os.Bundle;
 import android.text.Editable;
 import android.text.TextWatcher;
 import android.view.View;
+import android.content.res.ColorStateList;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.core.content.ContextCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tibimarche.Services.AdminItem;
@@ -23,6 +26,8 @@ import com.example.tibimarche.Services.TextNormaliser;
 import com.example.tibimarche.models.Currency;
 import com.example.tibimarche.models.Status;
 import com.example.tibimarche.ui.cart.CartManager;
+import com.example.tibimarche.ui.market.MarketFilter;
+import com.example.tibimarche.ui.market.MarketFilterDialog;
 import com.example.tibimarche.ui.market.MarketItemsAdapter;
 import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.example.tibimarche.ui.nav.BuyerBottomNavFragment;
@@ -38,6 +43,8 @@ import java.util.List;
 /**
  * Buyer home = the Market screen (opened after a buyer logs in or registers): a live list of the items for sale (status Available) from Firebase,
  * one card each, with a search bar that filters by item name as the buyer types.
+ * The filter button opens MarketFilterDialog: server, server type, vocation, level and a price bar.
+ * An item is shown only if it matches the search AND every chosen filter.
  */
 public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHost {
 
@@ -58,6 +65,10 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
     private MarketItemsAdapter adapter;
     private TextView tvEmpty;
     private EditText etSearch;
+    private ImageButton btnFilter;
+
+    /** What the buyer chose in the filter dialog (nothing chosen = show everything). */
+    private final MarketFilter filter = new MarketFilter();
     private ValueEventListener itemsListener;
 
     /** Redraws the prices when new exchange rates arrive. */
@@ -118,6 +129,11 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
             public void afterTextChanged(Editable s) {
             }
         });
+
+        // Filter button: opens the filter dialog; after Apply or Clear the list is drawn again.
+        btnFilter = findViewById(R.id.btnFilter);
+        btnFilter.setOnClickListener(v -> MarketFilterDialog.show(this, filter, highestPrice(),
+                currentCurrency(), this::applySearch));
 
         // Load the buyer's saved currency so the Account sheet shows it right away.
         String uid = auth.getCurrentUid();
@@ -205,21 +221,58 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
 
     /** Gives the adapter the buyer's saved currency (CAD if unknown), which redraws the prices. */
     private void refreshCurrency() {
-        String uid = auth.getCurrentUid();
-        Currency currency = uid == null ? Currency.CAD : ServiceLocator.users().getCurrency(uid);
-        adapter.setCurrency(currency);
+        adapter.setCurrency(currentCurrency());
+        // Prices in another currency change which items are inside the price range.
+        applySearch();
     }
 
-    /** Shows the Available items whose name contains the search text (not case-sensitive). */
+    /** The buyer's saved currency (CAD if unknown). */
+    @NonNull
+    private Currency currentCurrency() {
+        String uid = auth.getCurrentUid();
+        return uid == null ? Currency.CAD : ServiceLocator.users().getCurrency(uid);
+    }
+
+    /** The item's price in the buyer's currency (prices are stored in CAD). */
+    private double shownPrice(@NonNull AdminItem item) {
+        return currencyService.convertFromCAD(item.price, currentCurrency());
+    }
+
+    /** The most expensive Available item, in the buyer's currency: the end of the filter's price bar. */
+    private double highestPrice() {
+        double highest = 0;
+        for (AdminItem item : availableItems) {
+            highest = Math.max(highest, shownPrice(item));
+        }
+        return highest;
+    }
+
+    /**
+     * Shows the Available items whose name contains the search text (not case-sensitive)
+     * AND that match every filter the buyer chose.
+     */
     private void applySearch() {
+        if (etSearch == null) {
+            return;
+        }
+        // A price range chosen in another currency doesn't fit anymore: drop it.
+        if (filter.priceCurrency != null && filter.priceCurrency != currentCurrency()) {
+            filter.clearPrice();
+        }
+
         String query = TextNormaliser.normalise(etSearch.getText() == null ? "" : etSearch.getText().toString());
         List<AdminItem> shown = new ArrayList<>();
         for (AdminItem item : availableItems) {
-            if (query.isEmpty() || TextNormaliser.normalise(item.name).contains(query)) {
+            boolean nameMatches = query.isEmpty() || TextNormaliser.normalise(item.name).contains(query);
+            if (nameMatches && filter.matches(item, shownPrice(item))) {
                 shown.add(item);
             }
         }
         adapter.submit(shown);
+
+        // Gold filter button = a filter is on (so the buyer knows why some items are hidden).
+        btnFilter.setImageTintList(ColorStateList.valueOf(ContextCompat.getColor(this,
+                filter.isActive() ? R.color.tibia_gold : R.color.tm_secondary)));
 
         // Empty list: say why (nothing for sale, or nothing matches the search).
         if (shown.isEmpty()) {

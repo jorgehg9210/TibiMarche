@@ -41,14 +41,14 @@
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintTop_toBottomOf="@id/tbMarket" />
 
-    <!-- ===== Filter button ===== -->
+    <!-- ===== Filter button: opens the Market filter (MarketFilterDialog). Turns gold when a filter is on. ===== -->
     <ImageButton
         android:id="@+id/btnFilter"
         android:layout_width="48dp"
         android:layout_height="48dp"
         android:layout_marginStart="16dp"
         android:background="?attr/selectableItemBackgroundBorderless"
-        android:contentDescription="Filter items"
+        android:contentDescription="@string/filter_button"
         android:src="@android:drawable/ic_menu_sort_by_size"
         app:tint="@color/tm_secondary"
         app:layout_constraintBottom_toBottomOf="@id/etSearch"
