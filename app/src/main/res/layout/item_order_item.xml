@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_order_item.xml
+    TibiMarché – one item line inside a card (Checkout, Order, Deliveries).
+    OrderViews.addItemRow() makes one of these and fills it.
+    Small picture, name, a second line (server, or "server → character"), and the price on the right.
+    No background: it goes inside a dark card (bg_card), so the texts are white.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="4dp"
+    android:paddingBottom="4dp">
+
+    <!-- Small item picture -->
+    <ImageView
+        android:id="@+id/ivOrderItem"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="Item image"
+        android:scaleType="fitCenter" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="10dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvOrderItemName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Magic Sword" />
+
+        <TextView
+            android:id="@+id/tvOrderItemDetail"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#E0E0E0"
+            android:textSize="13sp"
+            tools:text="Antica → Bubble" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvOrderItemPrice"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="8dp"
+        android:textColor="#FFFFFF"
+        android:textSize="14sp"
+        android:textStyle="bold"
+        tools:text="10.00 CAD" />
+
+</LinearLayout>

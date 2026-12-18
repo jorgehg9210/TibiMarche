@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- res/drawable/bg_card_danger.xml : same as bg_card, with a thick red border (Deliveries "Needs refund" cards) -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="#6F6650" />
+    <stroke
+        android:width="3dp"
+        android:color="#D03B3B" />
+    <corners android:radius="14dp" />
+</shape>

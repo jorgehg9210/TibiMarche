@@ -1,0 +1,137 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/activity_admin_deliveries.xml
+    TibiMarché – admin Deliveries (the admin landing screen, $ icon), used by AdminDeliveriesActivity.
+    Three sections, each filled with item_admin_order cards:
+      1. Waiting for delivery (Paid orders, oldest first)
+      2. Needs refund (PaymentProblem orders, red; hidden when there are none)
+      3. Recently delivered (the last 20 Delivered orders)
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/adminRoot"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    tools:context=".ui.admin.AdminDeliveriesActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/tbAdmin"
+        style="@style/Widget.TibiMarche.Toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:title="@string/admin_title_deliveries"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toTopOf="@id/adminBottomNav"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbAdmin">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/tm_space_md">
+
+            <!-- Loading / error message -->
+            <TextView
+                android:id="@+id/tvDeliveriesInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/tm_space_md"
+                android:text="@string/order_working"
+                android:textColor="@color/tm_text"
+                android:textSize="16sp" />
+
+            <!-- ===== 1. Waiting for delivery ===== -->
+            <TextView
+                android:id="@+id/tvWaitingHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:textColor="@color/tm_text"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                tools:text="Waiting for delivery (2)" />
+
+            <TextView
+                android:id="@+id/tvWaitingEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:text="@string/deliveries_none"
+                android:textColor="@color/tm_text_muted"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/groupWaiting"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- ===== 2. Needs refund (red) ===== -->
+            <TextView
+                android:id="@+id/tvRefundHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:textColor="@color/tm_danger"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:visibility="gone"
+                tools:text="Needs refund (1)"
+                tools:visibility="visible" />
+
+            <LinearLayout
+                android:id="@+id/groupRefund"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+
+            <!-- ===== 3. Recently delivered ===== -->
+            <TextView
+                android:id="@+id/tvRecentHeader"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:layout_marginBottom="@dimen/tm_space_sm"
+                android:text="@string/deliveries_recent"
+                android:textColor="@color/tm_text"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvRecentEmpty"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/deliveries_recent_none"
+                android:textColor="@color/tm_text_muted"
+                android:textSize="14sp" />
+
+            <LinearLayout
+                android:id="@+id/groupRecent"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical" />
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+
+    <!-- ===== Admin bottom bar ===== -->
+    <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/adminBottomNav"
+        android:name="com.example.tibimarche.ui.nav.AdminBottomNavFragment"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent" />
+</androidx.constraintlayout.widget.ConstraintLayout>

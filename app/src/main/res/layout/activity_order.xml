@@ -1,0 +1,197 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/activity_order.xml
+    TibiMarché – one order, used by OrderActivity (live from Firebase).
+    Number + status, the items (with server and character), the total, and depending on the status:
+      PendingPayment: countdown, PAYMENT AREA, Cancel order button
+      Paid / Delivered / Cancelled / PaymentProblem: a message
+-->
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/bg_app"
+    tools:context=".ui.orders.OrderActivity">
+
+    <com.google.android.material.appbar.MaterialToolbar
+        android:id="@+id/tbOrder"
+        style="@style/Widget.TibiMarche.Toolbar"
+        android:layout_width="0dp"
+        android:layout_height="?attr/actionBarSize"
+        app:navigationIcon="?attr/homeAsUpIndicator"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent"
+        tools:title="Order #12" />
+
+    <ScrollView
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/tbOrder">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:padding="@dimen/tm_space_md">
+
+            <!-- Shown while loading, or when the order doesn't exist -->
+            <TextView
+                android:id="@+id/tvOrderInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center"
+                android:padding="@dimen/tm_space_md"
+                android:text="@string/order_working"
+                android:textColor="@color/tm_text"
+                android:textSize="16sp" />
+
+            <!-- Everything below is hidden until the order is loaded -->
+            <LinearLayout
+                android:id="@+id/groupOrder"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:visibility="gone"
+                tools:visibility="visible">
+
+                <!-- Status chip + date -->
+                <TextView
+                    android:id="@+id/tvOrderStatus"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_chip"
+                    android:paddingStart="10dp"
+                    android:paddingTop="3dp"
+                    android:paddingEnd="10dp"
+                    android:paddingBottom="3dp"
+                    android:textColor="#FFFFFF"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    tools:text="Waiting for payment" />
+
+                <TextView
+                    android:id="@+id/tvOrderDate"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="@color/tm_text_muted"
+                    android:textSize="13sp"
+                    tools:text="Placed on Dec 18, 2026 3:05 PM" />
+
+                <!-- Status message (paid / delivered / cancelled / payment problem) -->
+                <TextView
+                    android:id="@+id/tvOrderMessage"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tm_space_md"
+                    android:textColor="@color/tm_success"
+                    android:textSize="16sp"
+                    android:textStyle="bold"
+                    android:visibility="gone"
+                    tools:text="Payment received. Your items will be delivered in game within one hour."
+                    tools:visibility="visible" />
+
+                <!-- Items card -->
+                <LinearLayout
+                    android:id="@+id/groupOrderItems"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tm_space_md"
+                    android:background="@drawable/bg_card"
+                    android:orientation="vertical"
+                    android:padding="12dp" />
+
+                <TextView
+                    android:id="@+id/tvOrderTotal"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tm_space_sm"
+                    android:gravity="end"
+                    android:textColor="@color/tm_text"
+                    android:textSize="18sp"
+                    android:textStyle="bold"
+                    tools:text="Total: 30.00 CAD" />
+
+                <!-- ===== Only while PendingPayment ===== -->
+                <LinearLayout
+                    android:id="@+id/groupPending"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/tm_space_md"
+                    android:orientation="vertical"
+                    android:visibility="gone"
+                    tools:visibility="visible">
+
+                    <!-- Countdown to expiresAt -->
+                    <TextView
+                        android:id="@+id/tvCountdown"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:gravity="center"
+                        android:textColor="@color/tm_gold"
+                        android:textSize="18sp"
+                        android:textStyle="bold"
+                        tools:text="Time left to pay: 14:59" />
+
+                    <!--
+                        ===== PAYMENT AREA =====
+                        STRIPE: Brett replaces this area with the Stripe PaymentSheet; the server marks the order Paid
+                        (from the Stripe webhook, with OrderService.MarkPaidAsync). The app never marks it Paid itself:
+                        OrderActivity sees the new status in Firebase and shows the "Payment received" message.
+                        Remove the "Simulate payment (test)" button when Stripe works.
+                    -->
+                    <LinearLayout
+                        android:id="@+id/groupPaymentArea"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/tm_space_md"
+                        android:background="@drawable/bg_card"
+                        android:orientation="vertical"
+                        android:padding="12dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/order_payment_title"
+                            android:textColor="@color/tibia_gold_light"
+                            android:textSize="16sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/order_payment_soon"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp" />
+
+                        <!-- Debug builds only (OrderActivity hides it when BuildConfig.DEBUG is false) -->
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnSimulatePayment"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/tm_space_sm"
+                            android:text="@string/order_simulate_payment" />
+                    </LinearLayout>
+                    <!-- ===== END OF PAYMENT AREA ===== -->
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnCancelOrder"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/tm_space_md"
+                        android:backgroundTint="@color/tm_danger"
+                        android:text="@string/order_cancel"
+                        android:textColor="@color/white" />
+                </LinearLayout>
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

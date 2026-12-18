@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_admin_order.xml
+    TibiMarché – one order card on the admin Deliveries screen (AdminDeliveriesActivity makes one per order).
+    Order number + how long ago it was paid, buyer email, a refund note (PaymentProblem only),
+    the items (picture, name, server → character) and the Mark delivered button (Paid only).
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/tm_space_sm"
+    android:background="@drawable/bg_card"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/tvAdminOrderNumber"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textColor="#FFFFFF"
+            android:textSize="17sp"
+            android:textStyle="bold"
+            tools:text="Order #12" />
+
+        <!-- "Paid 25 min ago" (red after 1 hour) or "Delivered Dec 18, 2026 3:05 PM" -->
+        <TextView
+            android:id="@+id/tvAdminOrderWhen"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#E0E0E0"
+            android:textSize="13sp"
+            android:textStyle="bold"
+            tools:text="Paid 25 min ago" />
+    </LinearLayout>
+
+    <TextView
+        android:id="@+id/tvAdminOrderEmail"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textColor="#E0E0E0"
+        android:textSize="13sp"
+        tools:text="buyer@example.com" />
+
+    <!-- PaymentProblem only: what to do -->
+    <TextView
+        android:id="@+id/tvAdminOrderNote"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:textColor="@color/tibia_red_light"
+        android:textSize="13sp"
+        android:textStyle="bold"
+        android:visibility="gone"
+        tools:text="Payment problem: refund this order in Stripe."
+        tools:visibility="visible" />
+
+    <!-- One item_order_item per item -->
+    <LinearLayout
+        android:id="@+id/groupAdminOrderItems"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:orientation="vertical" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnMarkDelivered"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tm_space_sm"
+        android:text="@string/deliveries_mark" />
+
+</LinearLayout>

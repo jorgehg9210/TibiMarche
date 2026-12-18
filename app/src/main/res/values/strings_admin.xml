@@ -7,7 +7,6 @@
     <string name="admin_title_requests">Requests</string>
     <string name="admin_title_maintenance">Maintenance</string>
 
-    <string name="admin_desc_deliveries">Orders waiting for in-game delivery, with Mark delivered.</string>
     <string name="admin_desc_add_item">The Add Item form (J\'s S3 card).</string>
     <string name="admin_desc_items">All items in a list with Edit and Delete.</string>
     <string name="admin_desc_requests">Buyer item requests.</string>

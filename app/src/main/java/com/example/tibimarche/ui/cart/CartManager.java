@@ -28,6 +28,13 @@ public class CartManager {
     /** Firebase keys of the items in the cart (for example "12"). */
     private static final ArrayList<String> cartKeys = new ArrayList<>();
 
+    /**
+     * Keys of cart items that are reserved by this buyer's own order (waiting for payment).
+     * Same rule as the website: they stay in the cart (if the order is cancelled they come back),
+     * but they are not listed and not counted. When the order is paid, the website removes them.
+     */
+    private static final ArrayList<String> reservedKeys = new ArrayList<>();
+
     /** Used by load() to tell the screen the cart was read from Firebase (or why it couldn't be). */
     public interface OnCartLoaded {
         void onLoaded();
@@ -91,6 +98,7 @@ public class CartManager {
      */
     public static boolean removeUnavailable(Context context, String uid, List<AdminItem> allItems) {
         boolean removedSomething = false;
+        reservedKeys.clear();
 
         for (String key : getKeys()) {
             // Look for this cart item in the items from Firebase.
@@ -100,6 +108,12 @@ public class CartManager {
                     found = item;
                     break;
                 }
+            }
+
+            // Reserved by this buyer's own order: keep it, but don't list or count it.
+            if (found != null && found.status == Status.In_Cart && uid.equals(found.reservedBy)) {
+                reservedKeys.add(key);
+                continue;
             }
 
             if (found == null || found.status != Status.Available) {
@@ -118,9 +132,15 @@ public class CartManager {
         return cartKeys.contains(item.key);
     }
 
-    /** How many items are in the cart (the number on the cart icon). */
+    /** How many items are in the cart (the number on the cart icon). Reserved items are not counted. */
     public static int getCount() {
-        return cartKeys.size();
+        int count = 0;
+        for (String key : cartKeys) {
+            if (!reservedKeys.contains(key)) {
+                count++;
+            }
+        }
+        return count;
     }
 
     /** A copy of the keys, so the caller can remove items while looping over it. */
@@ -134,5 +154,6 @@ public class CartManager {
      */
     public static void clearLocal() {
         cartKeys.clear();
+        reservedKeys.clear();
     }
 }

@@ -1,0 +1,61 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_checkout_server.xml
+    TibiMarché – one server block on the Checkout screen (CheckoutActivity makes one per server).
+    A dark card with the server name and its items, then the "Character name on {server}" box under it.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="@dimen/tm_space_md"
+    android:orientation="vertical">
+
+    <!-- Card: server name + the items of this server -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_card"
+        android:orientation="vertical"
+        android:padding="12dp">
+
+        <TextView
+            android:id="@+id/tvCheckoutServer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="4dp"
+            android:textColor="@color/tibia_gold_light"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Server: Antica" />
+
+        <!-- CheckoutActivity adds one item_order_item per item here -->
+        <LinearLayout
+            android:id="@+id/groupCheckoutItems"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+    </LinearLayout>
+
+    <!-- Character name for this server (errors from the app or the website show under it) -->
+    <com.google.android.material.textfield.TextInputLayout
+        android:id="@+id/tilCharacter"
+        style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="@dimen/tm_space_sm"
+        app:helperText="@string/checkout_character_help"
+        tools:hint="Character name on Antica">
+
+        <com.google.android.material.textfield.TextInputEditText
+            android:id="@+id/etCharacter"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:importantForAutofill="no"
+            android:inputType="textPersonName|textCapWords"
+            android:maxLength="29"
+            android:maxLines="1" />
+    </com.google.android.material.textfield.TextInputLayout>
+
+</LinearLayout>

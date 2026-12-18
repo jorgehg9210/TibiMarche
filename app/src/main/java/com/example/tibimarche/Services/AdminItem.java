@@ -24,9 +24,15 @@ public final class AdminItem {
     /** Null when the stored value is not a known Status. */
     @Nullable public final Status status;
     @NonNull public final String statusText;
+    /**
+     * Uid of the buyer whose order reserved this item (status In_Cart, waiting for payment),
+     * or empty when nobody reserved it. Written by the website's checkout.
+     */
+    @NonNull public final String reservedBy;
 
     private AdminItem(@NonNull String key, @NonNull String name, @NonNull String img, @NonNull String server,
-                      double price, int level, long goldPaid, @Nullable Status status, @NonNull String statusText) {
+                      double price, int level, long goldPaid, @Nullable Status status, @NonNull String statusText,
+                      @NonNull String reservedBy) {
         this.key = key;
         this.name = name;
         this.img = img;
@@ -36,6 +42,7 @@ public final class AdminItem {
         this.goldPaid = goldPaid;
         this.status = status;
         this.statusText = statusText;
+        this.reservedBy = reservedBy;
     }
 
     @Nullable
@@ -54,7 +61,8 @@ public final class AdminItem {
                 number(snapshot.child("level")).intValue(),
                 number(snapshot.child("goldPaid")).longValue(),
                 status,
-                status == null ? rawStatus : status.toString());
+                status == null ? rawStatus : status.toString(),
+                text(snapshot.child("reservedBy")));
     }
 
     @NonNull

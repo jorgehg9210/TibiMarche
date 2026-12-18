@@ -3,7 +3,7 @@
     res/layout/sheet_buyer_account.xml
     TibiaMarché - buyer Account bottom sheet (S4), opened by the Account icon.
     Email, currency spinner (+ example price), display mode (System / Light /
-    Dark), collapsible Update password and Update email sections, Log out.
+    Dark), collapsible Update password and Update email sections, My orders, Log out.
 -->
 <androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -310,6 +310,15 @@
             android:layout_width="match_parent"
             android:layout_height="@dimen/tm_stroke"
             android:background="@color/tm_border" />
+
+        <!-- ===== My orders (opens MyOrdersActivity) ===== -->
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnSheetMyOrders"
+            style="@style/Widget.TibiMarche.Button.Secondary"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tm_space_md"
+            android:text="@string/account_my_orders" />
 
         <!-- ===== Log out ===== -->
         <com.google.android.material.button.MaterialButton

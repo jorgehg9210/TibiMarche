@@ -1,5 +1,6 @@
 package com.example.tibimarche.ui.cart;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.View;
 import android.widget.Button;
@@ -21,6 +22,8 @@ import com.example.tibimarche.Services.CurrencyService;
 import com.example.tibimarche.Services.ItemRepository;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.models.Currency;
+import com.example.tibimarche.models.Status;
+import com.example.tibimarche.ui.orders.CheckoutActivity;
 import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.example.tibimarche.ui.nav.BuyerBottomNavFragment;
 import com.google.firebase.database.ValueEventListener;
@@ -71,10 +74,9 @@ public class CartActivity extends AppCompatActivity implements BottomNavHost {
         tvEmpty = findViewById(R.id.tvCartEmpty);
         tvTotal = findViewById(R.id.tvCartTotal);
 
-        // Checkout: the payment part is not built yet.
+        // Checkout: opens the screen where the buyer types the character names and places the order.
         btnCheckout = findViewById(R.id.btnCheckout);
-        btnCheckout.setOnClickListener(v ->
-                Toast.makeText(this, R.string.checkout_coming_soon, Toast.LENGTH_SHORT).show());
+        btnCheckout.setOnClickListener(v -> startActivity(new Intent(this, CheckoutActivity.class)));
     }
 
     /**
@@ -121,7 +123,8 @@ public class CartActivity extends AppCompatActivity implements BottomNavHost {
         List<AdminItem> cartItems = new ArrayList<>();
         double totalCAD = 0;
         for (AdminItem item : allItems) {
-            if (CartManager.isInCart(item)) {
+            // Only Available ones: items reserved by an order waiting for payment are not listed.
+            if (CartManager.isInCart(item) && item.status == Status.Available) {
                 cartItems.add(item);
                 totalCAD = totalCAD + item.price;
             }

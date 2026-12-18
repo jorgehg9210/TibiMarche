@@ -5,7 +5,6 @@
     <string name="cart_empty">Your cart is empty</string>
     <string name="cart_total">Total: %1$s</string>
     <string name="checkout">Checkout</string>
-    <string name="checkout_coming_soon">Checkout is coming soon</string>
     <string name="remove_from_cart">Remove from cart</string>
     <string name="removed_from_cart">%1$s removed from your cart</string>
 </resources>

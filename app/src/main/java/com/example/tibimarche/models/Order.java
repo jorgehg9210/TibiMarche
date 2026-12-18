@@ -1,121 +1,90 @@
 package com.example.tibimarche.models;
 
-import java.time.ZonedDateTime;
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Locale;
+import java.util.Map;
 
+/**
+ * One order, as the website stores it at orders/{orderId}. OrderRepository fills it from Firebase.
+ * The app only READS orders: every change (checkout, cancel, pay, deliver) goes through the website.
+ *
+ * Times are Unix milliseconds (0 = not set). Prices of the items are in CAD; total is already in
+ * the order's currency (fixed at checkout with exchangeRate).
+ */
 public class Order {
 
-    private int id;
-    private Buyer buyer;        //TODO - should we connect this to a buyer more directly?
-    private ArrayList<Item> items;
-    private double total;
-    private Currency currency;
-    private double exchangeRate;        //see that the exchange rate was at time of purchase
-    private Date orderDate;
-    private String paymentId;
-    private Date deliveryDate = null;
-
-
-    public Order(Buyer buyer, ArrayList<Item> items, double total, Currency currency, double exchangeRate, Date orderDate, String paymentId, Date deliveryDate) {
-        this.buyer = buyer;
-        this.items = items;
-        this.total = total;
-        this.currency = currency;
-        this.exchangeRate = exchangeRate;
-        this.orderDate = orderDate;
-        this.paymentId = paymentId;
-        this.deliveryDate = deliveryDate;
+    /** One item of the order: a copy of the item at checkout (orders/{id}/items/{itemKey}). */
+    public static class OrderItem {
+        public String key = "";
+        public String name = "";
+        public String img = "";
+        public String server = "";
+        public double price;          // CAD
+        public String deliverTo = ""; // the character it was delivered to (set when delivered)
     }
 
+    public int orderId;
+    public String buyerId = "";
+    public String buyerEmail = "";
 
+    /** Null when the stored status is unknown; statusText always has the stored text. */
+    public OrderStatus status;
+    public String statusText = "";
 
+    public long createdAt;
+    public long expiresAt;   // pay before this time
+    public long paidAt;
+    public long deliveredAt;
+    public String deliveredBy = "";
+    public long cancelledAt;
+    public String cancelReason = "";
+    public String paymentId = "";
+
+    public String currency = "CAD";
+    public double exchangeRate = 1.0;  // 1 CAD = exchangeRate units of currency
+    public double totalCad;
+    public double total;               // what the buyer pays, in currency
+
+    /** Server name -> character name, e.g. "Antica" -> "Bubble". */
+    public Map<String, String> characters = new LinkedHashMap<>();
+
+    public List<OrderItem> items = new ArrayList<>();
+
+    /** Kept for Buyer.getOrder(int). */
     public int getId() {
-        return id;
+        return orderId;
     }
 
-
-    public void setId(int id) {
-        this.id = id;
+    /** The character that receives the items of this server ("" if none). */
+    public String getCharacterFor(String server) {
+        String name = characters.get(server);
+        return name == null ? "" : name;
     }
 
-    public Buyer getBuyer() {
-        return buyer;
+    /** e.g. "14.52 USD": an amount that is already in the order's currency. */
+    public String formatMoney(double amount) {
+        return String.format(Locale.CANADA, "%.2f %s", amount, currency);
     }
 
-    public void setBuyer(Buyer buyer) {
-        this.buyer = buyer;
+    /** The order total, e.g. "30.00 CAD". */
+    public String formatTotal() {
+        return formatMoney(total);
     }
 
-    public ArrayList<Item> getItems() {
-        return items;
+    /** The price of one item in the order's currency (items are stored in CAD). */
+    public String formatItemPrice(OrderItem item) {
+        return formatMoney(item.price * exchangeRate);
     }
 
-    public void setItems(ArrayList<Item> items) {
-        this.items = items;
-    }
-
-    public double getTotal() {
-        return total;
-    }
-
-    public void setTotal(double total) {
-        this.total = total;
-    }
-
-    public Currency getCurrency() {
-        return currency;
-    }
-
-    public void setCurrency(Currency currency) {
-        this.currency = currency;
-    }
-
-    public double getExchangeRate() {
-        return exchangeRate;
-    }
-
-    public void setExchangeRate(double exchangeRate) {
-        this.exchangeRate = exchangeRate;
-    }
-
-    public Date getOrderDate() {
-        return orderDate;
-    }
-
-    public void setOrderDate(Date orderDate) {
-        this.orderDate = orderDate;
-    }
-
-    public String getPaymentId() {
-        return paymentId;
-    }
-
-    public void setPaymentId(String paymentId) {
-        this.paymentId = paymentId;
-    }
-
-
-
-    public Date getDeliveryDate() {
-        return deliveryDate;
-    }
-
-    public void setDeliveryDate(Date deliveryDate) {
-        this.deliveryDate = deliveryDate;
-    }
-
-    public boolean isAllDelivered(){
-        for (Item item : items) {
-            if (!item.isDelivered()) {
-                return false;
-            }
+    /** e.g. "Dec 18, 2026 3:05 PM". Empty for 0 (not set). */
+    public static String formatDate(long millis) {
+        if (millis <= 0) {
+            return "";
         }
-        return true;
+        return new SimpleDateFormat("MMM d, yyyy h:mm a", Locale.CANADA).format(new Date(millis));
     }
-
-
-
 }
-
-

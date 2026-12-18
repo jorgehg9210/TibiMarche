@@ -1,0 +1,59 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Checkout, Order, My orders (buyers) and Deliveries (admin) -->
+<resources>
+    <!-- Checkout -->
+    <string name="title_checkout">Checkout</string>
+    <string name="checkout_server">Server: %1$s</string>
+    <string name="checkout_character_hint">Character name on %1$s</string>
+    <string name="checkout_character_help">The items are delivered in game to this character.</string>
+    <string name="checkout_name_empty">Enter your character name on %1$s.</string>
+    <string name="checkout_name_invalid">A character name has 2 to 29 letters, spaces, apostrophes or hyphens.</string>
+    <string name="checkout_place_order">Place order</string>
+    <string name="checkout_placing">Placing order…</string>
+    <string name="checkout_empty">Your cart is empty</string>
+    <string name="checkout_unavailable_title">Items no longer available</string>
+    <string name="checkout_loading">Loading your cart…</string>
+    <string name="checkout_pay_note">You will have 15 minutes to pay after placing the order.</string>
+
+    <!-- Order -->
+    <string name="title_order">Order #%1$d</string>
+    <string name="order_status">Status: %1$s</string>
+    <string name="order_placed_on">Placed on %1$s</string>
+    <string name="order_total">Total: %1$s</string>
+    <string name="order_item_to">%1$s → %2$s</string>
+    <string name="order_time_left">Time left to pay: %1$s</string>
+    <string name="order_time_up">Time is up. This order will be cancelled.</string>
+    <string name="order_payment_title">Payment</string>
+    <string name="order_payment_soon">Payment coming soon</string>
+    <string name="order_simulate_payment">Simulate payment (test)</string>
+    <string name="order_cancel">Cancel order</string>
+    <string name="order_cancel_title">Cancel order #%1$d?</string>
+    <string name="order_cancel_message">The items go back to the store. They stay in your cart.</string>
+    <string name="order_keep">Keep order</string>
+    <string name="order_paid_message">Payment received. Your items will be delivered in game within one hour.</string>
+    <string name="order_delivered_message">Delivered on %1$s. Enjoy your items!</string>
+    <string name="order_cancelled_message">Cancelled on %1$s.</string>
+    <string name="order_cancelled_reason">Cancelled on %1$s: %2$s</string>
+    <string name="order_problem_message">There was a problem with the payment. We will refund you.</string>
+    <string name="order_not_found">That order was not found.</string>
+    <string name="order_working">Please wait…</string>
+
+    <!-- My orders -->
+    <string name="title_my_orders">My orders</string>
+    <string name="my_orders_empty">You have no orders yet</string>
+    <string name="account_my_orders">My orders</string>
+
+    <!-- Admin Deliveries -->
+    <string name="deliveries_waiting">Waiting for delivery (%1$d)</string>
+    <string name="deliveries_none">No orders waiting for delivery.</string>
+    <string name="deliveries_refund">Needs refund (%1$d)</string>
+    <string name="deliveries_refund_note">Payment problem: refund this order in Stripe. Payment id: %1$s</string>
+    <string name="deliveries_recent">Recently delivered</string>
+    <string name="deliveries_recent_none">Nothing delivered yet.</string>
+    <string name="deliveries_paid_ago">Paid %1$s ago</string>
+    <string name="deliveries_delivered_on">Delivered %1$s</string>
+    <string name="deliveries_mark">Mark delivered</string>
+    <string name="deliveries_mark_title">Mark order #%1$d as delivered?</string>
+    <string name="deliveries_mark_message">Only do this after giving the items to the characters in game.</string>
+    <string name="deliveries_cancel">Cancel</string>
+</resources>

@@ -29,6 +29,7 @@ import com.example.tibimarche.Services.CurrencyService;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.Services.UserRepository;
 import com.example.tibimarche.ui.cart.CartManager;
+import com.example.tibimarche.ui.orders.MyOrdersActivity;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -104,6 +105,12 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
         setUpEmailSection(view);
 
         view.findViewById(R.id.btnSheetLogout).setOnClickListener(v -> logOut());
+
+        // My orders: the buyer's orders (placed here or on the website).
+        view.findViewById(R.id.btnSheetMyOrders).setOnClickListener(v -> {
+            startActivity(new Intent(requireContext(), MyOrdersActivity.class));
+            dismiss();
+        });
     }
 
     @Override

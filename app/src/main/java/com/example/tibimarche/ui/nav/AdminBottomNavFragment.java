@@ -9,14 +9,19 @@ import androidx.core.content.ContextCompat;
 import androidx.fragment.app.Fragment;
 
 import com.example.tibimarche.R;
+import com.example.tibimarche.Services.OrderRepository;
+import com.example.tibimarche.models.Order;
+import com.example.tibimarche.models.OrderStatus;
 import com.example.tibimarche.ui.admin.AdminAddItemActivity;
 import com.example.tibimarche.ui.admin.AdminDeliveriesActivity;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
+import java.util.List;
+
 /**
  * S4: admin bottom navigation bar (icons only).
- *   $  Deliveries  -> AdminDeliveriesActivity (admin landing screen)
+ *   $  Deliveries  -> AdminDeliveriesActivity (admin landing screen), badge = Paid orders
  *   +  Add item    -> AdminAddItemActivity (stand-in for J's S3 Add Item screen)
  *   ≡  Menu        -> AdminMenuSheet (All items, Requests, Maintenance, Account)
  *
@@ -28,6 +33,9 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 public class AdminBottomNavFragment extends Fragment {
 
     private BottomNavigationView bottomNav;
+
+    /** Listens to the orders to count the Paid ones (waiting for delivery) for the $ badge. */
+    private final OrderRepository orderRepository = new OrderRepository();
 
     public AdminBottomNavFragment() {
         super(R.layout.fragment_admin_bottom_nav);
@@ -54,13 +62,36 @@ public class AdminBottomNavFragment extends Fragment {
         });
         // Tapping the icon of the screen you are already on does nothing.
         bottomNav.setOnItemReselectedListener(item -> { });
+
+        // Badge on $: how many orders are Paid and waiting for delivery (live, on every admin screen).
+        orderRepository.listenAdminOrders(new OrderRepository.OrdersListener() {
+            @Override
+            public void onOrders(@NonNull List<Order> orders) {
+                int paid = 0;
+                for (Order order : orders) {
+                    if (order.status == OrderStatus.Paid) {
+                        paid++;
+                    }
+                }
+                setDeliveriesBadge(paid);
+            }
+
+            @Override
+            public void onError(@NonNull String message) {
+                // No badge if the orders can't be read; the Deliveries screen shows the error.
+            }
+        });
     }
 
-    /**
-     * Shows the number of items waiting for delivery on the $ icon; 0 hides it.
-     * TODO(S7 "[Android] Admin: orders, sale alerts, mark delivered"): call this
-     * from the undelivered-orders listener.
-     */
+    /** Stop listening when the bar goes away. */
+    @Override
+    public void onDestroyView() {
+        super.onDestroyView();
+        orderRepository.stopListening();
+        bottomNav = null;
+    }
+
+    /** Shows the number of Paid orders (waiting for delivery) on the $ icon; 0 hides it. */
     public void setDeliveriesBadge(int count) {
         if (bottomNav == null) {
             return;
