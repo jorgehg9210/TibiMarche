@@ -2,6 +2,7 @@ package com.example.tibimarche;
 
 import android.app.Application;
 
+import com.example.tibimarche.data.ItemCatalog;
 import com.example.tibimarche.ui.account.DisplayModePrefs;
 import com.google.firebase.database.DatabaseException;
 import com.google.firebase.database.FirebaseDatabase;
@@ -24,5 +25,9 @@ public class TibiaMarcheApp extends Application {
         } catch (DatabaseException alreadyInUse) {
             // Already enabled or the database was used first: nothing to do.
         }
+
+        // Read the item catalog (assets/items.json) once, so every screen and static code such as
+        // ItemNameList can use it without reading the file again.
+        ItemCatalog.load(this);
     }
 }

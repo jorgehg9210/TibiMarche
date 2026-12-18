@@ -19,7 +19,6 @@ import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
 
-import com.bumptech.glide.Glide;
 import com.example.tibimarche.R;
 import com.example.tibimarche.Services.GoldCalculator;
 import com.example.tibimarche.Services.ItemNameList;
@@ -27,7 +26,10 @@ import com.example.tibimarche.Services.ItemRepository;
 import com.example.tibimarche.Services.ServerList;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.Services.SettingsRepository;
+import com.example.tibimarche.data.ItemCatalog;
+import com.example.tibimarche.models.Item;
 import com.example.tibimarche.models.Vocation;
+import com.example.tibimarche.ui.ItemImages;
 import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
@@ -44,7 +46,8 @@ import java.util.Map;
 
 /**
  * Admin Add Item (A12): the wireframe's New Item screen. Item and Server come from lists, then Level,
- * vocations, optional image link and description, Gold paid with the break-even / profit helper, and Set price.
+ * vocations, optional image and description, Gold paid with the break-even / profit helper, and Set price.
+ * Picking an item from the catalog (assets/items.json) fills in its image, description, level and vocations.
  * Unlike Edit Item, Gold paid can be typed here (it is fixed once the item exists).
  * Saved by {@link ItemRepository#add}, with the same field names as the website.
  */
@@ -103,9 +106,14 @@ public class AdminAddItemActivity extends AppCompatActivity implements BottomNav
         btnSave = findViewById(R.id.btnAddSave);
         btnUseProfit = findViewById(R.id.btnAddUseProfit);
 
-        acItem.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, ItemNameList.ALL));
+        // Item dropdown: every item name in the catalog (assets/items.json).
+        acItem.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, ItemNameList.all()));
         acServer.setAdapter(new ArrayAdapter<>(this, android.R.layout.simple_list_item_1, ServerList.ALL));
         buildVocationBoxes();
+
+        // Picking an item fills in what the catalog knows about it. The admin can still change it.
+        acItem.setOnItemClickListener((parent, view, position, id) ->
+                fillFromCatalog((String) parent.getItemAtPosition(position)));
 
         TextWatcher recalc = new SimpleWatcher(this::updateCalculator);
         etGold.addTextChangedListener(recalc);
@@ -178,19 +186,44 @@ public class AdminAddItemActivity extends AppCompatActivity implements BottomNav
         vocationBoxes.get(Vocation.ANY).setChecked(true);
     }
 
-    private void updatePreview() {
-        String url = text(etImage);
-        if (url.equals(shownImageUrl)) {
+    /**
+     * Fills image, description, level and vocations from the catalog item with this name.
+     * Server, gold paid and price are left for the admin to type.
+     */
+    private void fillFromCatalog(@NonNull String name) {
+        Item item = ItemCatalog.findByName(name);
+        if (item == null) {
             return;
         }
-        shownImageUrl = url;
-        if (isHttpUrl(url)) {
-            ivPreview.setVisibility(View.VISIBLE);
-            Glide.with(this).load(url).into(ivPreview);
-        } else {
-            Glide.with(this).clear(ivPreview);
-            ivPreview.setVisibility(View.GONE);
+        etImage.setText(item.getImg());          // updatePreview() runs and shows the picture
+        etDescription.setText(item.getDescription());
+
+        // Level 0 in the catalog means "no level needed". Every character is at least level 1,
+        // and the form (like the website) only accepts 1 to 5000, so 0 becomes 1.
+        etLevel.setText(String.valueOf(Math.max(item.getLevel(), 1)));
+
+        // Vocations: first uncheck every box, then check the item's ones.
+        // (Unchecking does nothing in the box listener; checking clears ANY or the others as needed.)
+        for (MaterialCheckBox box : vocationBoxes.values()) {
+            box.setChecked(false);
         }
+        for (Vocation vocation : item.getVocations()) {
+            MaterialCheckBox box = vocationBoxes.get(vocation);
+            if (box != null) {
+                box.setChecked(true);
+            }
+        }
+    }
+
+    /** Shows the picture typed or filled in the image box (local "items/..." path or http link). */
+    private void updatePreview() {
+        String img = text(etImage);
+        if (img.equals(shownImageUrl)) {
+            return;
+        }
+        shownImageUrl = img;
+        boolean shown = ItemImages.load(ivPreview, img);
+        ivPreview.setVisibility(shown ? View.VISIBLE : View.GONE);
     }
 
     private void updateCalculator() {
@@ -263,8 +296,9 @@ public class AdminAddItemActivity extends AppCompatActivity implements BottomNav
             show(getString(R.string.add_item_vocation_required));
             return;
         }
+        // Image is optional. If given, it must be a catalog picture ("items/...") or an http(s) link.
         String image = text(etImage);
-        if (!image.isEmpty() && !isHttpUrl(image)) {
+        if (!image.isEmpty() && !ItemImages.isValid(image)) {
             tilImage.setError(getString(R.string.add_item_image_invalid));
             return;
         }
@@ -328,11 +362,6 @@ public class AdminAddItemActivity extends AppCompatActivity implements BottomNav
         etDescription.setText("");
         etProfit.setText("10");
         vocationBoxes.get(Vocation.ANY).setChecked(true);
-    }
-
-    private static boolean isHttpUrl(@NonNull String url) {
-        String lower = url.toLowerCase(Locale.ROOT);
-        return lower.startsWith("http://") || lower.startsWith("https://");
     }
 
     @NonNull

@@ -33,7 +33,7 @@ import java.util.List;
 
 /**
  * Buyer "Request an Item" (B, 2026-12-02). Saves to requests/{key} with the same fields as the website.
- * The item dropdown shows the hardcoded ItemNameList; RequestRepository checks the name again on save.
+ * The item dropdown shows ItemNameList (the item catalog names); RequestRepository checks the name again on save.
  * Android has no guests, so a signed-out user is sent to the login screen.
  */
 public class RequestItemActivity extends AppCompatActivity implements BottomNavHost {

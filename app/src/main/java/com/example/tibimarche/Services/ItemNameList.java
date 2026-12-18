@@ -3,24 +3,22 @@ package com.example.tibimarche.Services;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
-import java.util.Arrays;
+import com.example.tibimarche.data.ItemCatalog;
+import com.example.tibimarche.models.Item;
+
+import java.util.ArrayList;
 import java.util.Collections;
 import java.util.List;
 
 /**
- * The items buyers may request (decided 2026-12-02): a hardcoded list, updated by hand in the code
- * when needed. The website has the same list in Services/Data/ItemNameList.cs: keep the two in step.
- *
- * TODO(B): the names below are PLACEHOLDERS until the real list is provided. Replace them here and
- * in the website's ItemNameList.cs.
+ * The item names buyers may request and admins may add: the names of every item in the catalog
+ * (assets/items.json, read by {@link ItemCatalog}), in alphabetical order.
+ * The website has its own list in Services/Data/ItemNameList.cs: keep the two in step.
  */
 public final class ItemNameList {
 
-    public static final List<String> ALL = Collections.unmodifiableList(Arrays.asList(
-            "Magic Plate Armor",
-            "Golden Legs",
-            "Demon Helmet"
-    ));
+    /** Built from the catalog the first time it is needed, then reused. */
+    private static List<String> names;
 
     private ItemNameList() {
     }
@@ -29,7 +27,7 @@ public final class ItemNameList {
     @Nullable
     public static String find(@Nullable String name) {
         String wanted = TextNormaliser.normalise(name);
-        for (String listed : ALL) {
+        for (String listed : all()) {
             if (TextNormaliser.normalise(listed).equals(wanted)) {
                 return listed;
             }
@@ -37,8 +35,16 @@ public final class ItemNameList {
         return null;
     }
 
+    /** Every catalog item name, sorted. */
     @NonNull
     public static List<String> all() {
-        return ALL;
+        if (names == null) {
+            List<String> list = new ArrayList<>();
+            for (Item item : ItemCatalog.getAll()) {   // already sorted by name
+                list.add(item.getName());
+            }
+            names = Collections.unmodifiableList(list);
+        }
+        return names;
     }
 }

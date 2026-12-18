@@ -23,6 +23,6 @@
     <string name="add_item_gold_invalid">Gold paid must be a whole number of 0 or more.</string>
     <string name="add_item_price_invalid">Price must be greater than 0.</string>
     <string name="add_item_vocation_required">Choose at least one vocation.</string>
-    <string name="add_item_image_invalid">The image link must start with http:// or https://.</string>
+    <string name="add_item_image_invalid">The image must be a catalog picture (items/…) or a link starting with http:// or https://.</string>
     <string name="add_item_saved">Item added.</string>
 </resources>

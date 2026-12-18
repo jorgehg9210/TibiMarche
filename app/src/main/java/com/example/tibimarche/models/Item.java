@@ -1,17 +1,36 @@
 package com.example.tibimarche.models;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
+
+/**
+ * The one item model of the app.
+ *
+ * An Item can be made in two ways:
+ *  1. From the item catalog (assets/items.json, read by ItemCatalog): only name, description, img,
+ *     level and vocations are known. The store fields (id, price, server, goldPaid, status, deliverTo)
+ *     stay empty until the admin fills them in when saving the item for sale.
+ *  2. With every field at once (first constructor below).
+ *
+ * Vocations are kept in two fields, the same way Firebase stores them (items/{id}):
+ *  - vocations: the full list, e.g. [DRUID, SORCERER]. [ANY] means every vocation.
+ *  - vocation:  the old single value: the vocation when there is exactly one, otherwise ANY.
+ *               Kept so older code (and the website) that only knows one vocation keeps working.
+ */
 public class Item {
 
     private int id;
     private String name;
-    private String img;
+    private String img;              // "items/xxx.gif" (picture in the app's assets) or an http(s) link
     private double price;
     private Server server;
     private String description;
     private int level;
     private int goldPaid;
     private String deliverTo = null;
-    private Vocation vocation;
+    private Vocation vocation;       // single value (see the class comment)
+    private List<Vocation> vocations = new ArrayList<>();   // full list (see the class comment)
     private Status status;
 
 
@@ -34,28 +53,27 @@ public class Item {
         this.goldPaid = goldPaid;
         this.deliverTo = null;       //no deliverTo on creation, unless you plan to add items that are already sold to use the app as a delivery reminder
         this.vocation = vocation;
+        this.vocations.add(vocation);   // keep the list in step with the single value
         this.status = status;
     }
 
-    //Constructor with API_Item (will this be used?)
-    public Item (API_Item apiItem,
-                 double price,
-                 Server server,
-                 int level,
-                 int goldPaid,
-                 Vocation vocation,
-                 Status status
-                 ) {
-        this.name = apiItem.getName();
-        this.img = apiItem.getImg();
-        this.price = price;
-        this.server = server;
-        this.description = apiItem.getDescription();
+    /**
+     * Item made from a catalog entry (assets/items.json).
+     * The store fields stay empty: id 0, price 0, server null, goldPaid 0, status null, deliverTo null.
+     * Fill them in with the setters when the admin saves the item.
+     *
+     * @param vocations who can use it, e.g. [KNIGHT] or [ANY] for every vocation
+     */
+    public Item(String name,
+                String description,
+                String img,
+                int level,
+                List<Vocation> vocations) {
+        this.name = name;
+        this.description = description;
+        this.img = img;
         this.level = level;
-        this.goldPaid = goldPaid;
-        this.deliverTo = null;       //no deliverTo on creation
-        this.vocation = vocation;
-        this.status = status;
+        setVocations(vocations);
     }
 
     public int getId() {
@@ -134,13 +152,28 @@ public class Item {
         return vocation;
     }
 
-    public boolean canBeUsedBy(Vocation vocation) {
+    /** The full vocation list, e.g. [DRUID, SORCERER]. [ANY] means every vocation. Read-only. */
+    public List<Vocation> getVocations() {
+        return Collections.unmodifiableList(vocations);
+    }
 
-        if (this.vocation == Vocation.ANY) {return true;}
-        else
-        {
-            return (this.vocation == Vocation.ANY || this.vocation == vocation) ? true : false;
+    /**
+     * Sets the vocation list and the single value together, with the same rule ItemRepository uses
+     * when it writes to Firebase: exactly one vocation -> that one, otherwise ANY.
+     */
+    public void setVocations(List<Vocation> vocations) {
+        this.vocations = new ArrayList<>(vocations);
+        this.vocation = (vocations.size() == 1) ? vocations.get(0) : Vocation.ANY;
+    }
+
+    /** True if a character of this vocation can use the item. */
+    public boolean canBeUsedBy(Vocation vocation) {
+        // No list (should not happen): fall back to the single value, as before.
+        if (vocations.isEmpty()) {
+            return this.vocation == Vocation.ANY || this.vocation == vocation;
         }
+        // Otherwise use the list, so an item for [DRUID, SORCERER] is not shown to a knight.
+        return vocations.contains(Vocation.ANY) || vocations.contains(vocation);
     }
 
     public Status getStatus() {
