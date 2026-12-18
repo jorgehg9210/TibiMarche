@@ -122,6 +122,18 @@ public final class ServerList {
         return name != null && TYPES.containsKey(name);
     }
 
+    /** The list's own spelling of a typed server name ("antica " -> "Antica"), or null when it is not on the list. */
+    @Nullable
+    public static String find(@Nullable String name) {
+        String wanted = TextNormaliser.normalise(name);
+        for (String listed : ALL) {
+            if (TextNormaliser.normalise(listed).equals(wanted)) {
+                return listed;
+            }
+        }
+        return null;
+    }
+
     @Nullable
     public static ServerType typeOf(@Nullable String name) {
         return name == null ? null : TYPES.get(name);

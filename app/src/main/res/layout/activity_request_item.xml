@@ -3,6 +3,8 @@
     res/layout/activity_request_item.xml
     Buyer "Request an Item" (B, 2026-12-02), from the Android wireframe: item dropdown, server
     dropdown, where to send the notification, Submit. Opened from the Market screen's toolbar.
+    The item and server boxes are dropdowns you can type in: typing filters the list. No level box:
+    a request is for the item at any level.
     Items come from the hardcoded ItemNameList (decided 2026-12-02).
 -->
 <androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
@@ -39,46 +41,41 @@
             android:orientation="vertical"
             android:padding="@dimen/tm_space_md">
 
-            <TextView
-                style="@style/TextAppearance.Material3.LabelLarge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/request_item_label"
-                android:textColor="@color/tm_text" />
-
-            <Spinner
-                android:id="@+id/spRequestItem"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/tm_touch_target"
-                android:layout_marginTop="@dimen/tm_space_xs" />
-
-            <TextView
-                style="@style/TextAppearance.Material3.LabelLarge"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/tm_space_md"
-                android:text="@string/request_server_label"
-                android:textColor="@color/tm_text" />
-
-            <Spinner
-                android:id="@+id/spRequestServer"
-                android:layout_width="match_parent"
-                android:layout_height="@dimen/tm_touch_target"
-                android:layout_marginTop="@dimen/tm_space_xs" />
-
+            <!-- Item: type to filter the catalog names, or tap to see them all -->
             <com.google.android.material.textfield.TextInputLayout
-                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:id="@+id/tilRequestItem"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/tm_space_md"
-                android:hint="@string/request_level_hint">
+                android:hint="@string/request_item_label">
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:id="@+id/etRequestLevel"
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/acRequestItem"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
+                    android:completionThreshold="1"
                     android:importantForAutofill="no"
-                    android:inputType="number" />
+                    android:inputType="textCapWords|textNoSuggestions"
+                    android:maxLines="1" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <!-- Server: type to filter the servers, or tap to see them all -->
+            <com.google.android.material.textfield.TextInputLayout
+                android:id="@+id/tilRequestServer"
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_md"
+                android:hint="@string/request_server_label">
+
+                <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                    android:id="@+id/acRequestServer"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:completionThreshold="1"
+                    android:importantForAutofill="no"
+                    android:inputType="textCapWords|textNoSuggestions"
+                    android:maxLines="1" />
             </com.google.android.material.textfield.TextInputLayout>
 
             <TextView

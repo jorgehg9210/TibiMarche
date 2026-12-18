@@ -9,7 +9,6 @@ import android.widget.EditText;
 import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
-import android.widget.Spinner;
 import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
@@ -31,15 +30,18 @@ import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
+import com.google.android.material.textfield.MaterialAutoCompleteTextView;
+import com.google.android.material.textfield.TextInputLayout;
 
-import java.util.ArrayList;
 import java.util.List;
 
 /**
  * Buyer "Request an Item" (B, 2026-12-02; W31 2026-12-17). Saves a request that points to a shared requestedItems
- * record (item + server + level), with the same fields as the website. If a matching item is already in the store,
- * no request is made and the item is shown instead.
- * The item dropdown shows ItemNameList (the item catalog names); RequestRepository checks the name again on save.
+ * record (item + server), with the same fields as the website. There is no level: a request is for the item at
+ * any level (RequestRepository.ANY_LEVEL). If a matching item is already in the store, no request is made and the
+ * item is shown instead.
+ * The item and server boxes are dropdowns you can type in: typing filters the list (ItemNameList = the item catalog
+ * names, ServerList = the worlds). What was typed must be on the list; RequestRepository checks it again on save.
  * Android has no guests, so a signed-out user is sent to the login screen.
  */
 public class RequestItemActivity extends AppCompatActivity implements BottomNavHost {
@@ -47,11 +49,11 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
     private final AuthService auth = ServiceLocator.auth();
     private final RequestRepository requestRepository = new RequestRepository();
 
-    private Spinner spItem, spServer;
+    private MaterialAutoCompleteTextView acItem, acServer;
+    private TextInputLayout tilItem, tilServer;
     private RadioButton rbAccount, rbAlt;
     private EditText etAltEmail;
     private MaterialButton btnSubmit;
-    private EditText etLevel;
     private View groupInStore;
     private TextView tvInStore;
     private LinearLayout llInStore;
@@ -78,19 +80,21 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
         MaterialToolbar toolbar = findViewById(R.id.tbRequest);
         toolbar.setNavigationOnClickListener(v -> finish());   // back arrow: return to the Market
 
-        spItem = findViewById(R.id.spRequestItem);
-        spServer = findViewById(R.id.spRequestServer);
+        acItem = findViewById(R.id.acRequestItem);
+        acServer = findViewById(R.id.acRequestServer);
+        tilItem = findViewById(R.id.tilRequestItem);
+        tilServer = findViewById(R.id.tilRequestServer);
         rbAccount = findViewById(R.id.rbRequestAccount);
         rbAlt = findViewById(R.id.rbRequestAlt);
         etAltEmail = findViewById(R.id.etRequestAltEmail);
-        etLevel = findViewById(R.id.etRequestLevel);
         groupInStore = findViewById(R.id.groupRequestInStore);
         tvInStore = findViewById(R.id.tvRequestInStore);
         llInStore = findViewById(R.id.llRequestInStore);
         btnSubmit = findViewById(R.id.btnRequestSubmit);
 
-        spItem.setAdapter(adapterWithHint(getString(R.string.request_item_hint), ItemNameList.all()));
-        spServer.setAdapter(adapterWithHint(getString(R.string.request_server_hint), ServerList.ALL));
+        // Searchable dropdowns: typing filters the list, tapping the box shows every option.
+        setUpSearchableDropdown(acItem, tilItem, ItemNameList.all());
+        setUpSearchableDropdown(acServer, tilServer, ServerList.ALL);
 
         String email = auth.getCurrentEmail();
         rbAccount.setText(email == null || email.isEmpty()
@@ -114,23 +118,18 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
     }
 
     private void submit() {
-        if (spItem.getSelectedItemPosition() == 0) {
-            show(getString(R.string.request_choose_item));
+        // What was typed must be on the list. find() ignores case and extra spaces and
+        // gives back the list's own spelling ("magic plate armor" -> "Magic Plate Armor").
+        String itemName = ItemNameList.find(textOf(acItem));
+        if (itemName == null) {
+            tilItem.setError(getString(R.string.request_choose_item));
+            acItem.requestFocus();
             return;
         }
-        if (spServer.getSelectedItemPosition() == 0) {
-            show(getString(R.string.request_choose_server));
-            return;
-        }
-
-        int level;
-        try {
-            level = Integer.parseInt(etLevel.getText() == null ? "" : etLevel.getText().toString().trim());
-        } catch (NumberFormatException e) {
-            level = -1;
-        }
-        if (level < 1 || level > RequestRepository.MAX_LEVEL) {
-            etLevel.setError(getString(R.string.request_level_invalid));
+        String serverName = ServerList.find(textOf(acServer));
+        if (serverName == null) {
+            tilServer.setError(getString(R.string.request_choose_server));
+            acServer.requestFocus();
             return;
         }
 
@@ -158,9 +157,8 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
         groupInStore.setVisibility(View.GONE);
         btnSubmit.setEnabled(false);
         requestRepository.add(
-                (String) spItem.getSelectedItem(),
-                (String) spServer.getSelectedItem(),
-                level,
+                itemName,
+                serverName,
                 uid,
                 notifyEmail,
                 new RequestRepository.AddCallback() {
@@ -189,22 +187,35 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
     }
 
     private void resetForm() {
-        spItem.setSelection(0);
-        spServer.setSelection(0);
+        acItem.setText("", false);
+        acServer.setText("", false);
+        tilItem.setError(null);
+        tilServer.setError(null);
         rbAccount.setChecked(true);
         etAltEmail.setText("");
-        etLevel.setText("");
     }
 
-    /** Dropdown whose first row is a hint ("-- ITEM --"); position 0 means nothing chosen. */
+    /**
+     * Makes a box that you can type in and that shows a filtered list under it.
+     * The ArrayAdapter does the filtering: it keeps the names where a word starts with what was typed
+     * ("pla" finds "Magic Plate Armor"). Tapping the box shows the list for the current text (all of it when empty).
+     */
+    private void setUpSearchableDropdown(@NonNull MaterialAutoCompleteTextView box, @NonNull TextInputLayout layout,
+                                         @NonNull List<String> values) {
+        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_dropdown_item_1line, values);
+        box.setAdapter(adapter);
+
+        // Tap: filter with the current text, then open the list.
+        box.setOnClickListener(v -> adapter.getFilter().filter(textOf(box), count -> box.showDropDown()));
+
+        // Choosing a row clears the "Choose an item" error.
+        box.setOnItemClickListener((parent, view, position, id) -> layout.setError(null));
+    }
+
+    /** The text typed in a box ("" if none). */
     @NonNull
-    private ArrayAdapter<String> adapterWithHint(@NonNull String hint, @NonNull List<String> values) {
-        List<String> rows = new ArrayList<>();
-        rows.add(hint);
-        rows.addAll(values);
-        ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, rows);
-        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
-        return adapter;
+    private static String textOf(@NonNull TextView box) {
+        return box.getText() == null ? "" : box.getText().toString().trim();
     }
 
     private void show(@NonNull String message) {

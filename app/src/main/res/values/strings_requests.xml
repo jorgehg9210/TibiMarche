@@ -6,14 +6,13 @@
     <string name="admin_requests_empty">There are no open requests.</string>
     <string name="admin_requests_date">Latest request %1$s</string>
     <string name="admin_requests_level">%1$s, level %2$d</string>
+    <string name="admin_requests_any_level">%1$s, any level</string>
     <string name="admin_requests_count">%1$d open requests</string>
     <string name="admin_requests_count_one">1 open request</string>
 
     <!-- Buyer form -->
     <string name="request_title">Request an Item</string>
     <string name="request_menu">Request an item</string>
-    <string name="request_item_hint">-- ITEM --</string>
-    <string name="request_server_hint">-- SERVER --</string>
     <string name="request_item_label">Item</string>
     <string name="request_server_label">Server</string>
     <string name="request_notify_label">Notify me</string>
@@ -25,15 +24,13 @@
     <string name="request_choose_item">Choose an item.</string>
     <string name="request_choose_server">Choose a server.</string>
     <string name="request_alt_email_invalid">Enter a valid email address.</string>
-    <string name="request_level_label">Level</string>
-    <string name="request_level_hint">Level of the item</string>
-    <string name="request_level_invalid">Level must be between 1 and 5000.</string>
     <string name="request_in_store">Good news: this item is already in the store, so no request was made.</string>
     <string name="request_in_store_held">This item is in the store, but it can\'t be bought right now (it may be in a cart or on hold). No request was made; check again later.</string>
     <string name="request_menu_mine">My requests</string>
     <string name="my_requests_title">My requests</string>
     <string name="my_requests_empty">You have no open requests.</string>
     <string name="my_requests_detail">%1$s, level %2$d, requested %3$s</string>
+    <string name="my_requests_detail_any">%1$s, any level, requested %2$s</string>
     <string name="my_requests_fulfilled">Fulfilled</string>
     <string name="my_requests_open">Open</string>
     <string name="my_requests_cancel">Cancel request</string>

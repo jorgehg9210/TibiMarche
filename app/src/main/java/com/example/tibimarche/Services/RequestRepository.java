@@ -23,13 +23,17 @@ import java.util.Map;
  *  - requestedItems/{key}: what buyers are waiting for, one per item name + server + level.
  *  - requests/{pushKey}: one buyer's request; it points to a requestedItems key.
  *
- * There is no Fulfil step. A request counts as fulfilled while any item with the same name, server and level is in
+ * Buyers no longer choose a level: new requests are saved with level ANY_LEVEL (0), which matches an item of any
+ * level. Older requests that still have a level only match that level. Same rule as the website (RequestMatching).
+ *
+ * There is no Fulfil step. A request counts as fulfilled while any matching item (same name and server, and level) is in
  * the store and is not Sold or Delivered; the buyer is only offered the Available ones. The web server sends the
  * "your item is listed" email when an item is added (the admin app asks it to, see WebApiClient).
  */
 public final class RequestRepository {
 
-    public static final int MAX_LEVEL = 5000;
+    /** Level saved on new requests: "any level" (buyers don't choose a level any more). */
+    public static final int ANY_LEVEL = 0;
 
     public interface ResultCallback {
         void onDone(boolean ok, @NonNull String message);
@@ -75,8 +79,9 @@ public final class RequestRepository {
         return TextNormaliser.normalise(text).replaceAll("[^a-z0-9]", "_");
     }
 
+    /** Same name and server, and the same level (a request with ANY_LEVEL matches every level). */
     private static boolean matches(@NonNull AdminItem item, @NonNull String itemName, @NonNull String serverName, int level) {
-        return item.level == level
+        return (level == ANY_LEVEL || item.level == level)
                 && TextNormaliser.normalise(item.name).equals(TextNormaliser.normalise(itemName))
                 && TextNormaliser.normalise(item.server).equals(TextNormaliser.normalise(serverName));
     }
@@ -95,9 +100,10 @@ public final class RequestRepository {
     /**
      * Makes a request. If a matching item is already in the store nothing is saved and
      * {@link AddCallback#onAlreadyInStore} gets the items to show. One OPEN request per buyer for each
-     * item + server + level. The item must be on {@link ItemNameList} and the server on {@link ServerList}.
+     * item + server. The item must be on {@link ItemNameList} and the server on {@link ServerList}.
+     * The request is for the item at any level (ANY_LEVEL).
      */
-    public void add(@NonNull String itemName, @NonNull String serverName, int level, @NonNull String buyerId,
+    public void add(@NonNull String itemName, @NonNull String serverName, @NonNull String buyerId,
                     @NonNull String notifyEmail, @NonNull AddCallback callback) {
         String listed = ItemNameList.find(itemName);
         if (listed == null) {
@@ -108,10 +114,7 @@ public final class RequestRepository {
             callback.onError("Choose a server from the list.");
             return;
         }
-        if (level < 1 || level > MAX_LEVEL) {
-            callback.onError("Level must be between 1 and " + MAX_LEVEL + ".");
-            return;
-        }
+        int level = ANY_LEVEL;
 
         String key = buildKey(listed, serverName, level);
         items.addListenerForSingleValueEvent(new ValueEventListener() {
@@ -151,7 +154,7 @@ public final class RequestRepository {
                 for (DataSnapshot child : snapshot.getChildren()) {
                     RequestRecord record = RequestRecord.from(child);
                     if (record != null && RequestRecord.OPEN.equals(record.status) && key.equals(record.requestedItemKey)) {
-                        callback.onError("You already have an open request for this item, server and level.");
+                        callback.onError("You already have an open request for this item and server.");
                         return;
                     }
                 }
@@ -341,14 +344,16 @@ public final class RequestRepository {
 
                     @Override
                     public void onCancelled(@NonNull DatabaseError error) {
-                        listener.onError("Could not load the requests. Check your connection.");
+                        // Show Firebase's reason (e.g. "Permission denied") so the problem can be found.
+                        listener.onError("Could not load the requested items: " + error.getMessage());
                     }
                 });
             }
 
             @Override
             public void onCancelled(@NonNull DatabaseError error) {
-                listener.onError("Could not load the requests. Check your connection.");
+                // Show Firebase's reason (e.g. "Permission denied") so the problem can be found.
+                listener.onError("Could not load the requests: " + error.getMessage());
             }
         };
         requests.addValueEventListener(valueListener);

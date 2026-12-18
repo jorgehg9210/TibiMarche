@@ -143,8 +143,13 @@ public class MyRequestsActivity extends AppCompatActivity implements BottomNavHo
         public void onBindViewHolder(@NonNull Holder h, int position) {
             MyRequest request = requests.get(position);
             h.item.setText(request.itemName);
-            h.detail.setText(getString(R.string.my_requests_detail, request.serverName, request.level,
-                    request.createdAt > 0 ? dateFormat.format(new Date(request.createdAt)) : "?"));
+            // Level 0 = "any level" (new requests); older requests still show their level.
+            String date = request.createdAt > 0 ? dateFormat.format(new Date(request.createdAt)) : "?";
+            if (request.level == RequestRepository.ANY_LEVEL) {
+                h.detail.setText(getString(R.string.my_requests_detail_any, request.serverName, date));
+            } else {
+                h.detail.setText(getString(R.string.my_requests_detail, request.serverName, request.level, date));
+            }
             h.status.setText(request.fulfilled ? R.string.my_requests_fulfilled : R.string.my_requests_open);
 
             if (request.fulfilled) {

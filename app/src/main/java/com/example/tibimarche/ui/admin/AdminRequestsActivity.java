@@ -124,7 +124,12 @@ public class AdminRequestsActivity extends AppCompatActivity implements BottomNa
         public void onBindViewHolder(@NonNull Holder h, int position) {
             RequestedItemRow row = rows.get(position);
             h.item.setText(row.itemName);
-            h.server.setText(getString(R.string.admin_requests_level, row.serverName, row.level));
+            // Level 0 = "any level" (new requests); older requests still show their level.
+            if (row.level == RequestRepository.ANY_LEVEL) {
+                h.server.setText(getString(R.string.admin_requests_any_level, row.serverName));
+            } else {
+                h.server.setText(getString(R.string.admin_requests_level, row.serverName, row.level));
+            }
             h.count.setText(row.count == 1
                     ? getString(R.string.admin_requests_count_one)
                     : getString(R.string.admin_requests_count, row.count));
