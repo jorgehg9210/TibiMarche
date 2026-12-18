@@ -22,8 +22,6 @@
     <string name="admin_requests_header">Item requests (%1$d)</string>
     <string name="admin_requests_empty">No open requests.</string>
     <string name="admin_requests_date">Latest request %1$s</string>
-    <string name="admin_requests_level">%1$s, level %2$d</string>
-    <string name="admin_requests_any_level">%1$s, any level</string>
     <string name="admin_requests_count">%1$d open requests</string>
     <string name="admin_requests_count_one">1 open request</string>
 </resources>

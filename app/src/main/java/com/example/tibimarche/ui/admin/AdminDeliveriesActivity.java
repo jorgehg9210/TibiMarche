@@ -7,6 +7,7 @@ import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.widget.Button;
+import android.widget.ImageView;
 import android.widget.LinearLayout;
 import android.widget.TextView;
 
@@ -24,8 +25,11 @@ import com.example.tibimarche.Services.OrderRepository;
 import com.example.tibimarche.Services.RequestRepository;
 import com.example.tibimarche.Services.RequestedItemRow;
 import com.example.tibimarche.Services.WebApiClient;
+import com.example.tibimarche.data.ItemCatalog;
+import com.example.tibimarche.models.Item;
 import com.example.tibimarche.models.Order;
 import com.example.tibimarche.models.OrderStatus;
+import com.example.tibimarche.ui.ItemImages;
 import com.example.tibimarche.ui.nav.BottomNavHost;
 import com.example.tibimarche.ui.orders.OrderViews;
 import com.google.android.material.card.MaterialCardView;
@@ -226,7 +230,7 @@ public class AdminDeliveriesActivity extends AppCompatActivity implements Bottom
         }
     }
 
-    /** Makes one request card: item, server (+ level), how many open requests, latest request date. */
+    /** Makes one request card: picture, item, server, how many open requests, latest request date. */
     private View makeRequestCard(@NonNull RequestedItemRow row, @NonNull LinearLayout parent) {
         MaterialCardView card = (MaterialCardView) LayoutInflater.from(this)
                 .inflate(R.layout.item_admin_request, parent, false);
@@ -237,18 +241,18 @@ public class AdminDeliveriesActivity extends AppCompatActivity implements Bottom
         card.setStrokeWidth(0);
         card.getChildAt(0).setBackgroundResource(R.drawable.bg_card_request);
 
+        ImageView ivItem = card.findViewById(R.id.ivRequestItem);
         TextView tvItem = card.findViewById(R.id.tvRequestItem);
         TextView tvServer = card.findViewById(R.id.tvRequestServer);
         TextView tvCount = card.findViewById(R.id.tvRequestCount);
         TextView tvDate = card.findViewById(R.id.tvRequestDate);
 
+        // The picture comes from the item catalog (assets/items.json), found by the item name.
+        Item catalogItem = ItemCatalog.findByName(row.itemName);
+        ItemImages.loadOrPlaceholder(ivItem, catalogItem == null ? null : catalogItem.getImg());
+
         tvItem.setText(row.itemName);
-        // Level 0 = "any level" (new requests); older requests still show their level.
-        if (row.level == RequestRepository.ANY_LEVEL) {
-            tvServer.setText(getString(R.string.admin_requests_any_level, row.serverName));
-        } else {
-            tvServer.setText(getString(R.string.admin_requests_level, row.serverName, row.level));
-        }
+        tvServer.setText(row.serverName);   // only the server: the level is not needed
         tvCount.setText(row.count == 1
                 ? getString(R.string.admin_requests_count_one)
                 : getString(R.string.admin_requests_count, row.count));
