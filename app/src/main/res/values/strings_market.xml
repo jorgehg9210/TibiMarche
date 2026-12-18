@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Buyer Market screen (MarketUser) -->
+<!-- Buyer Market screen (BuyerHomeActivity) -->
 <resources>
     <string name="market_empty">No items available right now</string>
     <string name="market_no_match">No items match your search</string>

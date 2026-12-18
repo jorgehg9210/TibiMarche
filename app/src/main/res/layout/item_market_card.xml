@@ -1,9 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/item_market_card.xml
-    TibiMarché – ONE item card on the buyer Market screen (MarketUser).
+    TibiMarché – ONE item card on the buyer Market screen (BuyerHomeActivity).
     MarketItemsAdapter makes one of these for every Available item and fills in the texts and the image.
-    Same look as the old example card that was typed into activity_market_user.xml.
+    Same look as the old example card that was typed into the market layout.
 
     Left out on purpose (the item records in Firebase have no such fields, so we don't show fake values):
       - the date row

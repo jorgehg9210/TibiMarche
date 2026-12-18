@@ -20,7 +20,7 @@ import java.util.List;
 import java.util.Locale;
 
 /**
- * Cards for the buyer Market list (MarketUser). One card (res/layout/item_market_card.xml) per item.
+ * Cards for the buyer Market list (BuyerHomeActivity). One card (res/layout/item_market_card.xml) per item.
  * Same style as AdminItemsAdapter: the screen gives it a list with {@link #submit}, and it draws the cards.
  */
 public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.Holder> {

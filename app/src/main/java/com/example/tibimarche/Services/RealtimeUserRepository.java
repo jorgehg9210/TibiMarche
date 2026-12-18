@@ -20,7 +20,7 @@ import java.util.concurrent.ConcurrentHashMap;
  * user's role is never touched.
  *
  * getCurrency() must answer right away, so the value is cached: {@link #preload} reads it once after
- * login (MarketUser calls it), and saveCurrency updates the cache.
+ * login (BuyerHomeActivity calls it), and saveCurrency updates the cache.
  */
 public class RealtimeUserRepository implements UserRepository {
 

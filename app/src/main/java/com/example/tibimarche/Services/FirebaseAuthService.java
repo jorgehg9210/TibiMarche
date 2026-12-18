@@ -103,7 +103,7 @@ public class FirebaseAuthService implements AuthService {
     /**
      * Newer Firebase projects refuse a direct email change, so this always uses the verify-first flow:
      * a link goes to the new address and the email only changes after it is clicked.
-     * users/{uid}/email is synced on the next start (MarketUser -> UserRepository.syncEmail), because the
+     * users/{uid}/email is synced on the next start (BuyerHomeActivity -> UserRepository.syncEmail), because the
      * change only applies after the link is clicked.
      */
     @Override

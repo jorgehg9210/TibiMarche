@@ -149,7 +149,7 @@ public class MainActivity extends AppCompatActivity {
             startActivity(intent);
             finish();
         } else {
-            startActivity(new Intent(this, MarketUser.class));
+            startActivity(new Intent(this, BuyerHomeActivity.class));
         }
     }
 
