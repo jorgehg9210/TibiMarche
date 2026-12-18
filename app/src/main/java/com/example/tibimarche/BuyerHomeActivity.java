@@ -24,6 +24,7 @@ import com.example.tibimarche.models.Currency;
 import com.example.tibimarche.models.Status;
 import com.example.tibimarche.ui.market.MarketItemsAdapter;
 import com.example.tibimarche.ui.nav.BottomNavHost;
+import com.example.tibimarche.ui.request.MyRequestsActivity;
 import com.example.tibimarche.ui.request.RequestItemActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.firebase.database.ValueEventListener;
@@ -77,6 +78,10 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
         toolbar.setOnMenuItemClickListener(item -> {
             if (item.getItemId() == R.id.action_request_item) {
                 startActivity(new Intent(this, RequestItemActivity.class));
+                return true;
+            }
+            if (item.getItemId() == R.id.action_my_requests) {
+                startActivity(new Intent(this, MyRequestsActivity.class));
                 return true;
             }
             return false;

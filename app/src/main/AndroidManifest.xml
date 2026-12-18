@@ -65,6 +65,9 @@
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity
+            android:name=".ui.request.MyRequestsActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.request.RequestItemActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />

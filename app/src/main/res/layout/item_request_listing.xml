@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W31: one matching item in the store (name, server + level, price, View item). Used by the request form
+     ("already in the store") and by My requests (fulfilled requests). -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingTop="@dimen/tm_space_xs"
+    android:paddingBottom="@dimen/tm_space_xs">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvListingName"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tm_text"
+            android:textSize="15sp"
+            android:textStyle="bold"
+            tools:text="Magic Plate Armor" />
+
+        <TextView
+            android:id="@+id/tvListingDetail"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tm_text_muted"
+            android:textSize="13sp"
+            tools:text="Antica, level 100" />
+
+        <TextView
+            android:id="@+id/tvListingPrice"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="@color/tm_gold"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="$25.00 CAD" />
+    </LinearLayout>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnListingView"
+        style="@style/Widget.TibiMarche.Button"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="@string/listing_view" />
+</LinearLayout>

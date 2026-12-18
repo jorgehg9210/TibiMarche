@@ -1,7 +1,20 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.google.gms.google.services)
 }
+
+// Address of the web app (needed for the Android -> web calls, e.g. request emails). The emulator reaches the
+// PC's localhost as 10.0.2.2. To use another address, add  web.baseUrl=http://192.168.x.x:5065  to local.properties
+// (that file is not committed).
+val localProperties = Properties().apply {
+    val file = rootProject.file("local.properties")
+    if (file.exists()) {
+        file.inputStream().use { load(it) }
+    }
+}
+val webBaseUrl: String = localProperties.getProperty("web.baseUrl", "http://10.0.2.2:5065")
 
 android {
     namespace = "com.example.tibimarche"
@@ -17,6 +30,12 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        buildConfigField("String", "WEB_BASE_URL", "\"$webBaseUrl\"")
+    }
+
+    buildFeatures {
+        buildConfig = true
     }
 
     buildTypes {

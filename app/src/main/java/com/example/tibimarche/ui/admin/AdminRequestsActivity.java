@@ -15,10 +15,9 @@ import androidx.core.view.WindowInsetsCompat;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.tibimarche.R;
-import com.example.tibimarche.Services.RequestRecord;
+import com.example.tibimarche.Services.RequestedItemRow;
 import com.example.tibimarche.Services.RequestRepository;
 import com.example.tibimarche.ui.nav.BottomNavHost;
-import com.google.android.material.button.MaterialButton;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.firebase.database.ValueEventListener;
 
@@ -28,10 +27,9 @@ import java.util.Date;
 import java.util.List;
 
 /**
- * Admin Requests (replaces the S4 placeholder, B 2026-12-02).
- * Decided 2026-12-02: Android lists every open request on its own (no grouping), each with
- * Fulfil (status FULFILLED) and Dismiss (status CLOSED). The website table groups the same data
- * by item + server and counts OPEN requests only, so a request handled here drops out of it.
+ * Admin Requests (W31, 2026-12-17): the requested items (item + server + level) with how many OPEN buyer requests
+ * wait for each, most requested first. Same data as the website's Requests page. There is no Fulfil button: a
+ * request is fulfilled automatically when a matching item is listed and the buyer is emailed by the web server.
  */
 public class AdminRequestsActivity extends AppCompatActivity implements BottomNavHost {
 
@@ -68,11 +66,11 @@ public class AdminRequestsActivity extends AppCompatActivity implements BottomNa
         if (adapter == null) {
             return;
         }
-        requestsListener = requestRepository.listenOpen(new RequestRepository.RequestsListener() {
+        requestsListener = requestRepository.listenRows(new RequestRepository.RowsListener() {
             @Override
-            public void onRequests(@NonNull List<RequestRecord> requests) {
-                adapter.submit(requests);
-                tvEmpty.setVisibility(requests.isEmpty() ? View.VISIBLE : View.GONE);
+            public void onRows(@NonNull List<RequestedItemRow> rows) {
+                adapter.submit(rows);
+                tvEmpty.setVisibility(rows.isEmpty() ? View.VISIBLE : View.GONE);
             }
 
             @Override
@@ -106,12 +104,12 @@ public class AdminRequestsActivity extends AppCompatActivity implements BottomNa
 
     private class RequestsAdapter extends RecyclerView.Adapter<RequestsAdapter.Holder> {
 
-        private final List<RequestRecord> requests = new ArrayList<>();
+        private final List<RequestedItemRow> rows = new ArrayList<>();
         private final DateFormat dateFormat = DateFormat.getDateTimeInstance(DateFormat.MEDIUM, DateFormat.SHORT);
 
-        void submit(@NonNull List<RequestRecord> newRequests) {
-            requests.clear();
-            requests.addAll(newRequests);
+        void submit(@NonNull List<RequestedItemRow> newRows) {
+            rows.clear();
+            rows.addAll(newRows);
             notifyDataSetChanged();
         }
 
@@ -124,55 +122,30 @@ public class AdminRequestsActivity extends AppCompatActivity implements BottomNa
 
         @Override
         public void onBindViewHolder(@NonNull Holder h, int position) {
-            RequestRecord request = requests.get(position);
-            h.item.setText(request.itemName);
-            h.server.setText(request.serverName);
+            RequestedItemRow row = rows.get(position);
+            h.item.setText(row.itemName);
+            h.server.setText(getString(R.string.admin_requests_level, row.serverName, row.level));
+            h.count.setText(row.count == 1
+                    ? getString(R.string.admin_requests_count_one)
+                    : getString(R.string.admin_requests_count, row.count));
             h.date.setText(getString(R.string.admin_requests_date,
-                    request.createdAt > 0 ? dateFormat.format(new Date(request.createdAt)) : "?"));
-            boolean hasEmail = request.notifyEmail != null && !request.notifyEmail.isEmpty();
-            h.notify.setVisibility(hasEmail ? View.VISIBLE : View.GONE);
-            h.notify.setText(getString(R.string.admin_requests_notify, hasEmail ? request.notifyEmail : ""));
-
-            // Fulfil and Dismiss: the card disappears when the list updates (only OPEN requests are shown).
-            h.fulfil.setOnClickListener(v -> {
-                setButtonsEnabled(h, false);
-                requestRepository.markFulfilled(request.key, (ok, message) -> {
-                    setButtonsEnabled(h, true);
-                    show(message);
-                });
-            });
-            h.dismiss.setOnClickListener(v -> {
-                setButtonsEnabled(h, false);
-                requestRepository.dismiss(request.key, (ok, message) -> {
-                    setButtonsEnabled(h, true);
-                    show(message);
-                });
-            });
-            setButtonsEnabled(h, true);
-        }
-
-        private void setButtonsEnabled(@NonNull Holder h, boolean enabled) {
-            h.fulfil.setEnabled(enabled);
-            h.dismiss.setEnabled(enabled);
+                    row.latest > 0 ? dateFormat.format(new Date(row.latest)) : "?"));
         }
 
         @Override
         public int getItemCount() {
-            return requests.size();
+            return rows.size();
         }
 
         class Holder extends RecyclerView.ViewHolder {
-            final TextView item, server, date, notify;
-            final MaterialButton fulfil, dismiss;
+            final TextView item, server, count, date;
 
             Holder(@NonNull View v) {
                 super(v);
                 item = v.findViewById(R.id.tvRequestItem);
                 server = v.findViewById(R.id.tvRequestServer);
+                count = v.findViewById(R.id.tvRequestCount);
                 date = v.findViewById(R.id.tvRequestDate);
-                notify = v.findViewById(R.id.tvRequestNotify);
-                fulfil = v.findViewById(R.id.btnRequestFulfil);
-                dismiss = v.findViewById(R.id.btnRequestDismiss);
             }
         }
     }
