@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+    res/layout/item_cart_row.xml
+    TibiMarché – ONE item in the buyer Cart screen (CartActivity).
+    CartItemsAdapter makes one of these for every item in the cart.
+    Small picture on the left, name / server / price in the middle, trash button on the right.
+    Same card colors as item_market_card.xml, but smaller.
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_margin="6dp"
+    android:background="@drawable/bg_card"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <!-- Small item image (the market card uses 80dp, here only 48dp) -->
+    <ImageView
+        android:id="@+id/ivCartItem"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:contentDescription="Item image"
+        android:scaleType="fitCenter" />
+
+    <!-- Name, server and price -->
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/tvCartItemName"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp"
+            android:textStyle="bold"
+            tools:text="Item name" />
+
+        <TextView
+            android:id="@+id/tvCartItemServer"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:textColor="#E0E0E0"
+            android:textSize="13sp"
+            tools:text="Server" />
+
+        <TextView
+            android:id="@+id/tvCartItemPrice"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="#FFFFFF"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="10.00 CAD" />
+    </LinearLayout>
+
+    <!-- Trash can: removes this item from the cart -->
+    <ImageButton
+        android:id="@+id/btnRemoveFromCart"
+        android:layout_width="48dp"
+        android:layout_height="48dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/remove_from_cart"
+        android:src="@drawable/ic_delete"
+        app:tint="@color/tibia_red_light" />
+
+</LinearLayout>

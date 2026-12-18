@@ -5,7 +5,9 @@ import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 
+import com.example.tibimarche.R;
 import com.example.tibimarche.Services.AdminItem;
+import com.example.tibimarche.models.Status;
 import com.google.firebase.database.DataSnapshot;
 import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
@@ -79,6 +81,37 @@ public class CartManager {
     public static void removeItem(String uid, String itemKey) {
         cartKeys.remove(itemKey);
         cartRef(uid).child(itemKey).removeValue();
+    }
+
+    /**
+     * Removes from the cart every item that is not Available anymore (sold, on hold or deleted)
+     * and shows a message for each one. Used by the Market and the Cart screens.
+     * allItems = every item from Firebase, any status.
+     * Returns true if something was removed.
+     */
+    public static boolean removeUnavailable(Context context, String uid, List<AdminItem> allItems) {
+        boolean removedSomething = false;
+
+        for (String key : getKeys()) {
+            // Look for this cart item in the items from Firebase.
+            AdminItem found = null;
+            for (AdminItem item : allItems) {
+                if (item.key.equals(key)) {
+                    found = item;
+                    break;
+                }
+            }
+
+            if (found == null || found.status != Status.Available) {
+                removeItem(uid, key);
+                removedSomething = true;
+                String message = found == null
+                        ? context.getString(R.string.cart_item_gone_unknown)
+                        : context.getString(R.string.cart_item_gone, found.name);
+                Toast.makeText(context, message, Toast.LENGTH_LONG).show();
+            }
+        }
+        return removedSomething;
     }
 
     public static boolean isInCart(AdminItem item) {

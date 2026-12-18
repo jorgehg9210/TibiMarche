@@ -235,24 +235,7 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
             return;
         }
 
-        for (String key : CartManager.getKeys()) {
-            // Look for this cart item in the items from Firebase.
-            AdminItem found = null;
-            for (AdminItem item : allItems) {
-                if (item.key.equals(key)) {
-                    found = item;
-                    break;
-                }
-            }
-
-            if (found == null || found.status != Status.Available) {
-                CartManager.removeItem(uid, key);
-                String message = found == null
-                        ? getString(R.string.cart_item_gone_unknown)
-                        : getString(R.string.cart_item_gone, found.name);
-                Toast.makeText(this, message, Toast.LENGTH_LONG).show();
-            }
-        }
+        CartManager.removeUnavailable(this, uid, allItems);
 
         // Redraw the card buttons and the number on the Cart icon.
         adapter.notifyDataSetChanged();

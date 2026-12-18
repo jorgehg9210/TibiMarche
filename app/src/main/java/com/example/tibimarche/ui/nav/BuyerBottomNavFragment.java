@@ -2,7 +2,6 @@ package com.example.tibimarche.ui.nav;
 
 import android.os.Bundle;
 import android.view.View;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -11,6 +10,7 @@ import androidx.fragment.app.Fragment;
 import com.example.tibimarche.BuyerHomeActivity;
 import com.example.tibimarche.R;
 import com.example.tibimarche.ui.account.BuyerAccountSheet;
+import com.example.tibimarche.ui.cart.CartActivity;
 import com.example.tibimarche.ui.cart.CartManager;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
@@ -18,7 +18,7 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
 /**
  * S4: buyer bottom navigation bar (icons only).
  *   Market  -> BuyerHomeActivity (catalog, J's S4 card)
- *   Cart    -> placeholder until J's S5 cart screen
+ *   Cart    -> CartActivity (items in the cart, trash button, checkout)
  *   Account -> BuyerAccountSheet (currency, display mode, password, log out)
  *
  * Add to any buyer screen with:
@@ -45,9 +45,7 @@ public class BuyerBottomNavFragment extends Fragment {
             if (id == R.id.nav_buyer_market) {
                 NavHelper.open(requireActivity(), BuyerHomeActivity.class);
             } else if (id == R.id.nav_buyer_cart) {
-                // TODO(J - S5 cart): open the Cart activity once it exists.
-                Toast.makeText(requireContext(), R.string.nav_cart_coming_soon,
-                        Toast.LENGTH_SHORT).show();
+                NavHelper.open(requireActivity(), CartActivity.class);
             } else if (id == R.id.nav_buyer_account) {
                 new BuyerAccountSheet().show(getParentFragmentManager(), BuyerAccountSheet.TAG);
             }

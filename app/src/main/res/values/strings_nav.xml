@@ -16,6 +16,4 @@
     <string name="admin_menu_requests">Requests</string>
     <string name="admin_menu_maintenance">Maintenance</string>
     <string name="admin_menu_account">Account</string>
-
-    <string name="nav_cart_coming_soon">Cart is coming in sprint 5.</string>
 </resources>

@@ -76,6 +76,11 @@
             android:name=".BuyerHomeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- Buyer Cart screen (opened from the Cart icon of the buyer bottom bar) -->
+        <activity
+            android:name=".ui.cart.CartActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
         <activity
             android:name=".RegisterActivity"
             android:exported="false"
