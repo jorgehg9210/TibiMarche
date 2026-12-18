@@ -99,4 +99,12 @@
             tools:text="Server" />
     </LinearLayout>
 
+    <!-- Add to cart button (MarketItemsAdapter changes it to "In cart" once added) -->
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnAddToCart"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text="@string/add_to_cart" />
+
 </LinearLayout>

@@ -3,6 +3,7 @@ package com.example.tibimarche.ui.market;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
@@ -14,6 +15,7 @@ import com.example.tibimarche.Services.AdminItem;
 import com.example.tibimarche.Services.CurrencyService;
 import com.example.tibimarche.models.Currency;
 import com.example.tibimarche.ui.ItemImages;
+import com.example.tibimarche.ui.cart.CartManager;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -24,14 +26,21 @@ import java.util.List;
  */
 public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.Holder> {
 
+    /** The screen implements this to know when the buyer taps "Add to cart" on a card. */
+    public interface OnAddToCartListener {
+        void onAddToCart(AdminItem item);
+    }
+
     private final List<AdminItem> items = new ArrayList<>();
     private final CurrencyService currencyService;
+    private final OnAddToCartListener addToCartListener;
 
     /** The buyer's currency. Prices are stored in CAD and converted for display. */
     @NonNull private Currency currency = Currency.CAD;
 
-    public MarketItemsAdapter(@NonNull CurrencyService currencyService) {
+    public MarketItemsAdapter(@NonNull CurrencyService currencyService, @NonNull OnAddToCartListener addToCartListener) {
         this.currencyService = currencyService;
+        this.addToCartListener = addToCartListener;
     }
 
     /** Replaces the cards with this list. */
@@ -64,6 +73,16 @@ public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.
         h.server.setText(item.server);
         // Picture: "items/xxx.gif" from the app (assets/items/), or an http link for older items.
         ItemImages.loadOrPlaceholder(h.image, item.img);
+
+        // Add to cart button: disabled with "In cart" if the buyer already added this item.
+        if (CartManager.isInCart(item)) {
+            h.btnAddToCart.setText(R.string.in_cart);
+            h.btnAddToCart.setEnabled(false);
+        } else {
+            h.btnAddToCart.setText(R.string.add_to_cart);
+            h.btnAddToCart.setEnabled(true);
+        }
+        h.btnAddToCart.setOnClickListener(v -> addToCartListener.onAddToCart(item));
     }
 
     @Override
@@ -75,6 +94,7 @@ public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.
     static class Holder extends RecyclerView.ViewHolder {
         final TextView name, price, server;
         final ImageView image;
+        final Button btnAddToCart;
 
         Holder(@NonNull View v) {
             super(v);
@@ -82,6 +102,7 @@ public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.
             price = v.findViewById(R.id.tvPrice);
             server = v.findViewById(R.id.tvWorld);
             image = v.findViewById(R.id.ivItem);
+            btnAddToCart = v.findViewById(R.id.btnAddToCart);
         }
     }
 }

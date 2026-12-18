@@ -11,6 +11,8 @@ import androidx.fragment.app.Fragment;
 import com.example.tibimarche.BuyerHomeActivity;
 import com.example.tibimarche.R;
 import com.example.tibimarche.ui.account.BuyerAccountSheet;
+import com.example.tibimarche.ui.cart.CartManager;
+import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 /**
@@ -26,6 +28,8 @@ import com.google.android.material.bottomnavigation.BottomNavigationView;
  */
 public class BuyerBottomNavFragment extends Fragment {
 
+    private BottomNavigationView bottomNav;
+
     public BuyerBottomNavFragment() {
         super(R.layout.fragment_buyer_bottom_nav);
     }
@@ -33,7 +37,7 @@ public class BuyerBottomNavFragment extends Fragment {
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-        BottomNavigationView bottomNav = view.findViewById(R.id.bottomNav);
+        bottomNav = view.findViewById(R.id.bottomNav);
         NavHelper.showSelection(bottomNav, requireActivity());
 
         bottomNav.setOnItemSelectedListener(item -> {
@@ -51,5 +55,26 @@ public class BuyerBottomNavFragment extends Fragment {
             return false;
         });
         bottomNav.setOnItemReselectedListener(item -> { });
+    }
+
+    /** Every time a buyer screen comes back, show the current cart number. */
+    @Override
+    public void onResume() {
+        super.onResume();
+        updateCartBadge();
+    }
+
+    /**
+     * Shows the number of items in the cart (1, 2, 3...) as a badge on the Cart icon.
+     * Hidden when the cart is empty. Screens call this after adding an item.
+     */
+    public void updateCartBadge() {
+        if (bottomNav == null) {
+            return;
+        }
+        int count = CartManager.getCount();
+        BadgeDrawable badge = bottomNav.getOrCreateBadge(R.id.nav_buyer_cart);
+        badge.setNumber(count);
+        badge.setVisible(count > 0);
     }
 }

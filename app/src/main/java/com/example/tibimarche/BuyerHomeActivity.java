@@ -22,8 +22,10 @@ import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.Services.TextNormaliser;
 import com.example.tibimarche.models.Currency;
 import com.example.tibimarche.models.Status;
+import com.example.tibimarche.ui.cart.CartManager;
 import com.example.tibimarche.ui.market.MarketItemsAdapter;
 import com.example.tibimarche.ui.nav.BottomNavHost;
+import com.example.tibimarche.ui.nav.BuyerBottomNavFragment;
 import com.example.tibimarche.ui.request.RequestItemActivity;
 import com.google.android.material.appbar.MaterialToolbar;
 import com.google.firebase.database.ValueEventListener;
@@ -82,8 +84,8 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
             return false;
         });
 
-        // The list of item cards.
-        adapter = new MarketItemsAdapter(currencyService);
+        // The list of item cards. The lambda runs when the buyer taps "Add to cart" on a card.
+        adapter = new MarketItemsAdapter(currencyService, item -> addToCart(item));
         RecyclerView rvMarket = findViewById(R.id.rvMarket);
         rvMarket.setAdapter(adapter);
         tvEmpty = findViewById(R.id.tvMarketEmpty);
@@ -191,6 +193,22 @@ public class BuyerHomeActivity extends AppCompatActivity implements BottomNavHos
             tvEmpty.setVisibility(View.VISIBLE);
         } else {
             tvEmpty.setVisibility(View.GONE);
+        }
+    }
+
+    /** Puts the item in the cart, then updates the card button and the number on the Cart icon. */
+    private void addToCart(AdminItem item) {
+        if (CartManager.addItem(item)) {
+            Toast.makeText(this, getString(R.string.added_to_cart, item.name), Toast.LENGTH_SHORT).show();
+        }
+        // Redraw the cards so this one now says "In cart".
+        adapter.notifyDataSetChanged();
+
+        // Update the badge on the bottom bar's Cart icon.
+        BuyerBottomNavFragment bottomNav =
+                (BuyerBottomNavFragment) getSupportFragmentManager().findFragmentById(R.id.buyerBottomNav);
+        if (bottomNav != null) {
+            bottomNav.updateCartBadge();
         }
     }
 

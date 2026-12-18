@@ -28,6 +28,7 @@ import com.example.tibimarche.Services.AuthService;
 import com.example.tibimarche.Services.CurrencyService;
 import com.example.tibimarche.Services.ServiceLocator;
 import com.example.tibimarche.Services.UserRepository;
+import com.example.tibimarche.ui.cart.CartManager;
 import com.google.android.material.bottomsheet.BottomSheetBehavior;
 import com.google.android.material.bottomsheet.BottomSheetDialog;
 import com.google.android.material.bottomsheet.BottomSheetDialogFragment;
@@ -336,6 +337,8 @@ public class BuyerAccountSheet extends BottomSheetDialogFragment {
 
     private void logOut() {
         auth.signOut();
+        // Empty the cart so the next buyer on this phone doesn't see these items.
+        CartManager.clear();
         // MainActivity currently plays the role of the pre-login screen.
         // TODO(J - S2): point this at the real Login activity.
         Intent intent = new Intent(requireContext(), MainActivity.class);

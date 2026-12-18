@@ -3,4 +3,7 @@
 <resources>
     <string name="market_empty">No items available right now</string>
     <string name="market_no_match">No items match your search</string>
+    <string name="add_to_cart">Add to cart</string>
+    <string name="in_cart">In cart</string>
+    <string name="added_to_cart">%1$s added to your cart</string>
 </resources>
