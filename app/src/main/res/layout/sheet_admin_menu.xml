@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/sheet_admin_menu.xml
-    TibiaMarché - admin Menu bottom sheet (S4), opened by the ≡ icon.
-    Buttons: All items, Requests, Maintenance, Gold rate (added 2026-12-02), Account.
+    TibiMarché - admin Menu bottom sheet (S4), opened by the ≡ icon.
+    Buttons: All items, Maintenance, Gold rate (added 2026-12-02), Account.
+    (Requests moved to the admin Home screen, AdminDeliveriesActivity.)
 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -25,17 +26,6 @@
         android:gravity="start|center_vertical"
         android:text="@string/admin_menu_items"
         app:icon="@drawable/ic_menu_items"
-        app:iconTint="@color/tm_secondary" />
-
-    <com.google.android.material.button.MaterialButton
-        android:id="@+id/btnMenuRequests"
-        style="@style/Widget.TibiMarche.Button.Secondary"
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="@dimen/tm_space_sm"
-        android:gravity="start|center_vertical"
-        android:text="@string/admin_menu_requests"
-        app:icon="@drawable/ic_menu_requests"
         app:iconTint="@color/tm_secondary" />
 
     <com.google.android.material.button.MaterialButton

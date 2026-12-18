@@ -1,15 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Item requests: buyer form and admin list (B, 2026-12-02). -->
+<!-- Item requests: buyer form (B, 2026-12-02). The admin list strings are in strings_admin.xml. -->
 <resources>
-    <!-- Admin list -->
-    <string name="admin_requests_title">Requests</string>
-    <string name="admin_requests_empty">There are no open requests.</string>
-    <string name="admin_requests_date">Latest request %1$s</string>
-    <string name="admin_requests_level">%1$s, level %2$d</string>
-    <string name="admin_requests_any_level">%1$s, any level</string>
-    <string name="admin_requests_count">%1$d open requests</string>
-    <string name="admin_requests_count_one">1 open request</string>
-
     <!-- Buyer form -->
     <string name="request_title">Request an Item</string>
     <string name="request_menu">Request an item</string>

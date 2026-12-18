@@ -2,7 +2,7 @@
 <!-- S4: bottom navigation bars and the admin menu sheet. -->
 <resources>
     <!-- Admin bar (icon descriptions) -->
-    <string name="nav_admin_deliveries">Deliveries</string>
+    <string name="nav_admin_deliveries">Home</string>
     <string name="nav_admin_add_item">Add item</string>
     <string name="nav_admin_menu">Menu</string>
 
@@ -13,7 +13,6 @@
 
     <!-- Admin menu sheet -->
     <string name="admin_menu_items">All items</string>
-    <string name="admin_menu_requests">Requests</string>
     <string name="admin_menu_maintenance">Maintenance</string>
     <string name="admin_menu_account">Account</string>
 </resources>

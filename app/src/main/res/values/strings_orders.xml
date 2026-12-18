@@ -47,8 +47,9 @@
     <string name="my_orders_empty">You have no orders yet</string>
     <string name="account_my_orders">My orders</string>
 
-    <!-- Admin Deliveries -->
-    <string name="deliveries_waiting">Waiting for delivery (%1$d)</string>
+    <!-- Admin Home: order sections -->
+    <string name="deliveries_waiting_title">Orders to deliver</string>
+    <string name="deliveries_waiting">Orders to deliver (%1$d)</string>
     <string name="deliveries_none">No orders waiting for delivery.</string>
     <string name="deliveries_refund">Needs refund (%1$d)</string>
     <string name="deliveries_refund_note">Payment problem: refund this order in Stripe. Payment id: %1$s</string>

@@ -7,7 +7,7 @@ import androidx.appcompat.app.AppCompatDelegate;
 
 /**
  * S4: the buyer's display mode (System / Light / Dark), saved on the phone.
- * Applied at app start by TibiaMarcheApp and changed from BuyerAccountSheet.
+ * Applied at app start by TibiMarcheApp and changed from BuyerAccountSheet.
  */
 public final class DisplayModePrefs {
 

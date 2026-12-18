@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/fragment_buyer_bottom_nav.xml
-    TibiaMarché - buyer bottom navigation bar (S4), used by BuyerBottomNavFragment.
+    TibiMarché - buyer bottom navigation bar (S4), used by BuyerBottomNavFragment.
     Add it to a screen with a FragmentContainerView at the bottom:
       android:name="com.example.tibimarche.ui.nav.BuyerBottomNavFragment"
 -->

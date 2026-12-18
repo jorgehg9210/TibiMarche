@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <!--
     res/layout/fragment_admin_bottom_nav.xml
-    TibiaMarché - admin bottom navigation bar (S4), used by AdminBottomNavFragment.
+    TibiMarché - admin bottom navigation bar (S4), used by AdminBottomNavFragment.
     Add it to a screen with a FragmentContainerView at the bottom:
       android:name="com.example.tibimarche.ui.nav.AdminBottomNavFragment"
 -->

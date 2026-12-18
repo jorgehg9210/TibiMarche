@@ -91,7 +91,7 @@ public class AdminBottomNavFragment extends Fragment {
         bottomNav = null;
     }
 
-    /** Shows the number of Paid orders (waiting for delivery) on the $ icon; 0 hides it. */
+    /** Shows the number of Paid orders (waiting for delivery) on the truck icon; 0 hides it. */
     public void setDeliveriesBadge(int count) {
         if (bottomNav == null) {
             return;

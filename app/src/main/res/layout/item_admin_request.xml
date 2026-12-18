@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One requested item (item + server + level) on the admin Requests screen (W31): how many buyers are waiting.
+<!-- One requested item on the admin Home screen ("Item requests" section): small item picture, item name,
+     server chip, how many buyers are waiting and the latest request date.
      No Fulfil / Dismiss: a request is fulfilled automatically when a matching item is listed. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
@@ -8,53 +9,71 @@
     android:layout_height="wrap_content"
     android:layout_marginBottom="@dimen/tm_space_sm">
 
+    <!-- Picture on the left, texts on the right (AdminDeliveriesActivity gives this the blue stripe) -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:orientation="vertical"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
         android:padding="@dimen/tm_space_md">
 
-        <TextView
-            android:id="@+id/tvRequestItem"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/tm_text"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            tools:text="Magic Plate Armor" />
+        <!-- Small item picture, same size as on the order cards -->
+        <ImageView
+            android:id="@+id/ivRequestItem"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:contentDescription="Item image"
+            android:scaleType="fitCenter" />
 
-        <TextView
-            android:id="@+id/tvRequestServer"
-            android:layout_width="wrap_content"
+        <LinearLayout
+            android:layout_width="0dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/tm_space_xs"
-            android:background="@drawable/bg_chip"
-            android:backgroundTint="@color/tm_secondary"
-            android:paddingStart="@dimen/tm_space_sm"
-            android:paddingTop="2dp"
-            android:paddingEnd="@dimen/tm_space_sm"
-            android:paddingBottom="2dp"
-            android:textColor="@color/tm_on_secondary"
-            android:textSize="12sp"
-            android:textStyle="bold"
-            tools:text="Antica, level 100" />
+            android:layout_marginStart="10dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
 
-        <TextView
-            android:id="@+id/tvRequestCount"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/tm_space_xs"
-            android:textColor="@color/tm_text"
-            android:textSize="14sp"
-            android:textStyle="bold"
-            tools:text="3 open requests" />
+            <TextView
+                android:id="@+id/tvRequestItem"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tm_text"
+                android:textSize="16sp"
+                android:textStyle="bold"
+                tools:text="Magic Plate Armor" />
 
-        <TextView
-            android:id="@+id/tvRequestDate"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/tm_text_muted"
-            android:textSize="13sp"
-            tools:text="Latest request Dec 2, 2026, 7:30 PM" />
+            <TextView
+                android:id="@+id/tvRequestServer"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_xs"
+                android:background="@drawable/bg_chip"
+                android:backgroundTint="@color/tm_secondary"
+                android:paddingStart="@dimen/tm_space_sm"
+                android:paddingTop="2dp"
+                android:paddingEnd="@dimen/tm_space_sm"
+                android:paddingBottom="2dp"
+                android:textColor="@color/tm_on_secondary"
+                android:textSize="12sp"
+                android:textStyle="bold"
+                tools:text="Antica" />
+
+            <TextView
+                android:id="@+id/tvRequestCount"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/tm_space_xs"
+                android:textColor="@color/tm_text"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                tools:text="3 open requests" />
+
+            <TextView
+                android:id="@+id/tvRequestDate"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textColor="@color/tm_text_muted"
+                android:textSize="13sp"
+                tools:text="Latest request Dec 2, 2026, 7:30 PM" />
+        </LinearLayout>
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>
