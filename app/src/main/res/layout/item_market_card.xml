@@ -32,7 +32,7 @@
         android:textStyle="bold"
         tools:text="Item name" />
 
-    <!-- Item image (Glide loads it in MarketItemsAdapter) -->
+    <!-- Item image (MarketItemsAdapter loads it with ItemImages / Glide) -->
     <FrameLayout
         android:layout_width="80dp"
         android:layout_height="80dp"

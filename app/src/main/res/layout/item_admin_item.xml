@@ -25,7 +25,7 @@
             android:gravity="center_vertical"
             android:orientation="horizontal">
 
-            <!-- TODO(B - UI pass): load Item.img (a URL). No image library is in the project yet. -->
+            <!-- Item picture: AdminItemsAdapter loads Item.img with ItemImages (Glide). The icon below is the placeholder. -->
             <ImageView
                 android:id="@+id/ivItemPicture"
                 android:layout_width="56dp"

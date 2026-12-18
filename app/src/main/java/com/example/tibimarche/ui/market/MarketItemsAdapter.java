@@ -9,24 +9,20 @@ import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
-import com.bumptech.glide.Glide;
 import com.example.tibimarche.R;
 import com.example.tibimarche.Services.AdminItem;
 import com.example.tibimarche.Services.CurrencyService;
 import com.example.tibimarche.models.Currency;
+import com.example.tibimarche.ui.ItemImages;
 
 import java.util.ArrayList;
 import java.util.List;
-import java.util.Locale;
 
 /**
  * Cards for the buyer Market list (BuyerHomeActivity). One card (res/layout/item_market_card.xml) per item.
  * Same style as AdminItemsAdapter: the screen gives it a list with {@link #submit}, and it draws the cards.
  */
 public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.Holder> {
-
-    /** Where Android serves the files in app/src/main/assets/. */
-    private static final String ASSETS = "file:///android_asset/";
 
     private final List<AdminItem> items = new ArrayList<>();
     private final CurrencyService currencyService;
@@ -66,29 +62,13 @@ public class MarketItemsAdapter extends RecyclerView.Adapter<MarketItemsAdapter.
         // e.g. "10.00 CAD" or "7.30 USD": the CAD price converted to the buyer's currency.
         h.price.setText(currencyService.formatConverted(item.price, currency));
         h.server.setText(item.server);
-        loadImage(h.image, item.img);
+        // Picture: "items/xxx.gif" from the app (assets/items/), or an http link for older items.
+        ItemImages.loadOrPlaceholder(h.image, item.img);
     }
 
     @Override
     public int getItemCount() {
         return items.size();
-    }
-
-    /**
-     * Shows the item picture with Glide (Glide also plays animated GIFs).
-     *  - "http..." : a link (older items in Firebase) -> loaded as it is
-     *  - otherwise : a picture inside the app, e.g. "items/axe.gif" -> loaded from the assets folder
-     *  - empty     : a grey placeholder icon
-     */
-    private static void loadImage(@NonNull ImageView view, @NonNull String img) {
-        if (img.isEmpty()) {
-            Glide.with(view).clear(view);   // stop any old picture from a recycled card
-            view.setImageResource(android.R.drawable.ic_menu_gallery);
-        } else if (img.toLowerCase(Locale.ROOT).startsWith("http")) {
-            Glide.with(view).load(img).into(view);
-        } else {
-            Glide.with(view).load(ASSETS + img).into(view);
-        }
     }
 
     /** Holds the views of one card so they are only looked up once. */

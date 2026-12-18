@@ -8,6 +8,7 @@ import android.view.ViewGroup;
 import android.view.inputmethod.EditorInfo;
 import android.widget.EditText;
 import android.widget.ImageButton;
+import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.ColorRes;
@@ -21,6 +22,7 @@ import com.example.tibimarche.Services.AdminItem;
 import com.example.tibimarche.Services.GoldCalculator;
 import com.example.tibimarche.Services.ItemRules;
 import com.example.tibimarche.models.Status;
+import com.example.tibimarche.ui.ItemImages;
 import com.google.android.material.button.MaterialButton;
 
 import java.text.NumberFormat;
@@ -82,6 +84,8 @@ class AdminItemsAdapter extends RecyclerView.Adapter<AdminItemsAdapter.Holder> {
         boolean open = openCards.contains(item.key);
         boolean priceOpen = open && openPriceRows.contains(item.key);
 
+        // Picture: "items/xxx.gif" from the app (assets/items/), or an http link for older items.
+        ItemImages.loadOrPlaceholder(h.picture, item.img);
         h.name.setText(item.name);
         h.status.setText(item.statusText);
         h.status.setTextColor(ContextCompat.getColor(context, statusColor(item.status)));
@@ -175,6 +179,7 @@ class AdminItemsAdapter extends RecyclerView.Adapter<AdminItemsAdapter.Holder> {
 
     static class Holder extends RecyclerView.ViewHolder {
         final TextView name, status, price, server, gold, locked;
+        final ImageView picture;
         final ImageButton more;
         final View actions, priceRow;
         final MaterialButton changePrice, edit, hold, delete, savePrice;
@@ -182,6 +187,7 @@ class AdminItemsAdapter extends RecyclerView.Adapter<AdminItemsAdapter.Holder> {
 
         Holder(@NonNull View v) {
             super(v);
+            picture = v.findViewById(R.id.ivItemPicture);
             name = v.findViewById(R.id.tvItemName);
             status = v.findViewById(R.id.tvItemStatus);
             price = v.findViewById(R.id.tvItemPrice);
