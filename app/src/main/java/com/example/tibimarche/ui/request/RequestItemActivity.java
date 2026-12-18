@@ -4,10 +4,13 @@ import android.content.Intent;
 import android.os.Bundle;
 import android.util.Patterns;
 import android.widget.ArrayAdapter;
+import android.view.View;
 import android.widget.EditText;
+import android.widget.LinearLayout;
 import android.widget.RadioButton;
 import android.widget.RadioGroup;
 import android.widget.Spinner;
+import android.widget.TextView;
 
 import androidx.activity.EdgeToEdge;
 import androidx.annotation.NonNull;
@@ -20,6 +23,7 @@ import com.example.tibimarche.MainActivity;
 import com.example.tibimarche.R;
 import com.example.tibimarche.Services.AuthService;
 import com.example.tibimarche.Services.ItemNameList;
+import com.example.tibimarche.Services.RequestListing;
 import com.example.tibimarche.Services.RequestRepository;
 import com.example.tibimarche.Services.ServerList;
 import com.example.tibimarche.Services.ServiceLocator;
@@ -32,7 +36,9 @@ import java.util.ArrayList;
 import java.util.List;
 
 /**
- * Buyer "Request an Item" (B, 2026-12-02). Saves to requests/{key} with the same fields as the website.
+ * Buyer "Request an Item" (B, 2026-12-02; W31 2026-12-17). Saves a request that points to a shared requestedItems
+ * record (item + server + level), with the same fields as the website. If a matching item is already in the store,
+ * no request is made and the item is shown instead.
  * The item dropdown shows ItemNameList (the item catalog names); RequestRepository checks the name again on save.
  * Android has no guests, so a signed-out user is sent to the login screen.
  */
@@ -45,6 +51,10 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
     private RadioButton rbAccount, rbAlt;
     private EditText etAltEmail;
     private MaterialButton btnSubmit;
+    private EditText etLevel;
+    private View groupInStore;
+    private TextView tvInStore;
+    private LinearLayout llInStore;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -73,6 +83,10 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
         rbAccount = findViewById(R.id.rbRequestAccount);
         rbAlt = findViewById(R.id.rbRequestAlt);
         etAltEmail = findViewById(R.id.etRequestAltEmail);
+        etLevel = findViewById(R.id.etRequestLevel);
+        groupInStore = findViewById(R.id.groupRequestInStore);
+        tvInStore = findViewById(R.id.tvRequestInStore);
+        llInStore = findViewById(R.id.llRequestInStore);
         btnSubmit = findViewById(R.id.btnRequestSubmit);
 
         spItem.setAdapter(adapterWithHint(getString(R.string.request_item_hint), ItemNameList.all()));
@@ -109,6 +123,17 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
             return;
         }
 
+        int level;
+        try {
+            level = Integer.parseInt(etLevel.getText() == null ? "" : etLevel.getText().toString().trim());
+        } catch (NumberFormatException e) {
+            level = -1;
+        }
+        if (level < 1 || level > RequestRepository.MAX_LEVEL) {
+            etLevel.setError(getString(R.string.request_level_invalid));
+            return;
+        }
+
         String notifyEmail;
         if (rbAlt.isChecked()) {
             notifyEmail = etAltEmail.getText() == null ? "" : etAltEmail.getText().toString().trim();
@@ -130,17 +155,35 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
             return;
         }
 
+        groupInStore.setVisibility(View.GONE);
         btnSubmit.setEnabled(false);
         requestRepository.add(
                 (String) spItem.getSelectedItem(),
                 (String) spServer.getSelectedItem(),
+                level,
                 uid,
                 notifyEmail,
-                (ok, message) -> {
-                    btnSubmit.setEnabled(true);
-                    show(message);
-                    if (ok) {
+                new RequestRepository.AddCallback() {
+                    @Override
+                    public void onCreated(@NonNull String message) {
+                        btnSubmit.setEnabled(true);
+                        show(message);
                         resetForm();
+                    }
+
+                    @Override
+                    public void onAlreadyInStore(@NonNull List<RequestListing> buyable) {
+                        // No request is made: show the item(s) with a View item button instead.
+                        btnSubmit.setEnabled(true);
+                        tvInStore.setText(buyable.isEmpty() ? R.string.request_in_store_held : R.string.request_in_store);
+                        RequestListingViews.fill(llInStore, buyable);
+                        groupInStore.setVisibility(View.VISIBLE);
+                    }
+
+                    @Override
+                    public void onError(@NonNull String message) {
+                        btnSubmit.setEnabled(true);
+                        show(message);
                     }
                 });
     }
@@ -150,6 +193,7 @@ public class RequestItemActivity extends AppCompatActivity implements BottomNavH
         spServer.setSelection(0);
         rbAccount.setChecked(true);
         etAltEmail.setText("");
+        etLevel.setText("");
     }
 
     /** Dropdown whose first row is a hint ("-- ITEM --"); position 0 means nothing chosen. */

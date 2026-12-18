@@ -4,10 +4,10 @@
     <!-- Admin list -->
     <string name="admin_requests_title">Requests</string>
     <string name="admin_requests_empty">There are no open requests.</string>
-    <string name="admin_requests_date">Requested %1$s</string>
-    <string name="admin_requests_notify">Notify: %1$s</string>
-    <string name="admin_requests_fulfil">Fulfil</string>
-    <string name="admin_requests_dismiss">Dismiss</string>
+    <string name="admin_requests_date">Latest request %1$s</string>
+    <string name="admin_requests_level">%1$s, level %2$d</string>
+    <string name="admin_requests_count">%1$d open requests</string>
+    <string name="admin_requests_count_one">1 open request</string>
 
     <!-- Buyer form -->
     <string name="request_title">Request an Item</string>
@@ -25,5 +25,22 @@
     <string name="request_choose_item">Choose an item.</string>
     <string name="request_choose_server">Choose a server.</string>
     <string name="request_alt_email_invalid">Enter a valid email address.</string>
+    <string name="request_level_label">Level</string>
+    <string name="request_level_hint">Level of the item</string>
+    <string name="request_level_invalid">Level must be between 1 and 5000.</string>
+    <string name="request_in_store">Good news: this item is already in the store, so no request was made.</string>
+    <string name="request_in_store_held">This item is in the store, but it can\'t be bought right now (it may be in a cart or on hold). No request was made; check again later.</string>
+    <string name="request_menu_mine">My requests</string>
+    <string name="my_requests_title">My requests</string>
+    <string name="my_requests_empty">You have no open requests.</string>
+    <string name="my_requests_detail">%1$s, level %2$d, requested %3$s</string>
+    <string name="my_requests_fulfilled">Fulfilled</string>
+    <string name="my_requests_open">Open</string>
+    <string name="my_requests_cancel">Cancel request</string>
+    <string name="my_requests_available">%1$d available to buy now</string>
+    <string name="my_requests_listed_unavailable">Listed, but not available to buy right now (in a cart or on hold)</string>
+    <string name="listing_detail">%1$s, level %2$d</string>
+    <string name="listing_price">$%1$s CAD</string>
+    <string name="listing_view">View item</string>
     <string name="request_no_email">Your account has no email, so enter one under Send to.</string>
 </resources>

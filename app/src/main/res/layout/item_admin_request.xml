@@ -1,5 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- One open request on the admin Requests screen (B, 2026-12-02). -->
+<!-- One requested item (item + server + level) on the admin Requests screen (W31): how many buyers are waiting.
+     No Fulfil / Dismiss: a request is fulfilled automatically when a matching item is listed. -->
 <com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:tools="http://schemas.android.com/tools"
     style="@style/Widget.TibiMarche.Card"
@@ -36,47 +37,24 @@
             android:textColor="@color/tm_on_secondary"
             android:textSize="12sp"
             android:textStyle="bold"
-            tools:text="Antica" />
+            tools:text="Antica, level 100" />
+
+        <TextView
+            android:id="@+id/tvRequestCount"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/tm_space_xs"
+            android:textColor="@color/tm_text"
+            android:textSize="14sp"
+            android:textStyle="bold"
+            tools:text="3 open requests" />
 
         <TextView
             android:id="@+id/tvRequestDate"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/tm_space_xs"
             android:textColor="@color/tm_text_muted"
             android:textSize="13sp"
-            tools:text="Requested Dec 2, 2026, 7:30 PM" />
-
-        <TextView
-            android:id="@+id/tvRequestNotify"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:textColor="@color/tm_text_muted"
-            android:textSize="13sp"
-            tools:text="Notify: buyer@tibiamarche.test" />
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/tm_space_sm"
-            android:orientation="horizontal">
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRequestFulfil"
-                style="@style/Widget.TibiMarche.Button"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:text="@string/admin_requests_fulfil" />
-
-            <com.google.android.material.button.MaterialButton
-                android:id="@+id/btnRequestDismiss"
-                style="@style/Widget.TibiMarche.Button.Secondary"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/tm_space_sm"
-                android:layout_weight="1"
-                android:text="@string/admin_requests_dismiss" />
-        </LinearLayout>
+            tools:text="Latest request Dec 2, 2026, 7:30 PM" />
     </LinearLayout>
 </com.google.android.material.card.MaterialCardView>

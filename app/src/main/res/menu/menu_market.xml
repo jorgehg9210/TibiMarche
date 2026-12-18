@@ -6,4 +6,8 @@
         android:id="@+id/action_request_item"
         android:title="@string/request_menu"
         app:showAsAction="always" />
+    <item
+        android:id="@+id/action_my_requests"
+        android:title="@string/request_menu_mine"
+        app:showAsAction="never" />
 </menu>
