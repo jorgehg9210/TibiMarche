@@ -24,8 +24,12 @@
     <string name="order_time_left">Time left to pay: %1$s</string>
     <string name="order_time_up">Time is up. This order will be cancelled.</string>
     <string name="order_payment_title">Payment</string>
-    <string name="order_payment_soon">Payment coming soon</string>
-    <string name="order_simulate_payment">Simulate payment (test)</string>
+    <string name="order_pay">Pay with card</string>
+    <string name="order_pay_starting">Starting the payment&#8230;</string>
+    <string name="order_pay_confirming">Payment sent. Waiting for confirmation&#8230;</string>
+    <string name="order_pay_try_again">Could not start the payment. Please try again.</string>
+    <string name="order_pay_canceled">Payment canceled. You can try again before the time runs out.</string>
+    <string name="order_pay_failed">The payment did not go through: %1$s</string>
     <string name="order_cancel">Cancel order</string>
     <string name="order_cancel_title">Cancel order #%1$d?</string>
     <string name="order_cancel_message">The items go back to the store. They stay in your cart.</string>

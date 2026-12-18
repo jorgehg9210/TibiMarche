@@ -61,6 +61,8 @@ dependencies {
     implementation(libs.firebase.storage)
     implementation(libs.glide)
     implementation(libs.material)
+    // Stripe PaymentSheet (test payments on the order screen)
+    implementation(libs.stripe.android)
     testImplementation(libs.junit)
     androidTestImplementation(libs.espresso.core)
     androidTestImplementation(libs.ext.junit)

@@ -144,7 +144,7 @@
                         STRIPE: Brett replaces this area with the Stripe PaymentSheet; the server marks the order Paid
                         (from the Stripe webhook, with OrderService.MarkPaidAsync). The app never marks it Paid itself:
                         OrderActivity sees the new status in Firebase and shows the "Payment received" message.
-                        Remove the "Simulate payment (test)" button when Stripe works.
+                        The Pay button asks the website for a PaymentIntent (POST /api/orders/{id}/payment-intent) and opens Stripe's PaymentSheet.
                     -->
                     <LinearLayout
                         android:id="@+id/groupPaymentArea"
@@ -163,21 +163,25 @@
                             android:textSize="16sp"
                             android:textStyle="bold" />
 
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="4dp"
-                            android:text="@string/order_payment_soon"
-                            android:textColor="#FFFFFF"
-                            android:textSize="15sp" />
-
-                        <!-- Debug builds only (OrderActivity hides it when BuildConfig.DEBUG is false) -->
                         <com.google.android.material.button.MaterialButton
-                            android:id="@+id/btnSimulatePayment"
+                            android:id="@+id/btnPay"
                             android:layout_width="match_parent"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="@dimen/tm_space_sm"
-                            android:text="@string/order_simulate_payment" />
+                            android:text="@string/order_pay" />
+
+                        <!-- "Starting the payment...", "Waiting for confirmation..." and so on (hidden when empty) -->
+                        <TextView
+                            android:id="@+id/tvPaymentStatus"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="@dimen/tm_space_sm"
+                            android:gravity="center"
+                            android:textColor="#FFFFFF"
+                            android:textSize="15sp"
+                            android:visibility="gone"
+                            tools:text="Waiting for confirmation..."
+                            tools:visibility="visible" />
                     </LinearLayout>
                     <!-- ===== END OF PAYMENT AREA ===== -->
 
