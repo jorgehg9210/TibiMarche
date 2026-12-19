@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- W22: maintenance mode. Banner (every screen), the buyer's maintenance screen and the admin Maintenance screen. -->
+<resources>
+    <!-- Countdown / status banner -->
+    <string name="maintenance_banner_warning_daily">Daily maintenance starts in %1$s.</string>
+    <string name="maintenance_banner_warning_manual">Emergency maintenance starts in %1$s.</string>
+    <string name="maintenance_banner_buyer">%1$s Finish checking out now: orders that are not paid when it starts are cancelled.</string>
+    <string name="maintenance_banner_active_daily">Maintenance is on (daily). It ends in %1$s.</string>
+    <string name="maintenance_banner_active_manual">Maintenance is on (manual). The store has been in maintenance for %1$s.</string>
+
+    <!-- Buyer's maintenance screen -->
+    <string name="maintenance_screen_title">The store is under maintenance for today</string>
+    <string name="maintenance_screen_back_at">We expect to be back around %1$s (Montreal time). This screen reopens the store by itself.</string>
+    <string name="maintenance_screen_back_soon">We are doing some maintenance and will be back soon. This screen reopens the store by itself.</string>
+    <string name="maintenance_screen_cancelled">Orders that were waiting for payment were cancelled and no payment was taken for them.</string>
+
+    <!-- Admin screen -->
+    <string name="maintenance_admin_status_title">Status</string>
+    <string name="maintenance_admin_none">The store is open. No maintenance is planned right now.</string>
+    <string name="maintenance_admin_warning">A %1$s maintenance starts at %2$s (Montreal time). The countdown is showing on every screen. Buyers can still pay for what is in their carts until it starts.</string>
+    <string name="maintenance_admin_active">A %1$s maintenance is on. Buyers see the maintenance screen.</string>
+    <string name="maintenance_admin_ends_at">It ends by itself at %1$s (Montreal time).</string>
+    <string name="maintenance_admin_stays_on">It stays on until you stop it.</string>
+    <string name="maintenance_kind_daily">daily</string>
+    <string name="maintenance_kind_manual">emergency</string>
+
+    <string name="maintenance_admin_daily_title">Every day</string>
+    <string name="maintenance_admin_daily_text">Maintenance runs automatically from 3:55 AM to 4:55 AM (Montreal time), which covers the Tibia server save. A 5-minute countdown shows before the start. At the start, orders still waiting for payment are cancelled, carts are emptied and every available item goes to Maintenance. At the end they become available again. Sold, delivered and on hold items are never touched.</string>
+
+    <string name="maintenance_admin_start_title">Emergency maintenance</string>
+    <string name="maintenance_admin_start_text">Only for emergencies; it should not be needed often. It starts the same 5-minute countdown. Items that nobody has in a cart go to Maintenance right away, and only items already in carts can still be bought. It stays on until you stop it.</string>
+    <string name="maintenance_admin_start_button">Start emergency maintenance</string>
+    <string name="maintenance_admin_stop_title">Stop maintenance</string>
+    <string name="maintenance_admin_stop_text">Opens the store again right now: items in Maintenance become available. Stopping the daily maintenance ends it for today.</string>
+    <string name="maintenance_admin_stop_button">Stop maintenance</string>
+
+    <string name="maintenance_confirm_start_title">Start emergency maintenance?</string>
+    <string name="maintenance_confirm_start_message">A 5-minute countdown starts for everyone. Then the store closes, unpaid orders are cancelled and carts are emptied, until you stop the maintenance. Are you sure?</string>
+    <string name="maintenance_confirm_start_yes">Yes, start maintenance</string>
+    <string name="maintenance_confirm_stop_title">Stop maintenance?</string>
+    <string name="maintenance_confirm_stop_message">The store opens again right away and every item in Maintenance becomes available. Are you sure?</string>
+    <string name="maintenance_confirm_stop_yes">Yes, stop maintenance</string>
+    <string name="maintenance_confirm_no">No, go back</string>
+</resources>

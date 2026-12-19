@@ -2,8 +2,10 @@ package com.example.tibimarche;
 
 import android.app.Application;
 
+import com.example.tibimarche.Services.MaintenanceMonitor;
 import com.example.tibimarche.data.ItemCatalog;
 import com.example.tibimarche.ui.account.DisplayModePrefs;
+import com.example.tibimarche.ui.maintenance.MaintenanceUi;
 import com.google.firebase.database.DatabaseException;
 import com.google.firebase.database.FirebaseDatabase;
 
@@ -29,5 +31,10 @@ public class TibiMarcheApp extends Application {
         // Read the item catalog (assets/items.json) once, so every screen and static code such as
         // ItemNameList can use it without reading the file again.
         ItemCatalog.load(this);
+
+        // W22: follow the maintenance status (maintenance/current, written by the website) and show the countdown banner
+        // and the "under maintenance" screen on every screen.
+        MaintenanceMonitor.getInstance().start();
+        new MaintenanceUi().register(this);
     }
 }

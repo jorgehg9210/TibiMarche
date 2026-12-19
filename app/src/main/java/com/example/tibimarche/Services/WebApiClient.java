@@ -34,6 +34,7 @@ import java.util.concurrent.Executors;
  * Calls:
  *  - notifyRequests: after Add Item saves, ask the server to send the "your item is listed" emails (best effort,
  *    only logged).
+ *  - startMaintenance, stopMaintenance: the admin Maintenance screen (W22).
  *  - checkout, cancelOrder, deliverOrder, createPaymentIntent: the order actions. The app never changes an order or
  *    an item itself; the website does it and the screens see the change in Firebase.
  *
@@ -112,6 +113,19 @@ public final class WebApiClient {
      */
     public static void createPaymentIntent(int orderId, @NonNull ApiCallback callback) {
         sendJson("/api/orders/" + orderId + "/payment-intent", null, callback);
+    }
+
+    /**
+     * POST /api/maintenance/start (admins): starts an emergency maintenance (a 5-minute countdown first).
+     * Success: { message }. 400: { error }.
+     */
+    public static void startMaintenance(@NonNull ApiCallback callback) {
+        sendJson("/api/maintenance/start", null, callback);
+    }
+
+    /** POST /api/maintenance/stop (admins): stops the maintenance that is planned or running. */
+    public static void stopMaintenance(@NonNull ApiCallback callback) {
+        sendJson("/api/maintenance/stop", null, callback);
     }
 
     /**

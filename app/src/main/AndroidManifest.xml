@@ -51,6 +51,10 @@
             android:name=".ui.admin.AdminMaintenanceActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
+        <!-- W22: what a buyer sees while the store is in maintenance -->
+        <activity
+            android:name=".ui.maintenance.MaintenanceActivity"
+            android:exported="false" />
         <!-- 2026-12-02 (B): Edit Item, Gold rate, and the buyer Request an Item screen -->
         <activity
             android:name=".ui.admin.AdminEditItemActivity"
